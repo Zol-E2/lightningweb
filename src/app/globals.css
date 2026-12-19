@@ -4520,6 +4520,10 @@ a.ind {
   height: 1px;
   overflow: hidden;
 }
+/* keeps the place of the Turnstile widget, so the form doesn't jump */
+.captcha {
+  min-height: 65px;
+}
 .form-err,
 .chk-err {
   color: #ff8a8a;

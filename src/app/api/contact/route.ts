@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { CONTACT } from "@/lib/i18n";
+import { isRateLimited } from "@/lib/rateLimit";
+import { TURNSTILE_ACTION } from "@/lib/turnstile";
 
 /**
  * Contact form endpoint. Emails the enquiry to LightningWeb through Resend.
@@ -7,6 +9,10 @@ import { CONTACT } from "@/lib/i18n";
  *   RESEND_API_KEY  – secret API key from resend.com
  *   CONTACT_TO      – where enquiries go, e.g. info@lightningweb.hu
  *   CONTACT_FROM    – verified sender, e.g. "LightningWeb <urlap@lightningweb.hu>"
+ *   TURNSTILE_SECRET_KEY – secret key of the Turnstile widget
+ *   TURNSTILE_HOSTNAMES  – hostnames the form may be sent from, comma separated
+ * Every request is rate limited by IP and needs a valid Turnstile token; without
+ * these no email goes out.
  * When the visitor gives an email address they also get a short, fixed
  * confirmation (no user text echoed back, so the form can't be used to spam).
  */
@@ -19,6 +25,7 @@ type Body = {
   message?: string;
   website?: string;
   lang?: string;
+  token?: string;
 };
 
 const clip = (v: unknown, n: number) =>
@@ -31,10 +38,59 @@ const esc = (s: string) =>
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!,
   );
 
+/** Checks the Turnstile token with Cloudflare. Any failure counts as "not human". */
+async function isHuman(token: unknown, secret: string, ip: string | null) {
+  if (typeof token !== "string" || !token || token.length > 2048) return false;
+  const hostnames = (process.env.TURNSTILE_HOSTNAMES ?? "")
+    .split(",")
+    .map((h) => h.trim())
+    .filter(Boolean);
+  try {
+    const res = await fetch(
+      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+      {
+        method: "POST",
+        signal: AbortSignal.timeout(10_000),
+        body: new URLSearchParams({
+          secret,
+          response: token,
+          ...(ip ? { remoteip: ip } : {}),
+        }),
+      },
+    );
+    if (!res.ok) throw new Error(`siteverify ${res.status}`);
+    const r = (await res.json()) as {
+      success?: boolean;
+      hostname?: string;
+      action?: string;
+      "error-codes"?: string[];
+    };
+    // Cloudflare's test keys send no action, real widgets always do.
+    const ok =
+      r.success === true &&
+      hostnames.includes(r.hostname ?? "") &&
+      (r.action ?? TURNSTILE_ACTION) === TURNSTILE_ACTION;
+    if (!ok)
+      console.warn(
+        "contact: turnstile rejected",
+        r["error-codes"],
+        r.hostname,
+        r.action,
+      );
+    return ok;
+  } catch (err) {
+    console.error("contact: turnstile check failed", err);
+    return false;
+  }
+}
+
 export async function POST(req: Request) {
+  if (await isRateLimited("CONTACT_LIMITER", req))
+    return NextResponse.json({ error: "rate_limited" }, { status: 429 });
+
   let b: Body;
   try {
-    b = (await req.json()) as Body;
+    b = ((await req.json()) ?? {}) as Body;
   } catch {
     return NextResponse.json({ error: "bad_request" }, { status: 400 });
   }
@@ -48,6 +104,14 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "missing_fields" }, { status: 400 });
   if (email && !/^\S+@\S+\.\S+$/.test(email))
     return NextResponse.json({ error: "bad_email" }, { status: 400 });
+
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret) {
+    console.error("contact: TURNSTILE_SECRET_KEY not set");
+    return NextResponse.json({ error: "not_configured" }, { status: 503 });
+  }
+  if (!(await isHuman(b.token, secret, req.headers.get("cf-connecting-ip"))))
+    return NextResponse.json({ error: "bot_check_failed" }, { status: 403 });
 
   const fields: [string, string][] = [
     ["Név", name],

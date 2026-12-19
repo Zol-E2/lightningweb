@@ -12,10 +12,19 @@
   "observability": {
     "enabled": true
   },
-  // Public, non-secret settings. Secrets (RESEND_API_KEY, PAGESPEED_API_KEY) are set
+  // Requests allowed per visitor (IP). Cloudflare only offers 10 or 60 second periods.
+  "ratelimits": [
+    {
+      "name": "CONTACT_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 3, "period": 60 }
+    }
+  ],
+  // Public, non-secret settings. Secrets (RESEND_API_KEY, PAGESPEED_API_KEY, TURNSTILE_SECRET_KEY) are set
   // in the Cloudflare dashboard or with `npx wrangler secret put NAME`.
   "vars": {
     "NEXT_PUBLIC_SITE_URL": "https://lightningweb.hu",
+    "TURNSTILE_HOSTNAMES": "lightningweb.hu",
     "CONTACT_TO": "info@lightningweb.hu",
     "CONTACT_FROM": "LightningWeb <urlap@lightningweb.hu>"
   }

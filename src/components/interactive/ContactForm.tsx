@@ -1,9 +1,20 @@
 "use client";
 
 import Link from "next/link";
+import Script from "next/script";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { CONTACT, href, type Lang } from "@/lib/i18n";
 import { takeDraft } from "@/lib/draft";
+import { TURNSTILE_ACTION, TURNSTILE_SITE_KEY } from "@/lib/turnstile";
+
+type Turnstile = {
+  render(el: HTMLElement, o: Record<string, string>): string | undefined;
+  getResponse(id: string): string | undefined;
+  reset(id: string): void;
+  remove(id: string): void;
+};
+const turnstile = () =>
+  (window as unknown as { turnstile?: Turnstile }).turnstile;
 
 const NEEDS = [
   { id: "web", hu: "Weboldal", en: "Website" },
@@ -21,6 +32,8 @@ export default function ContactForm({ lang }: { lang: Lang }) {
   const hu = lang === "hu";
   const L = (h: string, e: string) => (hu ? h : e);
   const msg = useRef<HTMLTextAreaElement>(null);
+  const captcha = useRef<HTMLDivElement>(null);
+  const widget = useRef<string | undefined>(undefined);
   const [status, setStatus] = useState<Status>("idle");
   const [problem, setProblem] = useState<string | null>(null);
 
@@ -29,6 +42,25 @@ export default function ContactForm({ lang }: { lang: Lang }) {
     const d = takeDraft();
     if (d && msg.current) msg.current.value = d;
   }, []);
+
+  /* Spam protection widget. It gives a one-time token that the server checks. */
+  function renderCaptcha() {
+    if (!captcha.current || widget.current || !TURNSTILE_SITE_KEY) return;
+    widget.current = turnstile()?.render(captcha.current, {
+      sitekey: TURNSTILE_SITE_KEY,
+      action: TURNSTILE_ACTION,
+      language: lang,
+      theme: "dark",
+      size: "flexible",
+    });
+  }
+  useEffect(
+    () => () => {
+      if (widget.current) turnstile()?.remove(widget.current);
+      widget.current = undefined;
+    },
+    [],
+  );
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -60,6 +92,14 @@ export default function ContactForm({ lang }: { lang: Lang }) {
           "Please accept the privacy policy to send.",
         ),
       );
+    const token = widget.current && turnstile()?.getResponse(widget.current);
+    if (TURNSTILE_SITE_KEY && !token)
+      return setProblem(
+        L(
+          "Várd meg, amíg a robotellenőrzés befejeződik, majd küldd el újra.",
+          "Please wait for the spam check to finish, then send again.",
+        ),
+      );
     setProblem(null);
     setStatus("sending");
     try {
@@ -75,12 +115,15 @@ export default function ContactForm({ lang }: { lang: Lang }) {
           message: f.get("message"),
           website: f.get("website"), // honeypot, must stay empty
           lang,
+          token,
         }),
       });
       if (!res.ok) throw new Error(String(res.status));
       setStatus("sent");
     } catch {
       setStatus("error");
+      // A token works only once, so a retry needs a new one.
+      if (widget.current) turnstile()?.reset(widget.current);
     }
   }
 
@@ -164,6 +207,11 @@ export default function ContactForm({ lang }: { lang: Lang }) {
           .
         </span>
       </label>
+      <div className="captcha" ref={captcha} />
+      <Script
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+        onReady={renderCaptcha}
+      />
       <div>
         <button
           className="btn btn-volt"

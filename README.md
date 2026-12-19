@@ -46,6 +46,7 @@ A helyi titkos kulcsokat a `.dev.vars` fájlba írd (minta: `.dev.vars.example`)
 2. A Worker **Settings → Variables and Secrets** oldalán add meg titkosként (Secret):
    - `RESEND_API_KEY`: a resend.com fiókból (ezzel küld e-mailt az űrlap)
    - `PAGESPEED_API_KEY`: Google Cloud Console → PageSpeed Insights API kulcs (kulcs nélkül a Google gyakran elutasítja a mérést)
+   - `TURNSTILE_SECRET_KEY`: Cloudflare dashboard → Turnstile → a widget titkos kulcsa (nélküle az űrlap nem küld levelet). A hozzá tartozó nyilvános site key a `src/lib/turnstile.ts` fájlba kerül.
    - A `CONTACT_TO` és `CONTACT_FROM` a `wrangler.jsonc` fájlban van, ott módosítható.
 3. Resend: a `lightningweb.hu` domaint igazold a Resendben (DNS-rekordok a Cloudflare DNS-be), hogy az `urlap@lightningweb.hu` címről küldhessen.
 4. Domain: a lightningweb.hu névszervereit állítsd át a Cloudflare által megadottakra, majd a Worker **Settings → Domains & Routes** oldalán add hozzá a `lightningweb.hu` és `www.lightningweb.hu` címet.
