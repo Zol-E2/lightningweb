@@ -1005,14 +1005,6 @@ header.nav {
   left: -2%;
   top: -2%;
 }
-.f2 {
-  left: 4%;
-  bottom: 0;
-}
-.f3 {
-  right: 6%;
-  top: 10%;
-}
 @media (max-width: 640px) {
   .float {
     font-size: 11px;
@@ -1029,9 +1021,6 @@ header.nav {
   .f1 {
     left: 0;
     top: -6%;
-  }
-  .f3 {
-    display: none;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

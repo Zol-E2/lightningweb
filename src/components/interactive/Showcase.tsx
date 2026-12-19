@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { caseHref, type Lang } from "@/lib/i18n";
 import { REF, REF_KEYS } from "@/lib/refs";
 import { shotSrc } from "@/components/RefMock";
-import { Bolt, Icon } from "@/components/Icon";
+import { Icon } from "@/components/Icon";
 import Img from "@/components/Img";
 
 /** Hero showcase: laptop + phone mock-up cycling through the real projects. */
@@ -115,17 +115,6 @@ export default function Showcase({ lang }: { lang: Lang }) {
           <span>
             <span>{r[lang].tag}</span>
             <small>{r.url}</small>
-          </span>
-        </div>
-        <div className="float f2">
-          <span className="ic">
-            <Bolt />
-          </span>
-          <span>
-            <span>
-              {hu ? "Új ajánlatkérés érkezett" : "New enquiry received"}
-            </span>
-            <small>{hu ? "épp most" : "just now"}</small>
           </span>
         </div>
       </div>
