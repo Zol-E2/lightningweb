@@ -296,12 +296,13 @@ export default function HomePage({ lang }: { lang: Lang }) {
                 {hu ? (
                   <p>
                     Modern, gyors oldal, ami telefonon is tökéletes. A látogató
-                    5 másodperc alatt megérti, mit kínálsz, és fel is hív.
+                    első ránézésre megérti, mit kínálsz, és könnyen fel tud
+                    hívni.
                   </p>
                 ) : (
                   <p>
                     A modern, fast site that&apos;s perfect on phones. Visitors
-                    understand what you offer in 5 seconds and call you.
+                    see at a glance what you offer and can easily call you.
                   </p>
                 )}
               </div>
@@ -376,13 +377,13 @@ export default function HomePage({ lang }: { lang: Lang }) {
                 )}
                 {hu ? (
                   <p>
-                    Amikor valaki rákeres a szolgáltatásodra a környéken, te
-                    jelensz meg elsőként. Ezt hívják SEO-nak.
+                    Feljebb kerülsz a helyi keresésekben, amikor valaki a
+                    szolgáltatásodat keresi a környéken. Ezt hívják SEO-nak.
                   </p>
                 ) : (
                   <p>
-                    When someone searches for your service nearby, you show up
-                    first. That&apos;s what SEO means.
+                    You move up in local results when someone searches for your
+                    service nearby. That&apos;s what SEO means.
                   </p>
                 )}
               </div>
@@ -1188,8 +1189,8 @@ export default function HomePage({ lang }: { lang: Lang }) {
                 <p>
                   A jó weboldal csak az első lépés. Keresőoptimalizálással
                   (SEO), Google Cégprofillal, Google és Facebook hirdetésekkel,
-                  valamint közösségi média kezeléssel érjük el, hogy a
-                  környékeden keresők téged találjanak meg elsőként.
+                  valamint közösségi média kezeléssel segítünk, hogy a
+                  környékeden keresők könnyebben rád találjanak.
                 </p>
               </div>
             ) : (
@@ -1212,7 +1213,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
                 <p>
                   A good website is just the first step. With SEO, Google
                   Business Profile, Google and Facebook ads and social media
-                  management, we make sure local searchers find you first.
+                  management, we help local searchers find you more easily.
                 </p>
               </div>
             )}

@@ -39,13 +39,13 @@ export default function ServicesPage({ lang }: { lang: Lang }) {
               {hu ? <h2>Weboldal készítés</h2> : <h2>Websites</h2>}
               {hu ? (
                 <p className="for">
-                  Egy oldal, ami 5 másodperc alatt elmondja, mit kínálsz, és
-                  ráveszi a látogatót, hogy felhívjon vagy ajánlatot kérjen.
+                  Egy oldal, amiből első ránézésre kiderül, mit kínálsz, és
+                  ahol a látogató könnyen felhívhat vagy ajánlatot kérhet.
                 </p>
               ) : (
                 <p className="for">
-                  A site that tells visitors what you offer in 5 seconds and
-                  gets them to call or request a quote.
+                  A site that shows at a glance what you offer and makes it easy
+                  to call or request a quote.
                 </p>
               )}
             </div>
@@ -152,13 +152,13 @@ export default function ServicesPage({ lang }: { lang: Lang }) {
               )}
               {hu ? (
                 <p className="for">
-                  Amikor valaki rákeres arra, amit árulsz, te jelensz meg elöl,
-                  a Google Térképen is.
+                  Feljebb kerülsz a keresésekben, amikor valaki azt keresi, amit
+                  árulsz, a Google Térképen is.
                 </p>
               ) : (
                 <p className="for">
-                  When someone searches for what you sell, you appear at the
-                  top, on Google Maps too.
+                  You move up in the results when someone searches for what you
+                  sell, on Google Maps too.
                 </p>
               )}
             </div>
