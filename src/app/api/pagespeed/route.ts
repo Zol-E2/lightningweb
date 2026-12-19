@@ -1,9 +1,12 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { isRateLimited } from "@/lib/rateLimit";
+import { SITE_URL } from "@/lib/i18n";
 
 /**
  * Free website check: runs Google PageSpeed Insights (mobile) for a domain and
  * returns four simple scores. Optional env var PAGESPEED_API_KEY raises Google's
  * rate limit (free key from Google Cloud Console > PageSpeed Insights API).
+ * A result is kept for an hour per domain, and new measurements are limited by IP.
  */
 type Lhr = {
   lighthouseResult?: {
@@ -15,6 +18,10 @@ type Lhr = {
 };
 
 const pct = (s: number | null | undefined) => Math.round((s ?? 0) * 100);
+
+/** Cloudflare's edge cache; undefined outside Workers (e.g. in `next dev`). */
+const edgeCache = () =>
+  (globalThis.caches as unknown as { default?: Cache } | undefined)?.default;
 
 export async function GET(req: NextRequest) {
   const raw = (req.nextUrl.searchParams.get("url") ?? "").trim().toLowerCase();
@@ -28,6 +35,15 @@ export async function GET(req: NextRequest) {
   ) {
     return NextResponse.json({ error: "bad_url" }, { status: 400 });
   }
+
+  const cache = edgeCache();
+  const cacheKey = `${SITE_URL}/api/pagespeed?url=${encodeURIComponent(domain)}`;
+  const cached = await cache?.match(cacheKey).catch(() => undefined);
+  if (cached) return new Response(cached.body, cached);
+
+  // "busy" makes the checker show its "try again in a minute" message.
+  if (await isRateLimited("PAGESPEED_LIMITER", req))
+    return NextResponse.json({ error: "busy" }, { status: 429 });
 
   const key = process.env.PAGESPEED_API_KEY;
   const run = async (target: string) => {
@@ -59,7 +75,7 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: "unreachable" }, { status: 502 });
     const finalUrl = lr?.finalDisplayedUrl ?? lr?.finalUrl ?? "";
     const httpsAudit = lr?.audits?.["is-on-https"]?.score;
-    return NextResponse.json(
+    const result = NextResponse.json(
       {
         perf: pct(cat.performance?.score),
         // "Mobile" = how usable it is on a phone: accessibility checks (tap targets, font size, contrast…)
@@ -69,6 +85,10 @@ export async function GET(req: NextRequest) {
       },
       { headers: { "cache-control": "public, max-age=3600" } },
     );
+    await cache
+      ?.put(cacheKey, result.clone())
+      .catch((err) => console.error("pagespeed: cache failed", err));
+    return result;
   } catch {
     return NextResponse.json({ error: "timeout" }, { status: 504 });
   }
