@@ -1624,52 +1624,38 @@ header.nav {
   );
   pointer-events: none;
 }
-.live .big {
+.live > .mono {
+  color: var(--volt);
+}
+.scores {
+  display: grid;
+  margin: 0;
+}
+.scores div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--ink-line);
+}
+.scores dd {
+  margin: 0;
   font-family: var(--mono);
-  font-size: clamp(54px, 6vw, 84px);
+  font-size: clamp(32px, 3.4vw, 46px);
   font-weight: 500;
   letter-spacing: -0.05em;
   line-height: 1;
-  font-variant-numeric: tabular-nums;
 }
-.live .big small {
-  font-size: 0.35em;
+.scores small {
+  font-size: 0.4em;
   color: var(--volt);
-  margin-left: 6px;
+  margin-left: 4px;
   letter-spacing: 0;
 }
 .live p {
   color: var(--mute-d);
   max-width: 34ch;
-}
-.pulse {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--volt);
-}
-.pulse::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--volt);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .pulse::before {
-    animation: pulse 1.8s infinite;
-  }
-  @keyframes pulse {
-    0% {
-      box-shadow: 0 0 0 0 rgba(47, 208, 245, 0.6);
-    }
-    70% {
-      box-shadow: 0 0 0 10px rgba(47, 208, 245, 0);
-    }
-    100% {
-      box-shadow: 0 0 0 0 rgba(47, 208, 245, 0);
-    }
-  }
 }
 
 /* ===== INDUSTRIES ===== */
@@ -4278,9 +4264,6 @@ a.ind {
   display: contents;
 }
 /* calmer motion: no endless effects where they add nothing */
-.pulse::before {
-  animation: none !important;
-}
 .float,
 .pbadge {
   backdrop-filter: none;

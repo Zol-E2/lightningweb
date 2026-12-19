@@ -5,8 +5,18 @@ import { PRICE } from "@/lib/prices";
 import Showcase from "@/components/interactive/Showcase";
 import Checker from "@/components/interactive/Checker";
 import Race from "@/components/interactive/Race";
-import LoadTime from "@/components/interactive/LoadTime";
 import CaseGrid from "@/components/CaseGrid";
+
+// Google PageSpeed scores of lightningweb.hu on mobile. Update the date
+// together with the numbers after every new measurement.
+const PAGESPEED = {
+  date: { hu: "2026. december 20.", en: "20 December 2026" },
+  scores: [
+    { hu: "Sebesség", en: "Speed", value: 100 },
+    { hu: "Akadálymentesség", en: "Accessibility", value: 100 },
+    { hu: "SEO", en: "SEO", value: 100 },
+  ],
+};
 
 // The client quote stays hidden until a real testimonial replaces the
 // placeholder text below (no made-up reviews on the live site).
@@ -624,19 +634,27 @@ export default function HomePage({ lang }: { lang: Lang }) {
               </span>
             </Race>
             <div className="live">
-              <span className="pulse mono">
-                {hu ? <span>Élő mérés</span> : <span>Live measurement</span>}
-              </span>
-              <LoadTime />
+              <span className="mono">Google PageSpeed</span>
+              <dl className="scores">
+                {PAGESPEED.scores.map((s) => (
+                  <div key={s.en}>
+                    <dt>{s[lang]}</dt>
+                    <dd>
+                      {s.value}
+                      <small>/100</small>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
               {hu ? (
                 <p>
-                  Ennyi idő alatt töltött be ez az oldal nálad, most. Ilyen
-                  gyors oldalt építünk neked is.
+                  Ennek a weboldalnak a mobilos eredménye. Mérés dátuma:{" "}
+                  {PAGESPEED.date.hu}
                 </p>
               ) : (
                 <p>
-                  That&apos;s how long this page took to load for you, right
-                  now. That&apos;s the speed we build for you.
+                  This website&apos;s own mobile result. Measured on{" "}
+                  {PAGESPEED.date.en}.
                 </p>
               )}
             </div>
