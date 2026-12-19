@@ -500,13 +500,14 @@ export default function HomePage({ lang }: { lang: Lang }) {
                 )}
                 {hu ? (
                   <p>
-                    Mentés, frissítés, védelem minden nap. Neked semmivel nem
-                    kell foglalkoznod, csak az üzlettel.
+                    Rendszeres mentés és frissítés, csomagtól függően havonta,
+                    hetente vagy naponta. Neked csak az üzlettel kell
+                    foglalkoznod.
                   </p>
                 ) : (
                   <p>
-                    Backups, updates and protection every day. You just focus on
-                    the business.
+                    Regular backups and updates: monthly, weekly or daily,
+                    depending on your plan. You just focus on the business.
                   </p>
                 )}
               </div>

@@ -292,12 +292,12 @@ export default function ServicesPage({ lang }: { lang: Lang }) {
               {hu ? (
                 <p className="for">
                   Egy weboldal frissítés nélkül lassul és sebezhető lesz. Mi
-                  minden nap vigyázunk rá.
+                  rendszeresen karbantartjuk, a csomagodnak megfelelően.
                 </p>
               ) : (
                 <p className="for">
                   Without updates a site slows down and becomes vulnerable. We
-                  look after it every day.
+                  maintain it regularly, according to your plan.
                 </p>
               )}
             </div>
@@ -305,14 +305,14 @@ export default function ServicesPage({ lang }: { lang: Lang }) {
               {hu ? <h3>Mit kapsz</h3> : <h3>What you get</h3>}
               {hu ? (
                 <ul className="ticks">
-                  <li>Napi biztonsági mentés</li>
+                  <li>Biztonsági mentés havonta, hetente vagy naponta</li>
                   <li>Frissítések</li>
                   <li>Folyamatos felügyelet</li>
                   <li>Kisebb módosítások havonta</li>
                 </ul>
               ) : (
                 <ul className="ticks">
-                  <li>Daily backups</li>
+                  <li>Monthly, weekly or daily backups</li>
                   <li>Updates</li>
                   <li>Constant monitoring</li>
                   <li>Small monthly edits</li>
