@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { isRateLimited } from "@/lib/rateLimit";
+import { pickFrames } from "@/lib/frames";
 import { SITE_URL } from "@/lib/i18n";
 
 /**
@@ -19,7 +20,13 @@ type Lhr = {
       | {
           score: number | null;
           numericValue?: number;
-          details?: { items?: { timing: number; data: string }[] };
+          details?: {
+            items?: {
+              timing: number;
+              data: string;
+              observedLargestContentfulPaint?: number;
+            }[];
+          };
         }
       | undefined
     >;
@@ -27,19 +34,6 @@ type Lhr = {
 };
 
 const pct = (s: number | null | undefined) => Math.round((s ?? 0) * 100);
-
-/** At most 5 evenly spaced pictures, the last one included, within `budget` characters. */
-function pickFrames(items: { timing: number; data: string }[], budget: number) {
-  for (let n = Math.min(5, items.length); n > 0; n--) {
-    const frames = Array.from({ length: n }, (_, i) => {
-      const at =
-        n === 1 ? items.length - 1 : Math.round((i * (items.length - 1)) / (n - 1));
-      return { t: items[at].timing, src: items[at].data };
-    });
-    if (frames.reduce((a, f) => a + f.src.length, 0) <= budget) return frames;
-  }
-  return [];
-}
 
 /** Cloudflare's edge cache; undefined outside Workers (e.g. in `next dev`). */
 const edgeCache = () =>
@@ -59,7 +53,7 @@ export async function GET(req: NextRequest) {
   }
 
   const cache = edgeCache();
-  const cacheKey = `${SITE_URL}/api/pagespeed?v=2&url=${encodeURIComponent(domain)}`;
+  const cacheKey = `${SITE_URL}/api/pagespeed?v=3&url=${encodeURIComponent(domain)}`;
   const cached = await cache?.match(cacheKey).catch(() => undefined);
   if (cached) return new Response(cached.body, cached);
 
@@ -109,6 +103,9 @@ export async function GET(req: NextRequest) {
         lcp: lcp ? Math.round(lcp) : null,
         frames: pickFrames(
           shots.filter((s) => s.data?.startsWith("data:image/")),
+          lcp,
+          lr?.audits?.metrics?.details?.items?.[0]
+            ?.observedLargestContentfulPaint,
           76_000,
         ),
       },
