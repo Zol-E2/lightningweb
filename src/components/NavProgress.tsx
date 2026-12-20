@@ -24,7 +24,11 @@ export default function NavProgress({ label }: { label: string }) {
       if (url.pathname === location.pathname) return;
       setState("busy");
       clearTimeout(slowTimer.current);
-      slowTimer.current = setTimeout(() => setState("slow"), 450);
+      // only while still waiting: the page may arrive in the same moment
+      slowTimer.current = setTimeout(
+        () => setState((s) => (s === "busy" ? "slow" : s)),
+        450,
+      );
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
