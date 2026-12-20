@@ -205,7 +205,7 @@ export default function Calculator({ lang }: { lang: Lang }) {
           </div>
         </div>
       </div>
-      <aside className="calc-out" aria-live="polite">
+      <aside className="calc-out">
         <Wireframe
           lang={lang}
           pages={pageNames}
@@ -216,7 +216,8 @@ export default function Calculator({ lang }: { lang: Lang }) {
         <span className="note" style={{ color: "var(--volt)" }}>
           {L("Becsült ár", "Estimate")}
         </span>
-        <div className="big">
+        {/* only the price is read out after a change, not the whole summary */}
+        <div className="big" aria-live="polite">
           {formatFt(once)} <small>{L("-tól, egyszeri", "from, one-off")}</small>
         </div>
         <ul className="calc-sum">
