@@ -36,7 +36,14 @@ export default function ContactForm({ lang }: { lang: Lang }) {
   const planned = useRef<HTMLParagraphElement>(null);
   const widget = useRef<string | undefined>(undefined);
   const [status, setStatus] = useState<Status>("idle");
-  const [problem, setProblem] = useState<string | null>(null);
+  const [problem, setProblem] = useState<{
+    field: string;
+    text: string;
+  } | null>(null);
+  const bad = (field: string) =>
+    problem?.field === field
+      ? { "aria-invalid": true, "aria-describedby": "form-problem" }
+      : {};
 
   /* Message pre-filled from a package button, the calculator or the site checker. */
   useLayoutEffect(() => {
@@ -66,29 +73,39 @@ export default function ContactForm({ lang }: { lang: Lang }) {
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const f = new FormData(form);
+    /* says what is wrong and takes the visitor to the field */
+    const fail = (field: string, text: string) => {
+      setProblem({ field, text });
+      form.querySelector<HTMLInputElement>(`[name="${field}"]`)?.focus();
+    };
     const email = String(f.get("email") ?? "").trim();
     const phone = String(f.get("phone") ?? "").trim();
     if (!String(f.get("name") ?? "").trim())
-      return setProblem(
+      return fail(
+        "name",
         L("Kérlek, add meg a neved.", "Please enter your name."),
       );
     if (!email && !phone)
-      return setProblem(
+      return fail(
+        "email",
         L(
           "Adj meg e-mail címet vagy telefonszámot, hogy válaszolni tudjak.",
           "Please give an email or phone number so I can reply.",
         ),
       );
     if (email && !/^\S+@\S+\.\S+$/.test(email))
-      return setProblem(
+      return fail(
+        "email",
         L(
           "Az e-mail cím nem tűnik helyesnek.",
           "That email address doesn’t look right.",
         ),
       );
     if (!f.get("consent"))
-      return setProblem(
+      return fail(
+        "consent",
         L(
           "A küldéshez fogadd el az adatkezelési tájékoztatót.",
           "Please accept the privacy policy to send.",
@@ -96,7 +113,8 @@ export default function ContactForm({ lang }: { lang: Lang }) {
       );
     const token = widget.current && turnstile()?.getResponse(widget.current);
     if (TURNSTILE_SITE_KEY && !token)
-      return setProblem(
+      return fail(
+        "captcha",
         L(
           "Várd meg, amíg a robotellenőrzés befejeződik, majd küldd el újra.",
           "Please wait for the spam check to finish, then send again.",
@@ -159,7 +177,7 @@ export default function ContactForm({ lang }: { lang: Lang }) {
       <div className="row2">
         <label className="fl note">
           {L("Név", "Name")}
-          <input name="name" autoComplete="name" required />
+          <input name="name" autoComplete="name" required {...bad("name")} />
         </label>
         <label className="fl note">
           {L("Cégnév", "Company")}
@@ -169,7 +187,12 @@ export default function ContactForm({ lang }: { lang: Lang }) {
       <div className="row2">
         <label className="fl note">
           E-mail
-          <input name="email" type="email" autoComplete="email" />
+          <input
+            name="email"
+            type="email"
+            autoComplete="email"
+            {...bad("email")}
+          />
         </label>
         <label className="fl note">
           {L("Telefon", "Phone")}
@@ -205,7 +228,7 @@ export default function ContactForm({ lang }: { lang: Lang }) {
         Website <input name="website" tabIndex={-1} autoComplete="off" />
       </label>
       <label className="consent">
-        <input type="checkbox" name="consent" value="1" />
+        <input type="checkbox" name="consent" value="1" {...bad("consent")} />
         <span>
           {L("Elfogadom az ", "I accept the ")}
           {/* in a new tab, so the filled-in form isn't lost */}
@@ -232,8 +255,8 @@ export default function ContactForm({ lang }: { lang: Lang }) {
         </button>
       </div>
       {problem && (
-        <p className="form-err" role="alert">
-          {problem}
+        <p className="form-err" role="alert" id="form-problem">
+          {problem.text}
         </p>
       )}
       {status === "error" && (
