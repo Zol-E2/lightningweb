@@ -159,7 +159,7 @@ export default function Shell({
               </ul>
             </div>
             <div>
-              <h2>Social</h2>
+              <h2>{hu ? "Közösségi média" : "Social"}</h2>
               <ul>
                 <li>
                   <a
