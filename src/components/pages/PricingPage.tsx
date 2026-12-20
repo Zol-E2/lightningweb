@@ -472,14 +472,30 @@ export default function PricingPage({ lang }: { lang: Lang }) {
                     <li>Google és Meta (Facebook, Instagram)</li>
                     <li>Minimum 39 000 Ft / hó</li>
                     <li>Egyszeri beállítás 29 000 Ft</li>
-                    <li>Próbahónap</li>
+                    <li>
+                      <span>
+                        Kötöttség nélküli első hónap
+                        <small>
+                          Az első hónap végéig felmondási idő nélkül
+                          lemondhatod.
+                        </small>
+                      </span>
+                    </li>
                   </ul>
                 ) : (
                   <ul className="ticks">
                     <li>Google and Meta (Facebook, Instagram)</li>
                     <li>Minimum 39,000 Ft / mo</li>
                     <li>One-off set-up 29,000 Ft</li>
-                    <li>Trial month</li>
+                    <li>
+                      <span>
+                        First month with no commitment
+                        <small>
+                          Cancel any time during the first month, no notice
+                          period.
+                        </small>
+                      </span>
+                    </li>
                   </ul>
                 )}
               </div>
@@ -488,13 +504,17 @@ export default function PricingPage({ lang }: { lang: Lang }) {
           <div className="pnote">
             {hu ? (
               <span>
-                <b>Éves előfizetésnél 2 hónap ingyen.</b> A hirdetésre szánt
+                <b>Éves előfizetésnél 1 hónap ingyen:</b> 12 hónapot 11 havi
+                díjért kapsz, egy összegben előre fizetve. A karbantartásra, a
+                Google / SEO-ra és a közösségi médiára vonatkozik. A hirdetésre szánt
                 összeget közvetlenül a Google-nek és a Meta-nak fizeted, én csak
                 a kezelési díjat számlázom.
               </span>
             ) : (
               <span>
-                <b>Pay yearly and get 2 months free.</b> Your ad budget is paid
+                <b>Pay yearly, get 1 month free:</b> 12 months for the price of
+                11, paid upfront. Applies to maintenance, Google / SEO and
+                social media. Your ad budget is paid
                 directly to Google and Meta; I only bill the management fee.
               </span>
             )}

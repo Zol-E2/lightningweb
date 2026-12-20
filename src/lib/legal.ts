@@ -211,6 +211,7 @@ Ezek az általános szerződési feltételek (ÁSZF) a LightningWeb által nyúj
 
 - Egyszeri munkáknál (weboldal, webshop) a megrendeléskor a vállalási ár **50%-a előleg**, a fennmaradó 50% az átadáskor fizetendő.
 - Havidíjas szolgáltatásoknál (karbantartás, SEO, közösségi média, hirdetéskezelés) a díj havonta előre fizetendő.
+- A fix havidíjas szolgáltatások (karbantartás, keresőoptimalizálás, közösségi média) éves előfizetéssel is megrendelhetők. Ilyenkor 12 hónapot 11 havi díjért biztosítunk, a díjat egy összegben, előre kell kifizetni. Ha a megrendelő az év közben felmond, a felmondási idő lejárta utáni, igénybe nem vett hónapok díját visszafizetjük. Az addig igénybe vett hónapokat ilyenkor a normál havidíjjal számoljuk el, a különbözetet a visszafizetésből levonjuk. A hirdetéskezelésre az éves kedvezmény nem vonatkozik.
 - A hirdetési költséget (amit a Google vagy a Meta számláz) a megrendelő közvetlenül fizeti a hirdetési platformnak; ez nem része a kezelési díjnak.
 - A számlát elektronikusan küldjük, a fizetési határidő 8 nap.
 
@@ -236,6 +237,7 @@ Ezek az általános szerződési feltételek (ÁSZF) a LightningWeb által nyúj
 ## 8. Felmondás
 
 - A havidíjas szolgáltatások a hónap végére, 30 napos felmondási idővel mondhatók fel írásban (e-mailben).
+- A hirdetéskezelés első hónapja próbahónap: a megrendelő a próbahónap végéig felmondási idő nélkül, e-mailben lemondhatja. Ilyenkor a szolgáltatás a próbahónap végén megszűnik, és csak a próbahónap díját, valamint az egyszeri beállítási díjat kell megfizetni.
 - Egyszeri munkánál, ha a megrendelő a munka megkezdése után eláll, az addig elvégzett munka arányos díja megilleti a szolgáltatót, amit az előlegből levonunk.
 - **Fogyasztónak minősülő megrendelő** (magánszemély) a szerződéskötéstől számított 14 napon belül indoklás nélkül elállhat (45/2014. (II. 26.) Korm. rendelet). Ha kifejezetten kéri, hogy a munkát ezen belül megkezdjük, elállás esetén az addig elvégzett munka arányos díját kell megfizetnie; a teljesen elvégzett szolgáltatás után az elállási jog megszűnik.
 
@@ -269,6 +271,7 @@ These general terms apply to the services provided by LightningWeb: website and 
 
 - For one-off projects (website, online store), a **50% deposit** is due on ordering and the remaining 50% on handover.
 - Monthly services (maintenance, SEO, social media, ad management) are paid monthly in advance.
+- Fixed monthly services (maintenance, SEO, social media) can also be ordered yearly. In that case we provide 12 months for the price of 11, paid upfront in one sum. If the client cancels during the year, we refund the fees for the unused months after the notice period. The months already used are then charged at the regular monthly fee, and the difference is deducted from the refund. The yearly discount does not apply to ad management.
 - Ad spend charged by Google or Meta is paid by the client directly to the ad platform and is not part of the management fee.
 - Invoices are sent electronically with 8 days' payment terms.
 
@@ -294,6 +297,7 @@ These general terms apply to the services provided by LightningWeb: website and 
 ## 8. Termination
 
 - Monthly services can be cancelled in writing (email) with 30 days' notice, effective at the end of the month.
+- The first month of ad management is a trial month: the client may cancel it by email at any time before the end of that month, without a notice period. The service then ends at the end of the trial month, and only the fee for that month and the one-off setup fee are due.
 - If the client withdraws from a one-off project after work has started, the provider is entitled to a proportional fee for the work done, deducted from the deposit.
 - **Consumers** (private individuals) may withdraw within 14 days of concluding the contract without giving reasons (Hungarian Government Decree 45/2014). If they expressly ask us to start within that period, they owe a proportional fee for work done; the right of withdrawal ends once the service is fully performed.
 

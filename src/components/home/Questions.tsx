@@ -137,12 +137,15 @@ export default function Questions({ lang }: { lang: Lang }) {
             {hu ? (
               <p>
                 Nincs hűségidő. A havi szolgáltatásokat 30 napos felmondással,
-                a hónap végére mondhatod le.
+                a hónap végére mondhatod le. Ha éves előfizetést választasz, 1
+                hónap ingyen jár, és év közben is lemondhatod.
               </p>
             ) : (
               <p>
                 No lock-in. Monthly services can be cancelled with 30
-                days&apos; notice, effective at the end of the month.
+                days&apos; notice, effective at the end of the month. If you pay
+                yearly, you get 1 month free, and you can still cancel during
+                the year.
               </p>
             )}
           </details>
