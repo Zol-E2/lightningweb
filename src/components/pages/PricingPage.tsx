@@ -412,14 +412,12 @@ export default function PricingPage({ lang }: { lang: Lang }) {
                 </div>
                 {hu ? (
                   <ul className="ticks">
-                    <li>Minimum 3 hónap</li>
                     <li>Havi 2 cikk</li>
                     <li>Helyezések követése</li>
                     <li>Havi jelentés</li>
                   </ul>
                 ) : (
                   <ul className="ticks">
-                    <li>Minimum 3 months</li>
                     <li>2 articles a month</li>
                     <li>Ranking tracking</li>
                     <li>Monthly report</li>
