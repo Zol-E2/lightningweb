@@ -31,7 +31,7 @@ export default function BlogPage({ lang }: { lang: Lang }) {
         <div className="grid-bg" />
         <div className="wrap">
           <span className="crumb mono">
-            <b>/</b> blog
+            <b>/</b> Blog
           </span>
           {hu ? (
             <h1>

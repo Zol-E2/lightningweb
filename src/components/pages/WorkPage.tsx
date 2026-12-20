@@ -8,7 +8,7 @@ export default function WorkPage({ lang }: { lang: Lang }) {
         <div className="grid-bg" />
         <div className="wrap">
           <span className="crumb mono">
-            <b>/</b> {hu ? <span>munkaink</span> : <span>work</span>}
+            <b>/</b> {hu ? <span>Munkáink</span> : <span>Work</span>}
           </span>
           {hu ? (
             <h1>

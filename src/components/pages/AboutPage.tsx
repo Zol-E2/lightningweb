@@ -30,7 +30,7 @@ export default function AboutPage({ lang }: { lang: Lang }) {
         <div className="grid-bg" />
         <div className="wrap">
           <span className="crumb mono">
-            <b>/</b> {hu ? <span>rolunk</span> : <span>about</span>}
+            <b>/</b> {hu ? <span>Rólunk</span> : <span>About</span>}
           </span>
           {hu ? (
             <h1>

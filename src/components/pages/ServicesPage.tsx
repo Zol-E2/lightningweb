@@ -8,7 +8,7 @@ export default function ServicesPage({ lang }: { lang: Lang }) {
         <div className="grid-bg" />
         <div className="wrap">
           <span className="crumb mono">
-            <b>/</b> {hu ? <span>szolgaltatasok</span> : <span>services</span>}
+            <b>/</b> {hu ? <span>Szolgáltatások</span> : <span>Services</span>}
           </span>
           {hu ? (
             <h1>

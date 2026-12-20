@@ -40,8 +40,8 @@ export default function CaseStudyPage({ lang, k }: { lang: Lang; k: RefKey }) {
         <div className="wrap">
           <span className="crumb mono">
             <b>/</b>{" "}
-            <Link href={href(lang, "work")}>{hu ? "munkaink" : "work"}</Link> /{" "}
-            {k}
+            <Link href={href(lang, "work")}>{hu ? "Munkáink" : "Work"}</Link> /{" "}
+            {r.name}
           </span>
           <h1>
             <Accent text={d.h1} />

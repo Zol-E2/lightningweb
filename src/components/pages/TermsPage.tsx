@@ -12,7 +12,7 @@ export default function TermsPage({ lang }: { lang: Lang }) {
         <div className="grid-bg" />
         <div className="wrap">
           <span className="crumb mono">
-            <b>/</b> {hu ? "aszf" : "terms"}
+            <b>/</b> {hu ? "ÁSZF" : "Terms"}
           </span>
           <h1>
             {hu

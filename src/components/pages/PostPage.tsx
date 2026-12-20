@@ -55,8 +55,8 @@ export default function PostPage({ lang, post }: { lang: Lang; post: Post }) {
         <div className="grid-bg" />
         <div className="wrap">
           <span className="crumb mono">
-            <b>/</b> <Link href={href(lang, "blog")}>blog</Link> /{" "}
-            {t.cat.toLowerCase()}
+            <b>/</b> <Link href={href(lang, "blog")}>Blog</Link> /{" "}
+            {t.cat}
           </span>
           <h1 className="post-h1">{t.title}</h1>
           <p className="lead">{t.desc}</p>

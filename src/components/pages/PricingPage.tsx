@@ -9,7 +9,7 @@ export default function PricingPage({ lang }: { lang: Lang }) {
         <div className="grid-bg" />
         <div className="wrap">
           <span className="crumb mono">
-            <b>/</b> {hu ? <span>arak</span> : <span>pricing</span>}
+            <b>/</b> {hu ? <span>Árak</span> : <span>Pricing</span>}
           </span>
           {hu ? (
             <h1>

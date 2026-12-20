@@ -9,7 +9,7 @@ export default function ContactPage({ lang }: { lang: Lang }) {
         <div className="grid-bg" />
         <div className="wrap">
           <span className="crumb mono">
-            <b>/</b> {hu ? <span>kapcsolat</span> : <span>contact</span>}
+            <b>/</b> {hu ? <span>Kapcsolat</span> : <span>Contact</span>}
           </span>
           {hu ? (
             <h1>

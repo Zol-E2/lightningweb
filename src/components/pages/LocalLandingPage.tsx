@@ -36,7 +36,7 @@ export default function LocalLandingPage({ p }: { p: LocalPage }) {
         <div className="grid-bg" />
         <div className="wrap">
           <span className="crumb mono">
-            <b>/</b> <span>weboldal készítés · {p.city.toLowerCase()}</span>
+            <b>/</b> <span>Weboldal készítés · {p.city}</span>
           </span>
           <h1>
             Weboldal készítés <span className="it">{p.inCity}</span>.
