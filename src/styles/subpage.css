@@ -16,7 +16,7 @@
   max-width: 120vw;
   background: radial-gradient(
     closest-side,
-    rgba(47, 208, 245, 0.12),
+    rgb(var(--volt-rgb) / 0.12),
     transparent 70%
   );
   z-index: -1;

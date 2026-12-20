@@ -58,7 +58,7 @@
   place-items: center;
   background: var(--ink-3);
   border: 1px solid var(--ink-line);
-  box-shadow: 0 0 40px rgba(47, 208, 245, 0.25);
+  box-shadow: 0 0 40px rgb(var(--volt-rgb) / 0.25);
 }
 .cta .mark svg {
   width: 15px;

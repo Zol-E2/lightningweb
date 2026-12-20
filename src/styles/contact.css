@@ -61,7 +61,7 @@
   border-radius: 24px;
   padding: 30px;
   background:
-    linear-gradient(140deg, rgba(47, 208, 245, 0.16), transparent 60%),
+    linear-gradient(140deg, rgb(var(--volt-rgb) / 0.16), transparent 60%),
     var(--ink-2);
   border: 1px solid var(--ink-line);
   display: grid;

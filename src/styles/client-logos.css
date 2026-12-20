@@ -24,13 +24,13 @@
   text-decoration: none;
 }
 .logo-row a:hover span {
-  color: var(--white, #fff);
+  color: var(--white);
 }
 .logo-row span {
   font-weight: 600;
   font-size: 19px;
   letter-spacing: -0.03em;
-  color: #8d949d;
+  color: var(--mute-d);
   display: inline-flex;
   align-items: center;
   gap: 8px;

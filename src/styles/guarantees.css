@@ -9,7 +9,7 @@
 }
 @media (min-width: 760px) {
   .guar {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 .g {
@@ -59,7 +59,7 @@
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #3a4048, #1c2026);
+  background: linear-gradient(135deg, var(--ink-line-2), var(--person-shade));
 }
 .person b {
   display: block;

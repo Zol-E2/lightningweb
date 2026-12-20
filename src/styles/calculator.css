@@ -62,7 +62,7 @@
 }
 .types input:checked + label {
   border-color: var(--volt);
-  background: rgba(47, 208, 245, 0.08);
+  background: rgb(var(--volt-rgb) / 0.08);
 }
 .types input:focus-visible + label {
   outline: 2px solid var(--volt);
@@ -91,7 +91,7 @@
   border-radius: 24px;
   padding: clamp(22px, 3vw, 32px);
   background:
-    linear-gradient(160deg, rgba(47, 208, 245, 0.14), transparent 55%),
+    linear-gradient(160deg, rgb(var(--volt-rgb) / 0.14), transparent 55%),
     var(--ink-2);
   border: 1px solid var(--volt);
   display: grid;
@@ -106,7 +106,7 @@
   gap: 8px;
 }
 .wire div {
-  border: 1px dashed #3a4048;
+  border: 1px dashed var(--ink-line-2);
   border-radius: 9px;
   display: flex;
   flex-direction: column;
@@ -114,7 +114,7 @@
   padding: 6px 7px;
   font-size: 12px;
   line-height: 1.2;
-  color: #b3b9c1;
+  color: var(--text-d-2);
   overflow-wrap: anywhere;
   hyphens: auto;
 }

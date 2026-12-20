@@ -60,7 +60,7 @@
 }
 .chk-form.shake {
   animation: shake 0.4s;
-  border-color: #ff5d5d;
+  border-color: var(--bad);
 }
 @keyframes shake {
   25% {
@@ -107,7 +107,7 @@
   display: grid;
   gap: 22px;
   align-content: start;
-  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 40px 80px -40px rgb(var(--black-rgb) / 0.8);
   /* never wider than the screen, whatever the text size */
   grid-template-columns: minmax(0, 1fr);
   min-width: 0;

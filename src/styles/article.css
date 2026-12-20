@@ -25,7 +25,7 @@
 }
 .article p,
 .article li {
-  color: #2c3138;
+  color: var(--dark-2);
 }
 .article ul {
   margin: 0;
@@ -43,7 +43,7 @@
 }
 .article .tip {
   border-left: 3px solid var(--volt);
-  background: #fff;
+  background: var(--pure-white);
   padding: 16px 20px;
   border-radius: 0 14px 14px 0;
 }
@@ -93,7 +93,7 @@
 }
 .legal-text .tip {
   border-left: 3px solid var(--volt);
-  background: #fff;
+  background: var(--pure-white);
   padding: 14px 18px;
   border-radius: 0 12px 12px 0;
 }

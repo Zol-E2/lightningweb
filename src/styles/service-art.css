@@ -19,14 +19,14 @@
   gap: 14px;
   padding: 18px;
   margin-bottom: 8px;
-  background: #fff;
+  background: var(--pure-white);
   border: 1px solid var(--paper-line);
   border-radius: 14px;
 }
 .art-site i {
   display: block;
   border-radius: 6px;
-  background: #dfe3e8;
+  background: var(--mock-line);
 }
 .art-site > div > i {
   transform-origin: left;
@@ -35,7 +35,7 @@
 .art-site .ti {
   height: 14px;
   width: 90%;
-  background: #22272e;
+  background: var(--mock-ink);
 }
 .art-site .ti.s {
   width: 62%;
@@ -62,7 +62,7 @@
   position: relative;
   min-height: 130px;
   border-radius: 10px;
-  background: #d9f5fc;
+  background: var(--volt-tint);
   overflow: hidden;
   transform-origin: bottom;
   transition: transform 0.8s var(--d) var(--ease);
@@ -74,7 +74,7 @@
   bottom: 0;
   width: 60%;
   height: 46%;
-  background: #9fe6f7;
+  background: var(--volt-soft);
   clip-path: polygon(0 100%, 35% 30%, 55% 65%, 75% 40%, 100% 100%);
 }
 .art-site .mob {
@@ -87,8 +87,8 @@
   display: grid;
   gap: 5px;
   align-content: start;
-  background: #fff;
-  border: 3px solid #22272e;
+  background: var(--pure-white);
+  border: 3px solid var(--mock-ink);
   border-radius: 14px;
   transition:
     opacity 0.6s var(--d),
@@ -100,7 +100,7 @@
 }
 .art-site .mob i:first-child {
   height: 24px;
-  background: #d9f5fc;
+  background: var(--volt-tint);
 }
 .art-site .mob i:last-child {
   height: 12px;
@@ -122,7 +122,7 @@
   display: grid;
   gap: 8px;
   padding: 12px;
-  background: #fff;
+  background: var(--pure-white);
   color: var(--dark);
   border: 1px solid var(--paper-line);
   border-radius: 14px;
@@ -161,8 +161,8 @@
   place-items: center;
   height: 42px;
   border-radius: 999px;
-  background: #22272e;
-  color: #fff;
+  background: var(--mock-ink);
+  color: var(--pure-white);
   font-size: 14px;
   font-weight: 500;
   overflow: hidden;
@@ -171,7 +171,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: #4a525c;
+  background: var(--mock-btn);
   transform-origin: left;
   transition: transform 0.9s 0.3s var(--ease);
 }
@@ -184,7 +184,7 @@
   display: grid;
   place-items: center;
   background: var(--ok);
-  color: #03140b;
+  color: var(--ok-ink);
   transition: opacity 0.35s 1.3s;
 }
 .art-shop.wait .pay::before {
@@ -197,7 +197,7 @@
   display: grid;
   gap: 6px;
   padding: 14px;
-  background: #fff;
+  background: var(--pure-white);
   border: 1px solid var(--paper-line);
   border-radius: 14px;
 }
@@ -210,13 +210,13 @@
   border: 1px solid var(--paper-line);
   border-radius: 999px;
   font-size: 14px;
-  color: #3a414a;
+  color: var(--mock-query);
 }
 .art-search .q svg {
   width: 14px;
   height: 14px;
   flex: none;
-  color: #8a929c;
+  color: var(--mock-icon);
 }
 /* typing: a white cover with a caret steps off the finished text */
 .art-search .q span {
@@ -228,7 +228,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: #fff;
+  background: var(--pure-white);
   border-left: 2px solid var(--volt);
   transform: translateX(101%);
   transition: transform 1.2s steps(22);
@@ -247,16 +247,16 @@
   width: 78%;
   height: 6px;
   border-radius: 3px;
-  background: #dfe3e8;
+  background: var(--mock-line);
 }
 .art-search .r i:first-child {
   width: 46%;
   height: 8px;
-  background: #9aa3ad;
+  background: var(--mock-title);
 }
 .art-search .me {
   z-index: 1;
-  background: #e8f9fd;
+  background: var(--volt-wash);
 }
 .art-search .me i:first-child {
   width: 34%;
@@ -293,7 +293,7 @@
 .art-ads i {
   flex: 1;
   border-radius: 6px 6px 0 0;
-  background: #1d2a33;
+  background: var(--mock-week);
   transform-origin: bottom;
   transition: transform 0.7s var(--d) var(--ease);
 }

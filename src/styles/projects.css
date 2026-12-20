@@ -24,7 +24,7 @@
   background:
     radial-gradient(
       120% 90% at 85% 10%,
-      rgba(47, 208, 245, 0.2),
+      rgb(var(--volt-rgb) / 0.2),
       transparent 55%
     ),
     linear-gradient(160deg, var(--ink-3), var(--ink));
@@ -33,12 +33,13 @@
   place-items: center;
 }
 .shot .frame {
+  position: relative;
   width: 76%;
   aspect-ratio: 16/10;
   border-radius: 10px;
   background: var(--ink-2);
   border: 1px solid var(--ink-line);
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 30px 60px -20px rgb(var(--black-rgb) / 0.7);
   display: grid;
   grid-template-rows: 22px 1fr;
   overflow: hidden;

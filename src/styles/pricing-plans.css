@@ -1,11 +1,11 @@
 .plan.dark {
-  background: linear-gradient(180deg, #0e1013, #07080a);
-  color: #eceef0;
-  border-color: #23272d;
+  background: linear-gradient(180deg, var(--ink-2), var(--ink));
+  color: var(--paper);
+  border-color: var(--ink-line);
 }
 .plan.dark p,
 .plan.dark .ticks {
-  color: #9aa1aa;
+  color: var(--mute-d-2);
 }
 .plan.dark .price.q {
   font-size: clamp(26px, 2.4vw, 32px);
@@ -32,27 +32,27 @@
 }
 .plan.pop {
   border: 2px solid var(--ink);
-  box-shadow: 0 30px 60px -36px rgba(7, 8, 10, 0.45);
+  box-shadow: 0 30px 60px -36px rgb(var(--ink-rgb) / 0.45);
 }
 .plan.pop .pillb {
   background: var(--ink);
-  color: #fff;
+  color: var(--pure-white);
 }
 .plan.nx {
   background:
     radial-gradient(
       120% 70% at 100% 0%,
-      rgba(47, 208, 245, 0.22),
+      rgb(var(--volt-rgb) / 0.22),
       transparent 55%
     ),
-    linear-gradient(180deg, #0f1216, #07080a);
-  color: #eceef0;
+    linear-gradient(180deg, var(--ink-2-top), var(--ink));
+  color: var(--paper);
   border: 0;
   isolation: isolate;
   overflow: hidden;
-  box-shadow: 0 40px 80px -30px rgba(10, 127, 158, 0.55);
-  --mute: #9aa1aa;
-  --line: #23272d;
+  box-shadow: 0 40px 80px -30px rgb(var(--volt-mid-rgb) / 0.55);
+  --mute: var(--mute-d-2);
+  --line: var(--ink-line);
   --acc: var(--volt);
 }
 .plan.nx::before {
@@ -63,12 +63,12 @@
   padding: 1.5px;
   background: conic-gradient(
     from 0deg,
-    #2fd0f5,
+    var(--volt),
     transparent 30%,
     transparent 60%,
-    #2fd0f5 85%,
-    #a8efff,
-    #2fd0f5
+    var(--volt) 85%,
+    var(--volt-pale),
+    var(--volt)
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -78,8 +78,8 @@
   z-index: -1;
 }
 .plan.nx .pillb {
-  background: linear-gradient(90deg, #2fd0f5, #a8efff);
-  color: #07080a;
+  background: linear-gradient(90deg, var(--volt), var(--volt-pale));
+  color: var(--ink);
 }
 .nx-mark {
   width: 38px;
@@ -87,8 +87,8 @@
   border-radius: 12px;
   display: grid;
   place-items: center;
-  background: rgba(47, 208, 245, 0.12);
-  border: 1px solid rgba(47, 208, 245, 0.35);
+  background: rgb(var(--volt-rgb) / 0.12);
+  border: 1px solid rgb(var(--volt-rgb) / 0.35);
 }
 .nx-mark svg {
   width: 12px;
@@ -103,13 +103,13 @@
   font-size: clamp(22px, 2vw, 26px);
   line-height: 1.15;
   letter-spacing: -0.03em;
-  color: #fff;
+  color: var(--pure-white);
 }
 .plan.nx > p:not(.nx-line) {
-  color: #9aa1aa;
+  color: var(--mute-d-2);
 }
 .plan.nx .ticks {
-  color: #cfd4da;
+  color: var(--text-d);
 }
 @media (min-width: 960px) {
   .plans.four .plan.nx {
@@ -122,20 +122,12 @@
   padding: clamp(20px, 3vw, 34px);
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.025),
+    rgb(var(--white-rgb) / 0.025),
     transparent 40%
   );
 }
 .pgroup + .pgroup {
   margin-top: 28px;
-}
-.pgroup.mk {
-  background: radial-gradient(
-    90% 60% at 100% 0%,
-    rgba(47, 208, 245, 0.09),
-    transparent 60%
-  );
-  border-color: rgba(47, 208, 245, 0.25);
 }
 .pg-head {
   display: flex;
@@ -177,28 +169,28 @@
   background:
     radial-gradient(
       120% 90% at 100% 0%,
-      rgba(47, 208, 245, 0.16),
+      rgb(var(--volt-rgb) / 0.16),
       transparent 60%
     ),
-    linear-gradient(180deg, rgba(47, 208, 245, 0.06), rgba(47, 208, 245, 0.02));
-  border: 1px solid rgba(47, 208, 245, 0.4);
-  box-shadow: 0 40px 90px -50px rgba(47, 208, 245, 0.35);
+    linear-gradient(180deg, rgb(var(--volt-rgb) / 0.06), rgb(var(--volt-rgb) / 0.02));
+  border: 1px solid rgb(var(--volt-rgb) / 0.4);
+  box-shadow: 0 40px 90px -50px rgb(var(--volt-rgb) / 0.35);
 }
 .pgroup.mk .pg-head {
-  border-bottom-color: rgba(47, 208, 245, 0.25);
+  border-bottom-color: rgb(var(--volt-rgb) / 0.25);
 }
 .pgroup.mk .pg-ic {
   background: var(--volt);
   color: var(--ink);
 }
 .pgroup.mk .plan {
-  background: rgba(7, 8, 10, 0.75);
-  border-color: rgba(47, 208, 245, 0.22);
+  background: rgb(var(--ink-rgb) / 0.75);
+  border-color: rgb(var(--volt-rgb) / 0.22);
   border-top: 2px solid var(--volt);
 }
 .pgroup:not(.mk) .pg-ic {
   background: var(--ink-3);
-  color: #cfd4da;
+  color: var(--text-d);
 }
 .pg-join {
   display: flex;

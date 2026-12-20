@@ -10,7 +10,7 @@
   padding: 10px max(12px, env(safe-area-inset-right, 0px))
     calc(10px + env(safe-area-inset-bottom, 0px))
     max(12px, env(safe-area-inset-left, 0px));
-  background: rgba(7, 8, 10, 0.88);
+  background: rgb(var(--ink-rgb) / 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-top: 1px solid var(--ink-line);

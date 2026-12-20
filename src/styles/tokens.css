@@ -13,6 +13,59 @@
   --volt: #2fd0f5;
   --volt-deep: #08738f;
   --ok: #34d17f;
+
+  /* Further greys of the dark and light sections */
+  --ink-2-top: #0f1216;
+  --ink-line-2: #3a4048;
+  --text-d: #cfd4da;
+  --text-d-2: #b3b9c1;
+  --mute-d-2: #9aa1aa;
+  --dark-2: #2c3138;
+  --mute-l-2: #555b63;
+  --paper-skel: #e3e6e9;
+  --pure-white: #fff;
+  --black: #000;
+  --phone-frame: #111;
+  --shade: #1a1a1a;
+  --person-shade: #1c2026;
+  --portrait: #e9e9ea;
+
+  /* Lighter steps of the accent */
+  --volt-pale: #a8efff;
+  --volt-soft: #9fe6f7;
+  --volt-tint: #d9f5fc;
+  --volt-wash: #e8f9fd;
+
+  /* Errors and weak results */
+  --bad: #ff5d5d;
+  --bad-text: #ff8a8a;
+  --bad-deep: #c43c3c;
+  --bad-tint: #f9e1e1;
+
+  /* Drawn browser windows and service drawings */
+  --mock-bar: #e9ebee;
+  --mock-dot: #c6cad0;
+  --mock-url: #6b727b;
+  --mock-secure: #34a36b;
+  --mock-line: #dfe3e8;
+  --mock-ink: #22272e;
+  --mock-btn: #4a525c;
+  --mock-query: #3a414a;
+  --mock-icon: #8a929c;
+  --mock-title: #9aa3ad;
+  --mock-week: #1d2a33;
+  --ok-ink: #03140b;
+
+  /* The same colours as numbers, for see-through versions: rgb(var(--volt-rgb) / 0.2) */
+  --volt-rgb: 47 208 245;
+  --white-rgb: 255 255 255;
+  --black-rgb: 0 0 0;
+  --ink-rgb: 7 8 10;
+  --ink-2-rgb: 14 16 19;
+  --ink-3-rgb: 22 25 30;
+  --ok-rgb: 52 209 127;
+  --volt-mid-rgb: 10 127 158;
+
   --sans: var(--font-sans), "Inter", "Helvetica Neue", Arial, sans-serif;
   --mono: var(--font-mono), ui-monospace, Menlo, monospace;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);

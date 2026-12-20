@@ -71,8 +71,8 @@ a.ind {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #f9e1e1;
-  color: #c43c3c;
+  background: var(--bad-tint);
+  color: var(--bad-deep);
   font-size: 13px;
 }
 .feat {
