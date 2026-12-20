@@ -27,6 +27,7 @@ export default function PostPage({ lang, post }: { lang: Lang; post: Post }) {
           "@type": "BlogPosting",
           headline: t.title,
           description: t.desc,
+          image: `${SITE_URL}/og.png`,
           datePublished: post.date,
           dateModified: post.date,
           inLanguage: lang,
