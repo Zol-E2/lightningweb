@@ -9,6 +9,7 @@ import {
   useState,
 } from "react";
 import { CONTACT, href, type Lang, type PageKey } from "@/lib/i18n";
+import LangSwitch from "@/components/LangSwitch";
 import { Bolt } from "@/components/Icon";
 
 const LINKS: {
@@ -167,27 +168,7 @@ export default function Nav({
             ))}
           </nav>
           <div className="nav-r">
-            <div className="lang" role="group" aria-label="Nyelv / Language">
-              {/* A real link to the same page in the other language (good for SEO too). */}
-              {hu ? (
-                <span aria-current="true" lang="hu">
-                  HU
-                </span>
-              ) : (
-                <a href={alt} hrefLang="hu" lang="hu">
-                  HU
-                </a>
-              )}
-              {hu ? (
-                <a href={alt} hrefLang="en" lang="en">
-                  EN
-                </a>
-              ) : (
-                <span aria-current="true" lang="en">
-                  EN
-                </span>
-              )}
-            </div>
+            <LangSwitch lang={lang} alt={alt} />
             <Link className="btn btn-volt cta-s" href={href(lang, "contact")}>
               {hu ? "Ajánlatkérés" : "Get a quote"}
             </Link>

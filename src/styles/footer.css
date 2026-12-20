@@ -133,6 +133,25 @@ footer {
     grid-template-columns: 1.6fr 1fr 1fr 1fr;
   }
 }
+.foot-about p,
+.foot-about address {
+  color: var(--mute-d);
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 38ch;
+  margin-top: 18px;
+}
+.foot-about address {
+  font-size: 13px;
+  font-style: normal;
+  margin-top: 14px;
+}
+/* the logo is taller than the column titles: lift it, so the first lines are level */
+@media (min-width: 900px) {
+  .foot-about .brand {
+    margin-top: -4px;
+  }
+}
 .foot h2 {
   font-weight: 400;
   font-size: 14px;
@@ -162,16 +181,17 @@ footer {
   padding-block: 22px;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 12px 24px;
   color: var(--mute-d);
 }
-.legal a {
+.legal > span a {
   display: inline-block;
   padding-block: 4px;
   text-decoration: none;
   margin-right: 18px;
 }
-.legal a:hover {
+.legal > span a:hover {
   color: var(--white);
 }

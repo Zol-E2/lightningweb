@@ -1,11 +1,13 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { CONTACT, href, type Lang, type PageKey } from "@/lib/i18n";
+import LangSwitch from "@/components/LangSwitch";
 import Nav from "@/components/Nav";
 import MobileBar from "@/components/interactive/MobileBar";
 import NextSlot from "@/components/interactive/NextSlot";
 import PlayOnce from "@/components/interactive/PlayOnce";
 import { Bolt } from "@/components/Icon";
+import { COMPANY } from "@/lib/legal";
 import { LOCAL } from "@/lib/local";
 
 /** Page frame: menu, closing call-to-action, footer and the mobile action bar. */
@@ -68,7 +70,7 @@ export default function Shell({
       <footer>
         <div className="wrap">
           <div className="foot">
-            <div>
+            <div className="foot-about">
               <Link
                 className="brand"
                 href={href(lang, "home")}
@@ -81,6 +83,21 @@ export default function Shell({
                   Lightning<span>Web</span>
                 </span>
               </Link>
+              <p>
+                {hu
+                  ? "Weboldal, webshop és online marketing kisvállalkozásoknak, Szabolcsban, Hajdú-Biharban és online országosan."
+                  : "Websites, online shops and marketing for small businesses in eastern Hungary and nationwide."}
+              </p>
+              <address>
+                {COMPANY.name}
+                <br />
+                {hu ? "Székhely: " : "Registered office: "}
+                {COMPANY.seat}
+                {!hu && ", Hungary"}
+                <br />
+                {hu ? "Adószám: " : "Tax number: "}
+                {COMPANY.tax}
+              </address>
             </div>
             <div>
               <h2>{hu ? "Oldalak" : "Pages"}</h2>
@@ -175,10 +192,11 @@ export default function Shell({
             <span>© 2026 LightningWeb</span>
             <span>
               <Link href={href(lang, "privacy")}>
-                {hu ? "Adatkezelés és impresszum" : "Privacy & imprint"}
+                {hu ? "Adatkezelés" : "Privacy"}
               </Link>
               <Link href={href(lang, "terms")}>{hu ? "ÁSZF" : "Terms"}</Link>
             </span>
+            <LangSwitch lang={lang} alt={alt} />
           </div>
         </div>
       </footer>
