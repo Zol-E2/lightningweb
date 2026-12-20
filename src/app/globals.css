@@ -970,11 +970,6 @@ header.nav {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes bob {
-    50% {
-      transform: translateY(-8px);
-    }
-  }
   .swap {
     animation: swap 0.6s var(--ease);
   }
@@ -1025,11 +1020,13 @@ header.nav {
   left: 0;
   bottom: 0;
   height: 2px;
-  width: 0;
+  width: 100%;
   background: var(--volt);
+  transform: scaleX(0);
+  transform-origin: left;
 }
 .tabs button[aria-selected="true"] .prog {
-  width: 100%;
+  transform: none;
 }
 @media (prefers-reduced-motion: no-preference) {
   .tabs button[aria-selected="true"] .prog {
@@ -1037,10 +1034,7 @@ header.nav {
   }
   @keyframes prog {
     from {
-      width: 0;
-    }
-    to {
-      width: 100%;
+      transform: scaleX(0);
     }
   }
 }
@@ -1127,13 +1121,10 @@ header.nav {
   overflow: hidden;
   text-decoration: none;
   min-width: 0;
-  transition:
-    border-color 0.3s,
-    transform 0.4s var(--ease);
+  transition: border-color 0.3s;
 }
 .tile:hover {
   border-color: var(--acc);
-  transform: translateY(-3px);
 }
 .tile .tt {
   display: grid;
@@ -1282,6 +1273,7 @@ header.nav {
   width: 100%;
   border-radius: 999px;
   background: #9aa1aa;
+  transform-origin: left;
 }
 .lane.fast .track i {
   background: var(--volt);
@@ -1462,6 +1454,12 @@ header.nav {
   }
   .steps::after {
     background: var(--volt);
+    transform-origin: left;
+    transition: transform 1.4s var(--ease);
+  }
+  .steps.wait::after {
+    transform: scaleX(0);
+    transition: none;
   }
 }
 
@@ -1982,7 +1980,6 @@ header.nav {
 }
 .post:hover {
   border-color: var(--acc);
-  transform: translateY(-4px);
 }
 .post .cover {
   aspect-ratio: 16/10;
@@ -2309,22 +2306,6 @@ footer {
 }
 
 /* ===== v5 additions ===== */
-.pre {
-  opacity: 0;
-}
-.in {
-  animation: rv 0.5s var(--ease) both;
-}
-@keyframes rv {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
 .tile .ill {
   position: relative;
 }
@@ -2562,16 +2543,6 @@ footer {
   stroke-linecap: round;
   stroke-dasharray: 201;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .gauge .fg {
-    animation: gfill 1.2s var(--ease) both;
-  }
-  @keyframes gfill {
-    from {
-      stroke-dashoffset: 201;
-    }
-  }
-}
 .gauge b {
   position: absolute;
   inset: 0;
@@ -2661,9 +2632,10 @@ footer {
   display: block;
   height: 100%;
   background: var(--volt);
-  width: 0;
-  transition: width 0.6s linear;
+  width: 100%;
+  transition: transform 0.6s linear;
   box-shadow: 0 0 12px var(--volt);
+  transform-origin: left;
 }
 
 /* calculator */
@@ -3330,7 +3302,6 @@ a.ind {
 }
 .wcard:hover {
   border-color: #3a4048;
-  transform: translateY(-4px);
 }
 .wcard .ic {
   width: 48px;
@@ -3497,7 +3468,7 @@ a.ind {
   border-radius: inherit;
   padding: 1.5px;
   background: conic-gradient(
-    from var(--nxa, 0deg),
+    from 0deg,
     #2fd0f5,
     transparent 30%,
     transparent 60%,
@@ -3511,22 +3482,6 @@ a.ind {
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   z-index: -1;
-  animation: nxspin 6s linear infinite;
-}
-@property --nxa {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-@keyframes nxspin {
-  to {
-    --nxa: 360deg;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .plan.nx::before {
-    animation: none;
-  }
 }
 .plan.nx .pillb {
   background: linear-gradient(90deg, #2fd0f5, #a8efff);
@@ -3872,22 +3827,13 @@ a.ind {
 .types > span {
   display: contents;
 }
-/* calmer motion: no endless effects where they add nothing */
 .float,
 .pbadge {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   background: rgba(14, 16, 19, 0.94);
 }
-.plan.nx::before {
-  animation: none;
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .plan.nx:hover::before {
-    animation: nxspin 4s linear infinite;
-  }
-}
-/* skeletons: shimmer placeholder until an image (or page) has loaded */
+/* skeletons: still placeholder until an image (or page) has loaded */
 .skel {
   position: relative;
   background:
@@ -3911,11 +3857,6 @@ a.ind {
       0 0 / 300% 100%,
     #e3e6e9;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .skel {
-    animation: skel 1.4s linear infinite;
-  }
-}
 img.ld:not([data-loaded]) {
   background:
     linear-gradient(
@@ -3926,19 +3867,6 @@ img.ld:not([data-loaded]) {
       )
       0 0 / 300% 100%,
     var(--ink-2);
-}
-@media (prefers-reduced-motion: no-preference) {
-  img.ld:not([data-loaded]) {
-    animation: skel 1.4s linear infinite;
-  }
-}
-@keyframes skel {
-  from {
-    background-position: 100% 0;
-  }
-  to {
-    background-position: -50% 0;
-  }
 }
 .sk-page {
   min-height: 100vh;
@@ -4550,5 +4478,40 @@ img.ld:not([data-loaded]) {
   .cases.compact .live-dot,
   .cases.compact .meta span:last-child {
     display: none;
+  }
+}
+/* ===== PAGE ENTRANCE =====
+   One sequence in the hero, nothing on the other sections. The title and the
+   mock-up stay visible while they move, so the first paint is not delayed. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > *,
+  .hero .show {
+    animation: rise 0.7s var(--ease) both;
+  }
+  .hero-copy > :nth-child(n + 2) {
+    animation-name: rise-in;
+  }
+  .hero-copy > :nth-child(2) {
+    animation-delay: 80ms;
+  }
+  .hero-copy > :nth-child(3) {
+    animation-delay: 160ms;
+  }
+  .hero-copy > :nth-child(4) {
+    animation-delay: 240ms;
+  }
+  .hero .show {
+    animation-delay: 160ms;
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(16px);
+    }
+  }
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
   }
 }

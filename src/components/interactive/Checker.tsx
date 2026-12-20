@@ -269,7 +269,7 @@ export default function Checker({ lang }: { lang: Lang }) {
             </div>
             <div className="scanbar">
               <i
-                style={{ width: `${((scan.step + 1) / steps.length) * 100}%` }}
+                style={{ transform: `scaleX(${(scan.step + 1) / steps.length})` }}
               />
             </div>
             <div className="scan">

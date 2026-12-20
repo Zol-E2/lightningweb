@@ -25,8 +25,8 @@ export default function Race({ children }: { children: ReactNode }) {
           const te = ln.querySelector<HTMLElement>(".t")!;
           const to = parseFloat(te.dataset.to ?? "1");
           const p = Math.min(elapsed / to, 1);
-          ln.querySelector<HTMLElement>(".track i")!.style.width =
-            `${p * 100}%`;
+          ln.querySelector<HTMLElement>(".track i")!.style.transform =
+            `scaleX(${p})`;
           te.textContent = `${Math.min(elapsed, to).toFixed(1)} s`;
           ln.querySelector<HTMLElement>(".out")!.style.opacity =
             p < 1 ? ".3" : "1";

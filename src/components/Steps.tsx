@@ -32,7 +32,7 @@ const STEPS: Record<Lang, [string, string][]> = {
 /** The four steps of a project (home page). */
 export default function Steps({ lang }: { lang: Lang }) {
   return (
-    <ol className="steps">
+    <ol className="steps fx">
       {STEPS[lang].map(([title, text], i) => (
         <li key={title}>
           <span className="ic">
