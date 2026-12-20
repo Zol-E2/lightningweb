@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Wireframe from "@/components/Wireframe";
 import { href, type Lang } from "@/lib/i18n";
 import { setDraft } from "@/lib/draft";
 import { PRICE, formatFt, type SiteType } from "@/lib/prices";
@@ -9,7 +10,7 @@ import { PRICE, formatFt, type SiteType } from "@/lib/prices";
 type Extra = keyof typeof PRICE.extra | "lang";
 type Monthly = keyof typeof PRICE.monthly;
 
-/** Price calculator: guide price for a site + monthly services, can be sent with the enquiry. */
+/** Planner: sketch and guide price of a site + monthly services, can be sent with the enquiry. */
 export default function Calculator({ lang }: { lang: Lang }) {
   const hu = lang === "hu";
   const L = (h: string, e: string) => (hu ? h : e);
@@ -17,6 +18,12 @@ export default function Calculator({ lang }: { lang: Lang }) {
   const [pages, setPages] = useState(8);
   const [extras, setExtras] = useState<Set<Extra>>(new Set(["copy"]));
   const [monthly, setMonthly] = useState<Set<Monthly>>(new Set(["care"]));
+  const [copied, setCopied] = useState<"yes" | "failed" | null>(null);
+  useEffect(() => {
+    if (!copied) return;
+    const t = setTimeout(() => setCopied(null), 2500);
+    return () => clearTimeout(t);
+  }, [copied]);
 
   const toggle = <T,>(set: Set<T>, v: T, apply: (s: Set<T>) => void) => {
     const n = new Set(set);
@@ -83,14 +90,43 @@ export default function Calculator({ lang }: { lang: Lang }) {
     0,
   );
 
+  /* --- the site map --- */
+  const pageNames = (
+    hu
+      ? "Főoldal,Rólunk,Szolgáltatások,Kapcsolat,Referenciák,GYIK,Árak,Csapat"
+      : "Home,About,Services,Contact,Work,FAQ,Pricing,Team"
+  )
+    .split(",")
+    .slice(0, pages);
+  const special = [
+    ...(extras.has("blog") ? ["Blog"] : []),
+    ...(type === "shop"
+      ? [L("Termékek", "Products"), L("Kosár", "Cart")]
+      : []),
+  ];
+  const unnamed = pages - pageNames.length;
+  const siteMap = [
+    ...pageNames,
+    ...special,
+    ...(unnamed ? [L(`még ${unnamed} aloldal`, `${unnamed} more pages`)] : []),
+  ].join(", ");
+
   const summary =
     L("Árkalkulátor összesítés:", "Calculator summary:") +
+    `\n${L("Oldaltérkép: ", "Site map: ")}${siteMap}` +
+    (extras.has("lang") ? L(" (két nyelven)", " (in two languages)") : "") +
     "\n" +
     rows.map((r) => `• ${r[0]}`).join("\n") +
     (mList.length
       ? `\n${L("Havi: ", "Monthly: ")}${mList.map((m) => monthlyNames[m]).join(", ")}`
       : "") +
     `\n${L("Becsült ár: ", "Estimate: ")}${formatFt(once)}${month ? ` + ${formatFt(month)}${L("/hó", "/mo")}` : ""}`;
+
+  const copy = () =>
+    navigator.clipboard.writeText(summary).then(
+      () => setCopied("yes"),
+      () => setCopied("failed"),
+    );
 
   return (
     <div className="calc">
@@ -168,6 +204,13 @@ export default function Calculator({ lang }: { lang: Lang }) {
         </div>
       </div>
       <aside className="calc-out" aria-live="polite">
+        <Wireframe
+          lang={lang}
+          pages={pageNames}
+          special={special}
+          total={pages}
+          twoLanguages={extras.has("lang")}
+        />
         <span className="note" style={{ color: "var(--volt)" }}>
           {L("Becsült ár", "Estimate")}
         </span>
@@ -182,6 +225,10 @@ export default function Calculator({ lang }: { lang: Lang }) {
             </li>
           ))}
         </ul>
+        <p className="calc-map">
+          {L("Oldaltérkép: ", "Site map: ")}
+          {siteMap}
+        </p>
         <div className="mo">
           <span>{L("Havidíj", "Monthly")}</span>
           <b>
@@ -195,6 +242,13 @@ export default function Calculator({ lang }: { lang: Lang }) {
         >
           {L("Ajánlatot kérek ezzel", "Request a quote with this")}
         </Link>
+        <button className="btn btn-line" type="button" onClick={copy}>
+          {copied === "yes"
+            ? L("Másolva", "Copied")
+            : copied === "failed"
+              ? L("Nem sikerült másolni", "Copying failed")
+              : L("Összefoglaló másolása", "Copy the summary")}
+        </button>
         <span
           className="note"
           style={{ color: "var(--mute-d)", fontSize: "12px" }}
