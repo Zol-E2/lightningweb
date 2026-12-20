@@ -228,14 +228,13 @@ export default function Nav({
         </div>
         <div className="wrap ov-body">
           <ul className="ov-links">
-            {LINKS.map((l, n) => (
+            {LINKS.map((l) => (
               <li key={l.key}>
                 <Link
                   href={href(lang, l.key)}
                   className={page === l.key ? "on" : undefined}
                   onClick={close}
                 >
-                  <small>{String(n + 1).padStart(2, "0")}</small>
                   <span>{hu ? l.hu : l.en}</span>
                   <em>{hu ? l.subHu : l.subEn}</em>
                 </Link>

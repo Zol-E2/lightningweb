@@ -6,6 +6,7 @@ import Showcase from "@/components/interactive/Showcase";
 import Checker from "@/components/interactive/Checker";
 import Race from "@/components/interactive/Race";
 import CaseGrid from "@/components/CaseGrid";
+import Steps from "@/components/Steps";
 import JsonLd from "@/components/JsonLd";
 
 // Google PageSpeed scores of lightningweb.hu on mobile. Update the date
@@ -809,84 +810,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
               </p>
             )}
           </div>
-          <div className="steps">
-            <div className="step">
-              <div className="n">
-                <b>1</b>
-                {hu ? <span>1. nap</span> : <span>Day 1</span>}
-              </div>
-              {hu ? <h3>Beszélgetünk</h3> : <h3>We talk</h3>}
-              {hu ? (
-                <p>
-                  Egy ingyenes hívásban elmondod, mivel foglalkozol és mit
-                  szeretnél elérni.
-                </p>
-              ) : (
-                <p>
-                  On a free call you tell me what you do and what you want to
-                  achieve.
-                </p>
-              )}
-              <span className="who you">
-                {hu ? <span>Te</span> : <span>You</span>}
-              </span>
-            </div>
-            <div className="step">
-              <div className="n">
-                <b>2</b>
-                {hu ? <span>1. hét</span> : <span>Week 1</span>}
-              </div>
-              {hu ? <h3>Megtervezem</h3> : <h3>I design</h3>}
-              {hu ? (
-                <p>
-                  Elkészítem az oldal látványtervét, a szövegeket is én írom.
-                </p>
-              ) : (
-                <p>I create the design and write the copy for you.</p>
-              )}
-              <span className="who">LightningWeb</span>
-            </div>
-            <div className="step">
-              <div className="n">
-                <b>3</b>
-                {hu ? <span>1. hét vége</span> : <span>End of week 1</span>}
-              </div>
-              {hu ? <h3>Jóváhagyod</h3> : <h3>You approve</h3>}
-              {hu ? (
-                <p>
-                  Megnézed, kéred a módosításokat, én pedig finomítom, amíg
-                  tökéletes nem lesz.
-                </p>
-              ) : (
-                <p>
-                  You review, ask for changes, and I refine until it&apos;s
-                  right.
-                </p>
-              )}
-              <span className="who you">
-                {hu ? <span>Te</span> : <span>You</span>}
-              </span>
-            </div>
-            <div className="step">
-              <div className="n">
-                <b>4</b>
-                {hu ? <span>2–3. hét</span> : <span>Weeks 2–3</span>}
-              </div>
-              {hu ? <h3>Élesítem</h3> : <h3>I launch</h3>}
-              {hu ? (
-                <p>
-                  Megépítem, beállítom a Google-t, és az oldal elindul. Utána
-                  is melletted vagyok.
-                </p>
-              ) : (
-                <p>
-                  I build it, set up Google, and go live. I stay with you
-                  afterwards.
-                </p>
-              )}
-              <span className="who">LightningWeb</span>
-            </div>
-          </div>
+          <Steps lang={lang} />
         </div>
       </section>
       <section className="sec ink">

@@ -53,9 +53,8 @@ export default function LocalLandingPage({ p }: { p: LocalPage }) {
       <section className="sec paper">
         <div className="wrap">
           <div className="csr">
-            {p.why.map(([t, d], j) => (
+            {p.why.map(([t, d]) => (
               <div key={t}>
-                <span className="note acc">0{j + 1}</span>
                 <h2>{t}</h2>
                 <p>{d}</p>
               </div>

@@ -291,9 +291,6 @@ export default function PricingPage({ lang }: { lang: Lang }) {
                 </svg>
               </span>
               <div>
-                <span className="note pg-k">
-                  {hu ? <span>01 · Működés</span> : <span>01 · Upkeep</span>}
-                </span>
                 <h3>
                   {hu ? <span>Karbantartás</span> : <span>Maintenance</span>}
                 </h3>
@@ -401,9 +398,6 @@ export default function PricingPage({ lang }: { lang: Lang }) {
                 </svg>
               </span>
               <div>
-                <span className="note pg-k">
-                  {hu ? <span>02 · Növekedés</span> : <span>02 · Growth</span>}
-                </span>
                 <h3>Marketing</h3>
                 {hu ? (
                   <p>

@@ -100,11 +100,9 @@ export default function CaseStudyPage({ lang, k }: { lang: Lang; k: RefKey }) {
       <section className="sec paper">
         <div className="wrap">
           <div className="csr">
-            {d.csr.map((c, j) => (
+            {d.csr.map((c) => (
               <div key={c[0]}>
-                <span className="note acc">
-                  0{j + 1} · {c[0]}
-                </span>
+                <span className="note mute">{c[0]}</span>
                 <h2>{c[1]}</h2>
                 <p>{c[2]}</p>
               </div>
