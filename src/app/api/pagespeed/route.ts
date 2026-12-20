@@ -78,7 +78,7 @@ export async function GET(req: NextRequest) {
     const result = NextResponse.json(
       {
         perf: pct(cat.performance?.score),
-        // "Mobile" = how usable it is on a phone: accessibility checks (tap targets, font size, contrast…)
+        // "Usability" = the accessibility score on a phone (tap targets, font size, contrast…)
         mob: pct(cat.accessibility?.score),
         seo: pct(cat.seo?.score),
         sec: finalUrl.startsWith("https://") && httpsAudit !== 0,

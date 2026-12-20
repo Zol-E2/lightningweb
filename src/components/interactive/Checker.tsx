@@ -72,7 +72,7 @@ export default function Checker({ lang }: { lang: Lang }) {
 
   const steps = [
     L("Betöltési sebesség mérése", "Measuring load speed"),
-    L("Mobilnézet ellenőrzése", "Checking mobile view"),
+    L("Használhatóság ellenőrzése", "Checking usability"),
     L("Google-láthatóság vizsgálata", "Checking Google visibility"),
     L("Biztonság ellenőrzése", "Checking security"),
   ];
@@ -245,14 +245,14 @@ export default function Checker({ lang }: { lang: Lang }) {
         </form>
         <div className="chk-pts">
           <span>{L("Sebesség", "Speed")}</span>
-          <span>{L("Mobilnézet", "Mobile")}</span>
+          <span>{L("Használhatóság", "Usability")}</span>
           <span>{L("Google-láthatóság", "Google visibility")}</span>
           <span>{L("Biztonság", "Security")}</span>
         </div>
         <span className="chk-note">
           {L(
-            "A mérést a Google PageSpeed végzi, telefonos nézetben. 10–30 másodpercig is eltarthat.",
-            "The measurement is run by Google PageSpeed, in mobile view. It can take 10–30 seconds.",
+            "A mérést a Google PageSpeed végzi, telefonos nézetben. 10–30 másodpercig is eltarthat. A biztonságnál csak a HTTPS-kapcsolatot ellenőrzi.",
+            "The measurement is run by Google PageSpeed, in mobile view. It can take 10–30 seconds. Security only checks for an HTTPS connection.",
           )}
         </span>
       </div>
@@ -320,7 +320,7 @@ export default function Checker({ lang }: { lang: Lang }) {
                 </div>
                 <div className="gauges">
                   <Gauge label={L("Sebesség", "Speed")} v={s.perf} />
-                  <Gauge label={L("Mobil", "Mobile")} v={s.mob} />
+                  <Gauge label={L("Használhatóság", "Usability")} v={s.mob} />
                   <Gauge label="Google" v={s.seo} />
                   <Gauge
                     label={L("Biztonság", "Security")}
