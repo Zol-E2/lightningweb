@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CONTACT, SITE_URL, href, caseHref, type Lang } from "@/lib/i18n";
 import { PRICE } from "@/lib/prices";
+import NextSlot from "@/components/interactive/NextSlot";
 import Showcase from "@/components/interactive/Showcase";
 import Checker from "@/components/interactive/Checker";
 import CaseGrid from "@/components/CaseGrid";
@@ -133,6 +134,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
         <div className="grid-bg" />
         <div className="wrap">
           <div className="hero-copy">
+            <NextSlot lang={lang} />
             {hu ? (
               <h1>
                 Weboldal, ami ügyfeleket hoz.

@@ -1,6 +1,7 @@
 import { CONTACT, type Lang } from "@/lib/i18n";
 import ContactForm from "@/components/interactive/ContactForm";
 import Booking from "@/components/interactive/Booking";
+import NextSlot from "@/components/interactive/NextSlot";
 export default function ContactPage({ lang }: { lang: Lang }) {
   const hu = lang === "hu";
   return (
@@ -38,6 +39,7 @@ export default function ContactPage({ lang }: { lang: Lang }) {
                 <h2>Book a free 20-minute call.</h2>
               )}
               <Booking lang={lang} />
+              <NextSlot lang={lang} />
             </div>
             <div>
               <div className="ch">

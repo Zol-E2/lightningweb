@@ -1,48 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { CONTACT, type Lang } from "@/lib/i18n";
-
-type CalFn = ((...args: unknown[]) => void) & {
-  loaded?: boolean;
-  ns?: Record<string, unknown>;
-  q?: unknown[];
-};
-
-declare global {
-  interface Window {
-    Cal?: CalFn;
-  }
-}
-
-/** Official Cal.com embed loader (queues calls until embed.js has loaded). */
-function loadCal(): CalFn {
-  const w = window;
-  if (!w.Cal) {
-    const push = (a: { q: unknown[] }, args: unknown) => a.q.push(args);
-    const cal = function (...args: unknown[]) {
-      const c = w.Cal as CalFn & { q: unknown[] };
-      if (!c.loaded) {
-        c.ns = {};
-        c.q = c.q || [];
-        const s = document.createElement("script");
-        s.src = "https://app.cal.com/embed/embed.js";
-        s.async = true;
-        document.head.appendChild(s);
-        c.loaded = true;
-      }
-      push(c, args);
-    } as CalFn;
-    w.Cal = cal;
-    cal("init", { origin: "https://cal.com" });
-    cal("ui", {
-      theme: "dark",
-      cssVarsPerTheme: { dark: { "cal-brand": "#2fd0f5" } },
-      layout: "month_view",
-    });
-  }
-  return w.Cal;
-}
+import { BOOKING_URL, loadCal, openBooking } from "@/lib/cal";
+import type { Lang } from "@/lib/i18n";
 
 /**
  * Free 20-minute call booking through Cal.com (synced with Google Calendar).
@@ -61,10 +21,7 @@ export default function Booking({ lang }: { lang: Lang }) {
   const open = (e: React.MouseEvent) => {
     e.preventDefault();
     setBusy(true);
-    loadCal()("modal", {
-      calLink: CONTACT.booking,
-      config: { layout: "month_view", theme: "dark" },
-    });
+    openBooking();
     // the modal appears when embed.js is ready; clear the spinner after a moment
     setTimeout(() => setBusy(false), 1500);
   };
@@ -80,7 +37,7 @@ export default function Booking({ lang }: { lang: Lang }) {
       <div>
         <a
           className="btn btn-volt"
-          href={`https://cal.com/${CONTACT.booking}`}
+          href={BOOKING_URL}
           target="_blank"
           rel="noopener"
           onPointerEnter={warm}

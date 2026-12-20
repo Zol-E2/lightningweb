@@ -692,6 +692,34 @@ header.nav {
   flex-wrap: wrap;
   gap: 12px;
 }
+/* next free call; the height is reserved, so nothing moves when it arrives */
+.slot {
+  min-height: 36px;
+}
+.slot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  padding: 0 14px 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--ink-line);
+  color: #b3b9c1;
+  font-size: 14px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+.slot a::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+.slot a:hover {
+  border-color: #3a4048;
+}
 .proof {
   display: flex;
   flex-wrap: wrap;
@@ -4326,16 +4354,16 @@ img.ld:not([data-loaded]) {
   .hero .show {
     animation: rise 0.7s var(--ease) both;
   }
-  .hero-copy > :nth-child(n + 2) {
+  .hero-copy > :not(h1) {
     animation-name: rise-in;
   }
-  .hero-copy > :nth-child(2) {
+  .hero-copy > :nth-child(3) {
     animation-delay: 80ms;
   }
-  .hero-copy > :nth-child(3) {
+  .hero-copy > :nth-child(4) {
     animation-delay: 160ms;
   }
-  .hero-copy > :nth-child(4) {
+  .hero-copy > :nth-child(5) {
     animation-delay: 240ms;
   }
   .hero .show {
