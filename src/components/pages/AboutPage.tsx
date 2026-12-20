@@ -190,9 +190,9 @@ export default function AboutPage({ lang }: { lang: Lang }) {
             <div className="partner">
               {hu ? <b>Szövegíró</b> : <b>Copywriter</b>}
               {hu ? (
-                <span>Weboldal- és hirdetésszövegek</span>
+                <span>Segítség nagyobb szöveges anyagoknál</span>
               ) : (
-                <span>Website and ad copy</span>
+                <span>Help with larger amounts of text</span>
               )}
             </div>
             <div className="partner">

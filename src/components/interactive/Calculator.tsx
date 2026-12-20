@@ -16,8 +16,8 @@ export default function Calculator({ lang }: { lang: Lang }) {
   const L = (h: string, e: string) => (hu ? h : e);
   const [type, setType] = useState<SiteType>("business");
   const [pages, setPages] = useState(8);
-  const [extras, setExtras] = useState<Set<Extra>>(new Set(["copy"]));
-  const [monthly, setMonthly] = useState<Set<Monthly>>(new Set(["care"]));
+  const [extras, setExtras] = useState<Set<Extra>>(new Set());
+  const [monthly, setMonthly] = useState<Set<Monthly>>(new Set());
   const [copied, setCopied] = useState<"yes" | "failed" | null>(null);
   useEffect(() => {
     if (!copied) return;
@@ -48,7 +48,6 @@ export default function Calculator({ lang }: { lang: Lang }) {
   const extraNames: Record<Extra, string> = {
     lang: L("Két nyelv", "Two languages"),
     blog: "Blog",
-    copy: L("Szövegírás", "Copywriting"),
     logo: L("Logótervezés", "Logo design"),
     photo: L("Fotózás", "Photography"),
   };
