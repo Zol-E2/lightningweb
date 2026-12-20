@@ -11,8 +11,8 @@ import { TURNSTILE_ACTION } from "@/lib/turnstile";
  *   CONTACT_FROM    – verified sender, e.g. "LightningWeb <urlap@lightningweb.hu>"
  *   TURNSTILE_SECRET_KEY – secret key of the Turnstile widget
  *   TURNSTILE_HOSTNAMES  – hostnames the form may be sent from, comma separated
- * Every request is rate limited by IP and needs a valid Turnstile token; without
- * these no email goes out.
+ * Every request needs a valid Turnstile token, and the messages sent are rate
+ * limited by IP.
  * When the visitor gives an email address they also get a short, fixed
  * confirmation (no user text echoed back, so the form can't be used to spam).
  */
@@ -85,9 +85,6 @@ async function isHuman(token: unknown, secret: string, ip: string | null) {
 }
 
 export async function POST(req: Request) {
-  if (await isRateLimited("CONTACT_LIMITER", req))
-    return NextResponse.json({ error: "rate_limited" }, { status: 429 });
-
   let b: Body;
   try {
     b = ((await req.json()) ?? {}) as Body;
@@ -144,39 +141,42 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "not_configured" }, { status: 503 });
   }
 
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      authorization: `Bearer ${key}`,
-      "content-type": "application/json",
-    },
-    body: JSON.stringify({
-      from,
-      to: [to],
-      reply_to: email || undefined,
-      subject: `Új ajánlatkérés: ${name}${b.company ? ` (${clip(b.company, 80)})` : ""}`,
-      text,
-      html,
-    }),
-  });
-  if (!res.ok) {
-    console.error("contact: resend failed", res.status, await res.text());
-    return NextResponse.json({ error: "send_failed" }, { status: 502 });
-  }
+  // Last check before sending, so a mistyped form doesn't use up the limit.
+  if (await isRateLimited("CONTACT_LIMITER", req))
+    return NextResponse.json({ error: "rate_limited" }, { status: 429 });
 
-  if (email) {
-    const confirm = confirmation(b.lang === "en" ? "en" : "hu", name);
-    const c = await fetch("https://api.resend.com/emails", {
+  const send = async (mail: object) => {
+    const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
         authorization: `Bearer ${key}`,
         "content-type": "application/json",
       },
-      body: JSON.stringify({ from, to: [email], reply_to: to, ...confirm }),
+      body: JSON.stringify({ from, ...mail }),
+      signal: AbortSignal.timeout(10_000),
     });
+    if (!res.ok) throw new Error(`resend ${res.status}: ${await res.text()}`);
+  };
+
+  try {
+    await send({
+      to: [to],
+      reply_to: email || undefined,
+      subject: `Új ajánlatkérés: ${name}${b.company ? ` (${clip(b.company, 80)})` : ""}`,
+      text,
+      html,
+    });
+  } catch (err) {
+    console.error("contact: sending failed", err);
+    return NextResponse.json({ error: "send_failed" }, { status: 502 });
+  }
+
+  if (email) {
+    const confirm = confirmation(b.lang === "en" ? "en" : "hu", name);
     // The enquiry itself already arrived, so a failed confirmation is only logged.
-    if (!c.ok)
-      console.error("contact: confirmation failed", c.status, await c.text());
+    await send({ to: [email], reply_to: to, ...confirm }).catch((err) =>
+      console.error("contact: confirmation failed", err),
+    );
   }
   return NextResponse.json({ ok: true });
 }
