@@ -1,0 +1,110 @@
+.sd {
+  display: grid;
+  gap: 28px;
+  padding-block: 52px;
+  border-top: 1px solid var(--line);
+  align-items: start;
+}
+@media (min-width: 960px) {
+  .sd {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: 44px;
+  }
+}
+.sd h2 {
+  font-size: clamp(32px, 3.6vw, 50px);
+}
+.sd .for {
+  margin-top: 16px;
+  color: var(--mute);
+  max-width: 44ch;
+}
+.sd h3 {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--mute);
+  margin-bottom: 10px;
+}
+/* measures the open page after a click */
+.meter {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  margin-top: 24px;
+}
+.meter > div {
+  width: 100%;
+  max-width: 44ch;
+}
+.meter dl {
+  margin: 0;
+}
+.meter dl div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+.meter dt {
+  color: var(--mute);
+  font-size: 15px;
+}
+.meter dd {
+  margin: 0;
+  font-weight: 500;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.meter small {
+  font-size: 15px;
+  font-weight: 400;
+}
+.meter small button {
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  font: inherit;
+  color: var(--acc);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.meter p {
+  margin: 14px 0 0;
+  font-size: 15px;
+}
+.meter p:empty {
+  display: none;
+}
+.sd .ill {
+  min-height: 0;
+}
+.ill-dark {
+  background: var(--ink);
+  border-radius: 18px;
+  padding: 16px;
+}
+.ticks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  font-size: 15.5px;
+}
+.ticks li {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 10px;
+}
+.ticks li::before {
+  content: "";
+  width: 9px;
+  height: 15px;
+  margin-top: 4px;
+  background: var(--acc);
+  clip-path: polygon(70% 0, 0 58%, 45% 58%, 25% 100%, 100% 38%, 55% 38%);
+}

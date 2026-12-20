@@ -1,0 +1,20 @@
+/* Layout: éjfekete "ink" és hűvös "paper" szekciók; vizuál-első kezdőlap (iparági weboldal-bemutató a hero-ban), lebegő üveg menü, a villám csak jelként. */
+:root {
+  --ink: #07080a;
+  --ink-2: #0e1013;
+  --ink-3: #16191e;
+  --ink-line: #23272d;
+  --paper: #eceef0;
+  --paper-line: #d3d7dc;
+  --white: #f4f6f8;
+  --mute-d: #8d949d;
+  --dark: #0a0c0f;
+  --mute-l: #59606a;
+  --volt: #2fd0f5;
+  --volt-deep: #08738f;
+  --ok: #34d17f;
+  --sans: var(--font-sans), "Inter", "Helvetica Neue", Arial, sans-serif;
+  --mono: var(--font-mono), ui-monospace, Menlo, monospace;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  color-scheme: dark;
+}

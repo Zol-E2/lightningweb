@@ -1,0 +1,42 @@
+/* ===== SUB HERO ===== */
+.sub {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  margin-top: -64px;
+  padding-top: 64px;
+}
+.sub::before {
+  content: "";
+  position: absolute;
+  right: -15%;
+  top: -40%;
+  width: 800px;
+  height: 800px;
+  max-width: 120vw;
+  background: radial-gradient(
+    closest-side,
+    rgba(47, 208, 245, 0.12),
+    transparent 70%
+  );
+  z-index: -1;
+}
+.sub .wrap {
+  padding-block: clamp(56px, 8vw, 112px) clamp(44px, 5vw, 72px);
+  display: grid;
+  gap: 24px;
+}
+.crumb {
+  color: var(--mute-d);
+}
+.sub h1 {
+  font-size: clamp(40px, 5.6vw, 72px);
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  max-width: 18ch;
+}
+.sub .lead {
+  color: var(--mute-d);
+  font-size: 19px;
+  max-width: 54ch;
+}

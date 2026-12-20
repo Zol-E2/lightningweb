@@ -1,0 +1,70 @@
+/* ===== STEPS ===== */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 32px 16px;
+  position: relative;
+}
+.steps li {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding-right: 12px;
+}
+.steps .ic {
+  position: relative;
+  z-index: 1;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--acc);
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
+}
+.steps .ic svg {
+  width: 26px;
+  height: 26px;
+}
+.steps h3 {
+  font-size: 24px;
+}
+.steps p {
+  color: var(--mute);
+  font-size: 15px;
+}
+@media (min-width: 560px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 900px) {
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  /* the line that connects the four steps */
+  .steps::before,
+  .steps::after {
+    content: "";
+    position: absolute;
+    left: 28px;
+    right: 28px;
+    top: 27px;
+    height: 2px;
+    background: var(--line);
+  }
+  .steps::after {
+    background: var(--volt);
+    transform-origin: left;
+    transition: transform 1.4s var(--ease);
+  }
+  .steps.wait::after {
+    transform: scaleX(0);
+    transition: none;
+  }
+}

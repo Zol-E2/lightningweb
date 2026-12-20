@@ -1,0 +1,55 @@
+/* mobile bar */
+.mbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  gap: 8px;
+  padding: 10px max(12px, env(safe-area-inset-right, 0px))
+    calc(10px + env(safe-area-inset-bottom, 0px))
+    max(12px, env(safe-area-inset-left, 0px));
+  background: rgba(7, 8, 10, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--ink-line);
+  transition: transform 0.4s var(--ease);
+}
+.mbar a {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+}
+.mbar .mb-call {
+  border: 1px solid var(--ink-line);
+  color: var(--white);
+}
+.mbar .mb-quote {
+  background: var(--volt);
+  color: var(--ink);
+}
+.mbar svg {
+  width: 16px;
+  height: 16px;
+}
+.mbar.hide {
+  transform: translateY(110%);
+}
+@media (min-width: 760px) {
+  .mbar {
+    display: none;
+  }
+}
+@media (max-width: 759px) {
+  footer {
+    padding-bottom: 76px;
+  }
+}

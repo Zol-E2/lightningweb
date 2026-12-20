@@ -1,0 +1,18 @@
+/* ===== v5 additions ===== */
+.tile .ill {
+  position: relative;
+}
+.frame .site {
+  padding: 4% 5%;
+}
+.frame .site .h5 {
+  font-size: clamp(11px, 1.4vw, 20px);
+}
+.frame .site-nav > span {
+  display: none;
+}
+.mock-slot {
+  display: grid;
+  min-height: 0;
+  overflow: hidden;
+}

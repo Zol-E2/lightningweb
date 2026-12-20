@@ -1,0 +1,46 @@
+.post {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  overflow: hidden;
+  display: grid;
+  text-decoration: none;
+  background: var(--card);
+  align-content: start;
+  transition:
+    border-color 0.25s,
+    transform 0.35s var(--ease);
+  min-width: 0;
+}
+.post:hover {
+  border-color: var(--acc);
+}
+.post .cover {
+  aspect-ratio: 16/10;
+  max-width: 100%;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.9);
+}
+.post .cover svg {
+  width: 44px;
+  height: 44px;
+}
+.post .body {
+  padding: 22px 24px 26px;
+  display: grid;
+  gap: 12px;
+}
+.post .meta {
+  display: flex;
+  justify-content: space-between;
+  color: var(--mute);
+}
+.post h3 {
+  font-size: 24px;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.post p {
+  color: var(--mute);
+  font-size: 15px;
+}

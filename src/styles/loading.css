@@ -1,0 +1,154 @@
+/* ---- v2: layout fixes, lighter motion, skeletons ---- */
+/* wrappers around chip/radio inputs must not break the flex/grid layout */
+.chips > span,
+.types > span {
+  display: contents;
+}
+.float,
+.pbadge {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: rgba(14, 16, 19, 0.94);
+}
+/* skeletons: still placeholder until an image (or page) has loaded */
+.skel {
+  position: relative;
+  background:
+    linear-gradient(
+        100deg,
+        rgba(255, 255, 255, 0.04) 30%,
+        rgba(255, 255, 255, 0.12) 50%,
+        rgba(255, 255, 255, 0.04) 70%
+      )
+      0 0 / 300% 100%,
+    var(--ink-2);
+}
+.paper .skel {
+  background:
+    linear-gradient(
+        100deg,
+        rgba(0, 0, 0, 0.04) 30%,
+        rgba(0, 0, 0, 0.09) 50%,
+        rgba(0, 0, 0, 0.04) 70%
+      )
+      0 0 / 300% 100%,
+    #e3e6e9;
+}
+img.ld:not([data-loaded]) {
+  background:
+    linear-gradient(
+        100deg,
+        rgba(255, 255, 255, 0.04) 30%,
+        rgba(255, 255, 255, 0.12) 50%,
+        rgba(255, 255, 255, 0.04) 70%
+      )
+      0 0 / 300% 100%,
+    var(--ink-2);
+}
+.sk-page {
+  min-height: 100vh;
+  background: var(--ink);
+}
+.sk-hero {
+  display: grid;
+  gap: 18px;
+  padding-top: clamp(120px, 16vw, 170px);
+  padding-bottom: 80px;
+}
+.sk-nav {
+  width: min(320px, 30vw);
+  height: 30px;
+  border-radius: 999px;
+}
+.sk-btns {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+.sk-btn {
+  width: min(150px, 45%);
+  height: 48px;
+  border-radius: 999px;
+}
+.sk-page .bar {
+  justify-content: space-between;
+}
+.sk-line {
+  height: 14px;
+  border-radius: 8px;
+}
+.sk-line.xl {
+  height: clamp(40px, 6vw, 76px);
+  width: min(720px, 90%);
+  border-radius: 14px;
+}
+.sk-line.l {
+  height: clamp(40px, 6vw, 76px);
+  width: min(480px, 70%);
+  border-radius: 14px;
+}
+.sk-line.m {
+  width: min(560px, 85%);
+}
+.sk-line.s {
+  width: min(380px, 60%);
+}
+.sk-cards {
+  display: grid;
+  gap: 16px;
+  margin-top: 40px;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+}
+.sk-card {
+  height: 260px;
+  border-radius: 24px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+/* page-change feedback */
+.navprog {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  z-index: 100;
+  background: var(--volt);
+  box-shadow: 0 0 10px var(--volt);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  opacity: 0;
+  pointer-events: none;
+}
+.navprog.busy,
+.navprog.slow {
+  opacity: 1;
+  transform: scaleX(0.85);
+  transition: transform 4s cubic-bezier(0.1, 0.7, 0.2, 1);
+}
+.navprog.done {
+  opacity: 0;
+  transform: scaleX(1);
+  transition:
+    transform 0.2s,
+    opacity 0.3s 0.15s;
+}
+.navskel {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+  animation: fadein 0.2s;
+}
+@keyframes fadein {
+  from {
+    opacity: 0;
+  }
+}

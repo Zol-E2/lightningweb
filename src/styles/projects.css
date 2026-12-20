@@ -1,0 +1,119 @@
+/* ===== WORK ===== */
+.cases {
+  display: grid;
+  gap: 28px;
+}
+@media (min-width: 820px) {
+  .cases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.case {
+  display: grid;
+  gap: 16px;
+  text-decoration: none;
+  align-content: start;
+  min-width: 0;
+}
+.shot {
+  position: relative;
+  aspect-ratio: 4/3;
+  max-width: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      120% 90% at 85% 10%,
+      rgba(47, 208, 245, 0.2),
+      transparent 55%
+    ),
+    linear-gradient(160deg, var(--ink-3), var(--ink));
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+}
+.shot .frame {
+  width: 76%;
+  aspect-ratio: 16/10;
+  border-radius: 10px;
+  background: var(--ink-2);
+  border: 1px solid var(--ink-line);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7);
+  display: grid;
+  grid-template-rows: 22px 1fr;
+  overflow: hidden;
+  transition: transform 0.6s var(--ease);
+}
+.shot .frame::before {
+  content: "";
+  background: var(--ink-3);
+  border-bottom: 1px solid var(--ink-line);
+}
+.shot .frame span {
+  display: grid;
+  place-items: center;
+  color: var(--mute-d);
+  font-size: 12px;
+}
+.case:hover .frame {
+  transform: translateY(-6px) scale(1.02);
+}
+.case .meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--mute);
+}
+.case h3 {
+  font-size: clamp(24px, 2.4vw, 32px);
+}
+.case .res {
+  color: var(--mute);
+  font-size: 15px;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 36px;
+}
+.filters button {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--fg);
+  padding: 9px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 14px;
+}
+.filters button[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 36px;
+}
+.filter-row .filters {
+  margin: 0;
+}
+/* phone view: the card keeps its size, the phone stands in the middle */
+.shot .phone {
+  top: 6%;
+  right: auto;
+  bottom: auto;
+  left: 50%;
+  translate: -50%;
+  width: auto;
+  height: 88%;
+  transition: transform 0.6s var(--ease);
+}
+.case:hover .phone {
+  transform: translateY(-6px) scale(1.02);
+}

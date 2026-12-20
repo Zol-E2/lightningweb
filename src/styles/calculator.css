@@ -1,0 +1,217 @@
+/* calculator */
+.calc {
+  display: grid;
+  gap: 20px;
+}
+@media (min-width: 1000px) {
+  .calc {
+    grid-template-columns: 1.3fr 0.9fr;
+    align-items: start;
+  }
+}
+.calc-in {
+  display: grid;
+  gap: 30px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--card);
+  min-width: 0;
+}
+.cg {
+  display: grid;
+  gap: 12px;
+}
+.cg > span {
+  font-size: 15px;
+  color: var(--mute);
+}
+.types {
+  display: grid;
+  gap: 10px;
+}
+@media (min-width: 640px) {
+  .types {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.types input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.types label {
+  display: grid;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.types label b {
+  font-weight: 500;
+  font-size: 17px;
+}
+.types label small {
+  color: var(--mute);
+  font-size: 13px;
+}
+.types input:checked + label {
+  border-color: var(--volt);
+  background: rgba(47, 208, 245, 0.08);
+}
+.types input:focus-visible + label {
+  outline: 2px solid var(--volt);
+  outline-offset: 2px;
+}
+.range-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.range-row input {
+  flex: 1;
+  accent-color: var(--volt);
+  border: 0;
+  padding: 0;
+}
+.range-row output {
+  font-family: var(--mono);
+  font-size: 18px;
+  min-width: 3ch;
+  text-align: right;
+}
+.calc-out {
+  position: sticky;
+  top: 90px;
+  border-radius: 24px;
+  padding: clamp(22px, 3vw, 32px);
+  background:
+    linear-gradient(160deg, rgba(47, 208, 245, 0.14), transparent 55%),
+    var(--ink-2);
+  border: 1px solid var(--volt);
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+/* sketch of the planned site: the home page is the large box */
+.wire {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(46px, auto);
+  gap: 8px;
+}
+.wire div {
+  border: 1px dashed #3a4048;
+  border-radius: 9px;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  padding: 6px 7px;
+  font-size: 12px;
+  line-height: 1.2;
+  color: #b3b9c1;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.wire div:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+  border: 1px solid var(--volt);
+  font-size: 14px;
+}
+.wire small {
+  font-size: 12px;
+  color: var(--volt);
+}
+.wire .ex {
+  border-color: var(--volt);
+  color: var(--volt);
+}
+.wire .more {
+  border-style: dotted;
+  align-items: center;
+  justify-content: center;
+}
+/* three columns on a phone, so the longest page name fits on one line */
+@media (max-width: 480px) {
+  .wire {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .wire div {
+    padding: 6px;
+    letter-spacing: -0.02em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wire div {
+    animation: pop 0.35s var(--ease);
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+  }
+}
+.calc-map {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--mute-d);
+}
+.calc-out .big {
+  font-size: clamp(38px, 4.2vw, 56px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.calc-out .big small {
+  font-size: 16px;
+  color: var(--mute-d);
+  letter-spacing: 0;
+  font-weight: 400;
+}
+.calc-out .mo {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ink-line);
+  font-size: 15px;
+  color: var(--mute-d);
+}
+.calc-out .mo b {
+  color: var(--white);
+  font-weight: 500;
+  font-family: var(--mono);
+}
+.calc-sum {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--mute-d);
+}
+.calc-sum li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.calc-sum li b {
+  font-family: var(--mono);
+  font-weight: 400;
+  color: var(--white);
+  white-space: nowrap;
+}
+.calc-out .btn {
+  justify-content: center;
+}

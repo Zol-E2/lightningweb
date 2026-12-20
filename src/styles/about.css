@@ -1,0 +1,107 @@
+.portrait-wrap {
+  position: relative;
+  max-width: 460px;
+  width: 100%;
+  justify-self: center;
+  isolation: isolate;
+}
+.founder .portrait {
+  padding: 0;
+  overflow: hidden;
+  display: block;
+  background: #e9e9ea;
+  box-shadow:
+    0 50px 100px -40px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.founder .portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  display: block;
+}
+.portrait-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -14px -14px auto auto;
+  width: 60%;
+  height: 60%;
+  border-radius: 28px;
+  border: 1px solid rgba(47, 208, 245, 0.4);
+  z-index: -1;
+}
+.pbadge {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(14, 16, 19, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--ink-line);
+  font-size: 13px;
+  color: #cfd4da;
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.8);
+}
+.pbadge b {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 22px;
+  color: var(--volt);
+}
+.pbadge .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 0 3px rgba(52, 209, 127, 0.2);
+}
+.pb1 {
+  left: -18px;
+  bottom: 18%;
+}
+.pb2 {
+  right: -12px;
+  bottom: -18px;
+}
+@media (max-width: 640px) {
+  .pb1 {
+    left: 8px;
+  }
+  .pb2 {
+    right: 8px;
+  }
+}
+.vals {
+  display: grid;
+  gap: 1px;
+  background: var(--ink-line);
+  border: 1px solid var(--ink-line);
+  border-radius: 18px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+@media (min-width: 640px) {
+  .vals {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.vals > div {
+  background: var(--ink-2);
+  padding: 18px;
+  display: grid;
+  gap: 6px;
+}
+.vals b {
+  font-weight: 500;
+  font-size: 17px;
+  color: var(--volt);
+}
+.vals span {
+  color: var(--mute-d);
+  font-size: 14px;
+  line-height: 1.45;
+}

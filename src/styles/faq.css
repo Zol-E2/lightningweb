@@ -1,0 +1,62 @@
+/* ===== SEO TEXT + FAQ ===== */
+.seo-text {
+  display: grid;
+  gap: 40px;
+}
+@media (min-width: 960px) {
+  .seo-text {
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+  }
+}
+.seo-text h2 {
+  font-size: clamp(32px, 3.8vw, 52px);
+}
+.seo-text .cols {
+  display: grid;
+  gap: 18px;
+  color: var(--mute);
+  font-size: 16.5px;
+}
+.seo-text h3 {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  margin-top: 6px;
+}
+.faq details {
+  border-bottom: 1px solid var(--line);
+  padding: 22px 0;
+  /* the rotated "+" must not push the page sideways on phones */
+  overflow-x: clip;
+}
+.faq details:first-child {
+  border-top: 1px solid var(--line);
+}
+.faq summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  font-size: clamp(19px, 1.8vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary::after {
+  content: "+";
+  flex-shrink: 0;
+  color: var(--acc);
+  transition: transform 0.3s var(--ease);
+}
+.faq details[open] summary::after {
+  transform: rotate(45deg);
+}
+.faq details p {
+  color: var(--mute);
+  margin-top: 12px;
+  max-width: 64ch;
+}

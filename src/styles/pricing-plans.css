@@ -1,0 +1,228 @@
+.plan.dark {
+  background: linear-gradient(180deg, #0e1013, #07080a);
+  color: #eceef0;
+  border-color: #23272d;
+}
+.plan.dark p,
+.plan.dark .ticks {
+  color: #9aa1aa;
+}
+.plan.dark .price.q {
+  font-size: clamp(26px, 2.4vw, 32px);
+  color: var(--volt);
+}
+.pnote {
+  margin-top: 22px;
+  font-size: 14.5px;
+  color: var(--mute);
+  line-height: 1.55;
+}
+.pnote b {
+  color: var(--fg);
+  font-weight: 600;
+}
+.sub-h {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  margin: 8px 0 18px;
+  font-weight: 500;
+}
+.sub-h ~ .sub-h {
+  margin-top: 48px;
+}
+.plan.pop {
+  border: 2px solid var(--ink);
+  box-shadow: 0 30px 60px -36px rgba(7, 8, 10, 0.45);
+}
+.plan.pop .pillb {
+  background: var(--ink);
+  color: #fff;
+}
+.plan.nx {
+  background:
+    radial-gradient(
+      120% 70% at 100% 0%,
+      rgba(47, 208, 245, 0.22),
+      transparent 55%
+    ),
+    linear-gradient(180deg, #0f1216, #07080a);
+  color: #eceef0;
+  border: 0;
+  isolation: isolate;
+  overflow: hidden;
+  box-shadow: 0 40px 80px -30px rgba(10, 127, 158, 0.55);
+  --mute: #9aa1aa;
+  --line: #23272d;
+  --acc: var(--volt);
+}
+.plan.nx::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from 0deg,
+    #2fd0f5,
+    transparent 30%,
+    transparent 60%,
+    #2fd0f5 85%,
+    #a8efff,
+    #2fd0f5
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: -1;
+}
+.plan.nx .pillb {
+  background: linear-gradient(90deg, #2fd0f5, #a8efff);
+  color: #07080a;
+}
+.nx-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(47, 208, 245, 0.12);
+  border: 1px solid rgba(47, 208, 245, 0.35);
+}
+.nx-mark svg {
+  width: 12px;
+  height: 26px;
+}
+.nx-tag {
+  font-size: 14px;
+  color: var(--volt);
+  margin-top: -10px;
+}
+.plan.nx .nx-line {
+  font-size: clamp(22px, 2vw, 26px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.plan.nx > p:not(.nx-line) {
+  color: #9aa1aa;
+}
+.plan.nx .ticks {
+  color: #cfd4da;
+}
+@media (min-width: 960px) {
+  .plans.four .plan.nx {
+    transform: translateY(-10px);
+  }
+}
+.pgroup {
+  border: 1px solid var(--ink-line);
+  border-radius: 28px;
+  padding: clamp(20px, 3vw, 34px);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.025),
+    transparent 40%
+  );
+}
+.pgroup + .pgroup {
+  margin-top: 28px;
+}
+.pgroup.mk {
+  background: radial-gradient(
+    90% 60% at 100% 0%,
+    rgba(47, 208, 245, 0.09),
+    transparent 60%
+  );
+  border-color: rgba(47, 208, 245, 0.25);
+}
+.pg-head {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  padding-bottom: 22px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--ink-line);
+}
+.pg-ic {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: var(--ink-3);
+  color: var(--volt);
+}
+.pg-ic svg {
+  width: 24px;
+  height: 24px;
+}
+.pg-head h3 {
+  font-size: clamp(24px, 2.4vw, 30px);
+  letter-spacing: -0.03em;
+  font-weight: 500;
+  margin: 4px 0 6px;
+}
+.pg-head p {
+  color: var(--mute-d);
+  font-size: 15px;
+  margin: 0;
+}
+.pgroup .plan {
+  background: var(--ink);
+}
+.pgroup.mk {
+  background:
+    radial-gradient(
+      120% 90% at 100% 0%,
+      rgba(47, 208, 245, 0.16),
+      transparent 60%
+    ),
+    linear-gradient(180deg, rgba(47, 208, 245, 0.06), rgba(47, 208, 245, 0.02));
+  border: 1px solid rgba(47, 208, 245, 0.4);
+  box-shadow: 0 40px 90px -50px rgba(47, 208, 245, 0.35);
+}
+.pgroup.mk .pg-head {
+  border-bottom-color: rgba(47, 208, 245, 0.25);
+}
+.pgroup.mk .pg-ic {
+  background: var(--volt);
+  color: var(--ink);
+}
+.pgroup.mk .plan {
+  background: rgba(7, 8, 10, 0.75);
+  border-color: rgba(47, 208, 245, 0.22);
+  border-top: 2px solid var(--volt);
+}
+.pgroup:not(.mk) .pg-ic {
+  background: var(--ink-3);
+  color: #cfd4da;
+}
+.pg-join {
+  display: flex;
+  justify-content: center;
+  margin: 22px 0;
+  position: relative;
+}
+.pg-join::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px dashed var(--ink-line);
+}
+.pg-join span {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  border: 1px solid var(--ink-line);
+  color: var(--volt);
+  font-size: 20px;
+}
