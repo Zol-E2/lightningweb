@@ -130,7 +130,7 @@
 .art-shop .row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   padding: 6px;
   font-size: 14px;
   line-height: 1.3;
@@ -147,9 +147,6 @@
 }
 .art-shop .row rect {
   stroke: none;
-}
-.art-shop .row span {
-  white-space: nowrap;
 }
 .art-shop .row b {
   margin-left: auto;
