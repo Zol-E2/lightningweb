@@ -169,8 +169,8 @@ export default function ContactForm({ lang }: { lang: Lang }) {
           <input name="phone" type="tel" autoComplete="tel" />
         </label>
       </div>
-      <div className="fl mono">
-        {L("Miben segíthetünk?", "What do you need?")}
+      <fieldset className="fl mono">
+        <legend>{L("Miben segíthetünk?", "What do you need?")}</legend>
         <div className="chips">
           {NEEDS.map((n, i) => (
             <span key={n.id}>
@@ -185,7 +185,7 @@ export default function ContactForm({ lang }: { lang: Lang }) {
             </span>
           ))}
         </div>
-      </div>
+      </fieldset>
       <label className="fl mono">
         {L(
           "Mivel foglalkozik a céged? Mit szeretnél?",

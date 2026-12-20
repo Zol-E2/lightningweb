@@ -198,7 +198,7 @@ export default function Calculator({ lang }: { lang: Lang }) {
         </Link>
         <span
           className="mono"
-          style={{ color: "var(--mute-d)", fontSize: "10.5px" }}
+          style={{ color: "var(--mute-d)", fontSize: "12px" }}
         >
           {L(
             "Irányár · végleges ár, áfa nélkül",

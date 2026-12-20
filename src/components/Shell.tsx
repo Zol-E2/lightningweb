@@ -23,8 +23,13 @@ export default function Shell({
   const hu = lang === "hu";
   return (
     <>
+      <a className="skip" href="#main">
+        {hu ? "Ugrás a tartalomhoz" : "Skip to content"}
+      </a>
       <Nav lang={lang} page={page} alt={alt} />
-      <main>{children}</main>
+      <main id="main" tabIndex={-1}>
+        {children}
+      </main>
 
       <section className="cta ink">
         <div className="wrap">

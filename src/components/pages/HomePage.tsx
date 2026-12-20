@@ -631,7 +631,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
                   )}
                 </span>
               </div>
-              <span className="mono mute" style={{ fontSize: "11px" }}>
+              <span className="mono mute" style={{ fontSize: "12px" }}>
                 {hu ? <span>Szemléltetés</span> : <span>Illustration</span>}
               </span>
             </Race>
