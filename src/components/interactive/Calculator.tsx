@@ -77,7 +77,7 @@ export default function Calculator({ lang }: { lang: Lang }) {
   if (extras.has("lang")) {
     const site = rows.reduce((a, r) => a + r[1], 0);
     rows.push([
-      L("Két nyelv (az oldal árának 25%-a)", "Two languages (25% of the site price)"),
+      L("Két nyelv (az oldal árának 25%‑a)", "Two languages (25% of the site price)"),
       Math.round((site * PRICE.secondLanguage) / 1000) * 1000,
     ]);
   }
