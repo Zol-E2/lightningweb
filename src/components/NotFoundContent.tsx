@@ -10,7 +10,7 @@ export default function NotFoundContent() {
           <Bolt />
         </span>
         <h1>
-          <span className="it">404</span>
+          404
         </h1>
         <p>
           Ez az oldal nem található. <br />

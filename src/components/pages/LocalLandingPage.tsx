@@ -39,7 +39,7 @@ export default function LocalLandingPage({ p }: { p: LocalPage }) {
             <b>/</b> <span>Weboldal készítés · {p.city}</span>
           </span>
           <h1>
-            Weboldal készítés <span className="it">{p.inCity}</span>.
+            Weboldal készítés {p.inCity}.
           </h1>
           <p className="lead">{p.lead}</p>
           <div className="ctas">
@@ -123,7 +123,7 @@ export default function LocalLandingPage({ p }: { p: LocalPage }) {
               <span>Honlap készítés {p.city} és környéke</span>
             </span>
             <h2>
-              Honlap, ami <span className="it acc">vevőt hoz</span>, nem csak
+              Honlap, ami vevőt hoz, nem csak
               szép.
             </h2>
             <div className="cols">

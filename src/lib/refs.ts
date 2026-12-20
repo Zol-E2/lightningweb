@@ -85,7 +85,7 @@ export const REF = {
       mkt: "Magyarország",
       tag: "Webshop",
       fact: "Lézervágott acélgrillek webshopja, bankkártyás fizetéssel",
-      h1: "TaskoGrill: kézműves grillek *online boltja*.",
+      h1: "TaskoGrill: kézműves grillek online boltja.",
       meta: "Webshop egy újfehértói grillgyártónak: lézervágott acélgrillek, bankkártyás fizetés, egyedi rendelés. Így készült a TaskoGrill online boltja.",
       lead: "Újfehértói gyártó, amely 3 mm-es acélból készít lézervágott grilleket, smokereket és rakétakályhákat. Olyan webshop kellett, amelyen a minőség első ránézésre átjön, és a vásárlás pár kattintás.",
       csr: [
@@ -127,7 +127,7 @@ export const REF = {
       mkt: "Hungary",
       tag: "Online store",
       fact: "Online store for laser-cut steel grills, with card payments",
-      h1: "TaskoGrill: handmade grills, *sold online*.",
+      h1: "TaskoGrill: handmade grills, sold online.",
       meta: "Online store for a Hungarian maker of laser-cut steel grills, with card payments and custom orders. See how the TaskoGrill store was built.",
       lead: "A Hungarian manufacturer of laser-cut grills, smokers and rocket stoves made from 3 mm steel. They needed a store where the quality shows at first glance and buying takes a few clicks.",
       csr: [
@@ -205,7 +205,7 @@ export const REF = {
       mkt: "Egyesült Királyság",
       tag: "Márkaoldal · export",
       fact: "Szabolcsi méz angol nyelvű oldallal, a brit Amazon vásárlóinak",
-      h1: "Ruen Farm: szabolcsi méz *a brit piacon*.",
+      h1: "Ruen Farm: szabolcsi méz a brit piacon.",
       meta: "Angol nyelvű márkaoldal egy szabolcsi méztermelőnek, aki az Amazon UK-n árul. Termékbemutatók, nagykereskedelmi és saját márkás aloldalak.",
       lead: "Családi méztermelő, amely nyers, hőkezeletlen mézet árul az Egyesült Királyságban, főként az Amazon UK-n. Angol nyelvű márkaoldalt építettem, ami elmeséli a történetet, és egyenesen a termékhez vezeti a vásárlót.",
       csr: [
@@ -247,7 +247,7 @@ export const REF = {
       mkt: "United Kingdom",
       tag: "Brand site · export",
       fact: "Hungarian honey with an English site for UK Amazon shoppers",
-      h1: "Ruen Farm: Hungarian honey *in the UK*.",
+      h1: "Ruen Farm: Hungarian honey in the UK.",
       meta: "English brand site for a Hungarian honey producer selling on Amazon UK, with product stories, wholesale and private label pages.",
       lead: "A family honey producer selling raw, unpasteurised honey in the United Kingdom, mainly on Amazon UK. I built an English brand site that tells the story and takes shoppers straight to the product.",
       csr: [
@@ -313,7 +313,7 @@ export const REF = {
       mkt: "Magyarország",
       tag: "Webshop",
       fact: "Kézműves chiliszószok webshopja, karakteres márkával",
-      h1: "Oz’s Chili: a tűz, ami *ízzé válik*.",
+      h1: "Oz’s Chili: a tűz, ami ízzé válik.",
       meta: "Karakteres webshop egy kézműves chiliszósz-manufaktúrának: kategóriák, chilifajták csípősség szerint és online bankkártyás fizetés.",
       lead: "Kis szériás chili- és BBQ-szósz manufaktúra. Olyan webshopot építettem, ami ugyanolyan karakteres, mint a termékek: a vásárló csípősség szerint választ, és megismeri, kik és hogyan készítik a szószokat.",
       csr: [
@@ -355,7 +355,7 @@ export const REF = {
       mkt: "Hungary",
       tag: "Online store",
       fact: "Online store for craft chili sauces with a bold brand",
-      h1: "Oz’s Chili: fire that *becomes flavour*.",
+      h1: "Oz’s Chili: fire that becomes flavour.",
       meta: "A bold online store for a craft chili sauce maker, with clear categories, chili varieties by heat and online card payments.",
       lead: "A small-batch chili and BBQ sauce workshop. I built a store as bold as the products: shoppers choose by heat level and get to know who makes the sauces and how.",
       csr: [
@@ -421,7 +421,7 @@ export const REF = {
       mkt: "Magyar és angol",
       tag: "Egyedi fejlesztés · Next.js",
       fact: "Hangalapú AI tanulóalkalmazás tanulási nehézséggel élő gyerekeknek",
-      h1: "eNvolve: AI tanulóapp, *Next.js-ben*.",
+      h1: "eNvolve: AI tanulóapp, Next.js-ben.",
       meta: "Saját fejlesztésű, hangalapú AI tanulóapp autizmussal, ADHD-val vagy diszlexiával élő gyerekeknek. Next.js-ben készült, magyarul és angolul.",
       lead: "Saját fejlesztésű, hangalapú tanulóalkalmazás autizmussal, ADHD-val vagy diszlexiával élő gyerekeknek. Ugyanazzal a technológiával készült, amivel az egyedi, villámgyors weboldalakat is építem.",
       csr: [
@@ -463,7 +463,7 @@ export const REF = {
       mkt: "Hungarian & English",
       tag: "Custom build · Next.js",
       fact: "Voice-first AI learning app for children with learning difficulties",
-      h1: "eNvolve: an AI learning app, *built in Next.js*.",
+      h1: "eNvolve: an AI learning app, built in Next.js.",
       meta: "A voice-first AI learning app for children with autism, ADHD or dyslexia, built in Next.js, in Hungarian and English.",
       lead: "My own voice-first learning app for children with autism, ADHD or dyslexia. It’s built with the same technology I use for custom, lightning-fast websites.",
       csr: [

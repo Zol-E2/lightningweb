@@ -13,11 +13,11 @@ export default function PricingPage({ lang }: { lang: Lang }) {
           </span>
           {hu ? (
             <h1>
-              Átlátható árak. <span className="it">Nulla</span> meglepetés.
+              Átlátható árak. Nulla meglepetés.
             </h1>
           ) : (
             <h1>
-              Clear pricing. <span className="it">Zero</span> surprises.
+              Clear pricing. Zero surprises.
             </h1>
           )}
           {hu ? (
@@ -173,12 +173,12 @@ export default function PricingPage({ lang }: { lang: Lang }) {
               <span className="nx-tag note">Next.js</span>
               {hu ? (
                 <p className="nx-line">
-                  Mérhetően <span className="it">villámgyors</span>, egyedi
+                  Mérhetően villámgyors, egyedi
                   weboldal.
                 </p>
               ) : (
                 <p className="nx-line">
-                  A measurably <span className="it">lightning-fast</span>,
+                  A measurably lightning-fast,
                   one-of-a-kind website.
                 </p>
               )}
@@ -240,11 +240,11 @@ export default function PricingPage({ lang }: { lang: Lang }) {
               </span>
               {hu ? (
                 <h2>
-                  Számold ki <span className="it acc">pár kattintással</span>.
+                  Számold ki pár kattintással.
                 </h2>
               ) : (
                 <h2>
-                  Work it out <span className="it acc">in a few clicks</span>.
+                  Work it out in a few clicks.
                 </h2>
               )}
             </div>
@@ -276,11 +276,11 @@ export default function PricingPage({ lang }: { lang: Lang }) {
               </span>
               {hu ? (
                 <h2>
-                  Növekedés <span className="it acc">havonta</span>.
+                  Növekedés havonta.
                 </h2>
               ) : (
                 <h2>
-                  Growth, <span className="it acc">monthly</span>.
+                  Growth, monthly.
                 </h2>
               )}
             </div>

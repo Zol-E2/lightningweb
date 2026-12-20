@@ -13,11 +13,11 @@ export default function ContactPage({ lang }: { lang: Lang }) {
           </span>
           {hu ? (
             <h1>
-              Indítsuk el a <span className="it">projektedet</span>.
+              Indítsuk el a projektedet.
             </h1>
           ) : (
             <h1>
-              Let&apos;s start your <span className="it">project</span>.
+              Let&apos;s start your project.
             </h1>
           )}
           {hu ? (

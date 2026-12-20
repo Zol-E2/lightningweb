@@ -12,11 +12,11 @@ export default function ServicesPage({ lang }: { lang: Lang }) {
           </span>
           {hu ? (
             <h1>
-              Minden, ami <span className="it">több vevőt</span> hoz.
+              Minden, ami több vevőt hoz.
             </h1>
           ) : (
             <h1>
-              Everything that brings <span className="it">more customers</span>.
+              Everything that brings more customers.
             </h1>
           )}
           {hu ? (

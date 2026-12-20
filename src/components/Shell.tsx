@@ -38,11 +38,11 @@ export default function Shell({
           </span>
           {hu ? (
             <h2>
-              Legyél te a <span className="it">leggyorsabb</span> a piacodon.
+              Legyél te a leggyorsabb a piacodon.
             </h2>
           ) : (
             <h2>
-              Be the <span className="it">fastest</span> in your market.
+              Be the fastest in your market.
             </h2>
           )}
           <p>

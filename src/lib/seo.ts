@@ -167,7 +167,7 @@ export function pageMetadata(lang: Lang, page: PageKey): Metadata {
 export function caseMetadata(lang: Lang, k: RefKey): Metadata {
   const r = REF[k];
   const d = r[lang];
-  const title = d.h1.replace(/\*/g, "");
+  const title = d.h1;
   const path = caseHref(lang, k);
   return {
     title,

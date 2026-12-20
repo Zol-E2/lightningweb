@@ -34,11 +34,11 @@ export default function AboutPage({ lang }: { lang: Lang }) {
           </span>
           {hu ? (
             <h1>
-              Személyes figyelem. <span className="it">Ügynökségi</span> tudás.
+              Személyes figyelem. Ügynökségi tudás.
             </h1>
           ) : (
             <h1>
-              Personal attention. <span className="it">Agency</span> expertise.
+              Personal attention. Agency expertise.
             </h1>
           )}
         </div>
@@ -78,11 +78,11 @@ export default function AboutPage({ lang }: { lang: Lang }) {
             </span>
             {hu ? (
               <h2>
-                Szia, <span className="it acc">Zoltán</span> vagyok.
+                Szia, Zoltán vagyok.
               </h2>
             ) : (
               <h2>
-                Hi, I’m <span className="it acc">Zoltán</span>.
+                Hi, I’m Zoltán.
               </h2>
             )}
             {hu ? (
@@ -173,11 +173,11 @@ export default function AboutPage({ lang }: { lang: Lang }) {
               </span>
               {hu ? (
                 <h2>
-                  Ha több kéz kell, <span className="it acc">megvan</span>.
+                  Ha több kéz kell, megvan.
                 </h2>
               ) : (
                 <h2>
-                  More hands, <span className="it acc">when needed</span>.
+                  More hands, when needed.
                 </h2>
               )}
             </div>

@@ -1,23 +1,9 @@
 import Link from "next/link";
-import { Fragment } from "react";
 import { caseHref, href, SITE_URL, type Lang } from "@/lib/i18n";
 import JsonLd, { breadcrumbs } from "@/components/JsonLd";
 import { REF, REF_KEYS, type RefKey } from "@/lib/refs";
 import { RefPhone, RefSite, Shot, shotSrc } from "@/components/RefMock";
 import Img from "@/components/Img";
-
-/** Renders "*text*" as the italic accent font. */
-function Accent({ text }: { text: string }) {
-  return text.split(/\*(.+?)\*/g).map((part, i) =>
-    i % 2 ? (
-      <span key={i} className="it">
-        {part}
-      </span>
-    ) : (
-      <Fragment key={i}>{part}</Fragment>
-    ),
-  );
-}
 
 export default function CaseStudyPage({ lang, k }: { lang: Lang; k: RefKey }) {
   const hu = lang === "hu";
@@ -43,9 +29,7 @@ export default function CaseStudyPage({ lang, k }: { lang: Lang; k: RefKey }) {
             <Link href={href(lang, "work")}>{hu ? "Munkáink" : "Work"}</Link> /{" "}
             {r.name}
           </span>
-          <h1>
-            <Accent text={d.h1} />
-          </h1>
+          <h1>{d.h1}</h1>
           <p className="lead">{d.lead}</p>
           <div className="ctas">
             <a

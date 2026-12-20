@@ -217,11 +217,11 @@ export default function Checker({ lang }: { lang: Lang }) {
         </span>
         {hu ? (
           <h2>
-            Mennyire jó a <span className="it acc">mostani</span> weboldalad?
+            Mennyire jó a mostani weboldalad?
           </h2>
         ) : (
           <h2>
-            How good is your <span className="it acc">current</span> website?
+            How good is your current website?
           </h2>
         )}
         <p>

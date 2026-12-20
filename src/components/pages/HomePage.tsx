@@ -148,11 +148,11 @@ export default function HomePage({ lang }: { lang: Lang }) {
             </span>
             {hu ? (
               <h1>
-                Weboldal, ami <span className="it">ügyfeleket</span> hoz.
+                Weboldal, ami ügyfeleket hoz.
               </h1>
             ) : (
               <h1>
-                A website that brings <span className="it">customers</span>.
+                A website that brings customers.
               </h1>
             )}
             {hu ? (
@@ -258,13 +258,13 @@ export default function HomePage({ lang }: { lang: Lang }) {
               </span>
               {hu ? (
                 <h2>
-                  Minden, hogy <span className="it acc">online</span> is
+                  Minden, hogy online is
                   megtaláljanak.
                 </h2>
               ) : (
                 <h2>
                   Everything you need to be{" "}
-                  <span className="it acc">found</span> online.
+                  found online.
                 </h2>
               )}
             </div>
@@ -553,12 +553,11 @@ export default function HomePage({ lang }: { lang: Lang }) {
               </span>
               {hu ? (
                 <h2>
-                  A vevőid <span className="it acc">nem várnak</span>.
+                  A vevőid nem várnak.
                 </h2>
               ) : (
                 <h2>
-                  Your customers <span className="it acc">won&apos;t wait</span>
-                  .
+                  Your customers won&apos;t wait.
                 </h2>
               )}
             </div>
@@ -672,11 +671,11 @@ export default function HomePage({ lang }: { lang: Lang }) {
               </span>
               {hu ? (
                 <h2>
-                  Kis cégeknek, <span className="it acc">nagy</span> tervekkel.
+                  Kis cégeknek, nagy tervekkel.
                 </h2>
               ) : (
                 <h2>
-                  Small businesses with <span className="it acc">big</span>{" "}
+                  Small businesses with big{" "}
                   plans.
                 </h2>
               )}
@@ -826,11 +825,11 @@ export default function HomePage({ lang }: { lang: Lang }) {
               </span>
               {hu ? (
                 <h2>
-                  Neked csak <span className="it acc">két dolgod</span> van.
+                  Neked csak két dolgod van.
                 </h2>
               ) : (
                 <h2>
-                  You only do <span className="it acc">two things</span>.
+                  You only do two things.
                 </h2>
               )}
             </div>
@@ -935,11 +934,11 @@ export default function HomePage({ lang }: { lang: Lang }) {
               </span>
               {hu ? (
                 <h2>
-                  Munkák, amik <span className="it acc">élesben</span> futnak.
+                  Munkák, amik élesben futnak.
                 </h2>
               ) : (
                 <h2>
-                  Work that’s <span className="it acc">live</span> right now.
+                  Work that’s live right now.
                 </h2>
               )}
             </div>
@@ -966,11 +965,11 @@ export default function HomePage({ lang }: { lang: Lang }) {
               </span>
               {hu ? (
                 <h2>
-                  Nyugodtan <span className="it acc">rám bízhatod</span>.
+                  Nyugodtan rám bízhatod.
                 </h2>
               ) : (
                 <h2>
-                  You can <span className="it acc">rely on me</span>.
+                  You can rely on me.
                 </h2>
               )}
             </div>
@@ -1157,12 +1156,12 @@ export default function HomePage({ lang }: { lang: Lang }) {
             {hu ? (
               <h2>
                 Weboldal készítés, webshop és online marketing{" "}
-                <span className="it acc">egy helyen</span>.
+                egy helyen.
               </h2>
             ) : (
               <h2>
                 Web design, online stores and marketing{" "}
-                <span className="it acc">in one place</span>.
+                in one place.
               </h2>
             )}
             {hu ? (

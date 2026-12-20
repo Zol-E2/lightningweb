@@ -123,11 +123,6 @@ main:focus {
 .note {
   font-size: 13px;
 }
-.it {
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
 .acc {
   color: var(--acc);
 }
@@ -712,10 +707,6 @@ header.nav {
   font-size: clamp(46px, 6.6vw, 96px);
   letter-spacing: -0.05em;
   line-height: 0.94;
-}
-.hero h1 .it {
-  color: var(--volt);
-  font-size: 1.05em;
 }
 .hero .lead {
   font-size: clamp(17px, 1.4vw, 19px);
@@ -2057,9 +2048,6 @@ header.nav {
   line-height: 0.94;
   max-width: 15ch;
 }
-.sub h1 .it {
-  color: var(--volt);
-}
 .sub .lead {
   color: var(--mute-d);
   font-size: 19px;
@@ -2529,9 +2517,6 @@ textarea {
   letter-spacing: -0.055em;
   line-height: 0.92;
   max-width: 13ch;
-}
-.cta h2 .it {
-  color: var(--volt);
 }
 .cta p {
   color: var(--mute-d);
@@ -3931,9 +3916,6 @@ a.ind {
   line-height: 1.15;
   letter-spacing: -0.03em;
   color: #fff;
-}
-.plan.nx .nx-line .it {
-  color: var(--volt);
 }
 .plan.nx > p:not(.nx-line) {
   color: #9aa1aa;

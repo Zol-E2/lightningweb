@@ -35,11 +35,11 @@ export default function BlogPage({ lang }: { lang: Lang }) {
           </span>
           {hu ? (
             <h1>
-              Tippek, hogy <span className="it">több vevő</span> találjon meg.
+              Tippek, hogy több vevő találjon meg.
             </h1>
           ) : (
             <h1>
-              Tips to help <span className="it">more customers</span> find you.
+              Tips to help more customers find you.
             </h1>
           )}
         </div>
