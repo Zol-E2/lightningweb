@@ -40,7 +40,15 @@ export default function Reveal() {
         io.observe(el);
       }
     });
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      // Still hidden blocks go back to their original state, so the next run
+      // (React runs effects twice in development) can pick them up again.
+      document.querySelectorAll<HTMLElement>("main .pre").forEach((el) => {
+        el.classList.remove("pre");
+        delete el.dataset.rv;
+      });
+    };
   }, []);
   return null;
 }
