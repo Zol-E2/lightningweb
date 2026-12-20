@@ -1,8 +1,11 @@
-import { CONTACT, type Lang } from "@/lib/i18n";
+import Link from "next/link";
+import { Icon } from "@/components/Icon";
+import { CONTACT, href, type Lang } from "@/lib/i18n";
 
 /** Home page: frequent questions, then a longer introduction. */
 export default function Questions({ lang }: { lang: Lang }) {
   const hu = lang === "hu";
+  const services = href(lang, "services");
   return (
     <section className="sec ink">
       <div className="wrap faq-sec">
@@ -146,63 +149,87 @@ export default function Questions({ lang }: { lang: Lang }) {
       </div>
       <div className="wrap">
         <div className="about-text">
-          {hu ? (
-            <h2>
-              Weboldal készítés, webshop és online marketing{" "}
-              egy helyen.
-            </h2>
-          ) : (
-            <h2>
-              Web design, online stores and marketing{" "}
-              in one place.
-            </h2>
-          )}
-          {hu ? (
-            <div className="cols">
+          <div className="about-lead">
+            {hu ? (
+              <h2>Weboldal készítés, webshop és online marketing egy helyen.</h2>
+            ) : (
+              <h2>Web design, online stores and marketing in one place.</h2>
+            )}
+            {hu ? (
               <p>
-                A LightningWeb helyi vállalkozásoknak, kisvállalkozásoknak és
-                webshopoknak készít weboldalt. Legyen szó gyártó cégről,
-                kereskedésről, virágboltról, étteremről vagy szolgáltatóról,
-                olyan oldalt építek, ami érthetően bemutatja, mit kínálsz, és
-                amiből érdeklődő, hívás vagy vásárlás lesz.
+                A LightningWeb helyi vállalkozásoknak, kisvállalkozásoknak és{" "}
+                <Link href={`${services}#webshop`}>webshopoknak</Link> készít weboldalt.
+                Legyen szó gyártó cégről, kereskedésről, virágboltról,
+                étteremről vagy szolgáltatóról, olyan oldalt építek, ami
+                érthetően bemutatja, mit kínálsz, és amiből érdeklődő, hívás
+                vagy vásárlás lesz.
               </p>
-              <h3>Gyors és biztonságos weboldalak</h3>
-              <p>
-                Az egyedi weboldalakat modern technológiával (Next.js) építem,
-                ezért gyorsabbak és biztonságosabbak a hagyományos
-                megoldásoknál. Ha egyszerűbb, könnyen szerkeszthető oldalra
-                van szükséged, WordPress alapon is dolgozom.
-              </p>
-              <h3>Hogy meg is találjanak</h3>
-              <p>
-                A jó weboldal csak az első lépés. Keresőoptimalizálással
-                (SEO), Google Cégprofillal, Google és Facebook hirdetésekkel,
-                valamint közösségi média kezeléssel segítek, hogy a
-                környékeden keresők könnyebben rád találjanak.
-              </p>
-            </div>
-          ) : (
-            <div className="cols">
+            ) : (
               <p>
                 LightningWeb builds websites for local businesses, small
-                companies and online stores. Whether you run a manufacturing
-                company, a shop, a florist, a restaurant or a service, I
-                build a site that clearly explains what you offer and turns
-                visitors into enquiries, calls and sales.
+                companies and{" "}
+                <Link href={`${services}#webshop`}>online stores</Link>. Whether you
+                run a manufacturing company, a shop, a florist, a restaurant or
+                a service, I build a site that clearly explains what you offer
+                and turns visitors into enquiries, calls and sales.
               </p>
-              <h3>Fast, secure websites</h3>
-              <p>
-                I build custom sites with modern technology (Next.js), so
-                they&apos;re faster and more secure than traditional setups.
-                If you need a simpler, easy-to-edit site, I also work with
-                WordPress.
-              </p>
-              <h3>So people actually find you</h3>
-              <p>
-                A good website is just the first step. With SEO, Google
-                Business Profile, Google and Facebook ads and social media
-                management, I help local searchers find you more easily.
-              </p>
+            )}
+          </div>
+          {hu ? (
+            <div className="topics">
+              <div className="topic">
+                <Icon id="i-bolt" />
+                <div>
+                  <h3>Gyors és biztonságos weboldalak</h3>
+                  <p>
+                    Az egyedi weboldalakat modern technológiával (Next.js) építem,
+                    ezért gyorsabbak és biztonságosabbak a hagyományos
+                    megoldásoknál. Ha egyszerűbb, könnyen szerkeszthető oldalra van
+                    szükséged, WordPress alapon is dolgozom.
+                  </p>
+                </div>
+              </div>
+              <div className="topic">
+                <Icon id="i-search" />
+                <div>
+                  <h3>Hogy meg is találjanak</h3>
+                  <p>
+                    A jó weboldal csak az első lépés.{" "}
+                    <Link href={`${services}#seo`}>Keresőoptimalizálással (SEO)</Link>,{" "}
+                    <Link href={`${services}#seo`}>Google Cégprofillal</Link>, Google és
+                    Facebook hirdetésekkel, valamint közösségi média kezeléssel
+                    segítek, hogy a környékeden keresők könnyebben rád találjanak.
+                  </p>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="topics">
+              <div className="topic">
+                <Icon id="i-bolt" />
+                <div>
+                  <h3>Fast, secure websites</h3>
+                  <p>
+                    I build custom sites with modern technology (Next.js), so
+                    they&apos;re faster and more secure than traditional setups. If
+                    you need a simpler, easy-to-edit site, I also work with
+                    WordPress.
+                  </p>
+                </div>
+              </div>
+              <div className="topic">
+                <Icon id="i-search" />
+                <div>
+                  <h3>So people actually find you</h3>
+                  <p>
+                    A good website is just the first step. With{" "}
+                    <Link href={`${services}#seo`}>SEO</Link>,{" "}
+                    <Link href={`${services}#seo`}>Google Business Profile</Link>, Google and
+                    Facebook ads and social media management, I help local searchers
+                    find you more easily.
+                  </p>
+                </div>
+              </div>
             </div>
           )}
         </div>

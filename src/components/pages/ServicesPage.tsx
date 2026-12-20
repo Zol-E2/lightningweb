@@ -78,7 +78,7 @@ export default function ServicesPage({ lang }: { lang: Lang }) {
               <SiteArt />
             </div>
           </div>
-          <div className="sd">
+          <div className="sd" id="webshop">
             <div>
               <h2>Webshop</h2>
               {hu ? (
@@ -115,7 +115,7 @@ export default function ServicesPage({ lang }: { lang: Lang }) {
               <ShopArt lang={lang} />
             </div>
           </div>
-          <div className="sd">
+          <div className="sd" id="seo">
             <div>
               {hu ? (
                 <h2>Google-keresés (SEO)</h2>

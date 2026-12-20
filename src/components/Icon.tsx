@@ -88,6 +88,15 @@ export function Sprite() {
             <path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4" />
           </g>
         </symbol>
+        <symbol id="i-bolt" viewBox="0 0 24 24">
+          <path
+            d="M16.1 2 13.1 9h2L8 21.8l3.2-9.9H9.7z"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+          />
+        </symbol>
         <symbol id="i-search" viewBox="0 0 24 24">
           <g
             fill="none"

@@ -33,7 +33,7 @@
     }
   }
 }
-/* home page: questions, then the longer introduction in small columns */
+/* home page: questions, then the longer introduction */
 .faq-sec {
   display: grid;
   gap: 32px;
@@ -53,35 +53,63 @@
   }
 }
 .about-text {
+  display: grid;
+  gap: 40px;
   margin-top: clamp(56px, 7vw, 96px);
+  padding-top: clamp(40px, 5vw, 64px);
+  border-top: 1px solid var(--line);
+  color: var(--text-d-2);
+  line-height: 1.6;
+}
+@media (min-width: 960px) {
+  .about-text {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 72px;
+  }
 }
 .about-text h2 {
-  font-size: clamp(24px, 2.4vw, 30px);
+  font-size: clamp(26px, 2.8vw, 36px);
   line-height: 1.15;
-  max-width: 24em;
-  margin-bottom: 24px;
-}
-.about-text .cols {
-  columns: 3 280px;
-  column-gap: 40px;
-  color: var(--mute);
-  font-size: 15.5px;
-}
-.about-text .cols p {
-  break-inside: avoid;
-}
-.about-text h3 {
   color: var(--fg);
+  margin-bottom: 20px;
+}
+.about-text p {
+  max-width: 62ch;
+}
+.about-lead p {
   font-size: 18px;
+}
+.topic {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 18px;
+}
+.topic + .topic {
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.topic svg {
+  width: 24px;
+  height: 24px;
+  color: var(--acc);
+}
+.topic h3 {
+  color: var(--fg);
+  font-size: 19px;
   letter-spacing: -0.02em;
-  break-after: avoid;
   margin-bottom: 8px;
 }
-.about-text h3:not(:first-child) {
-  margin-top: 0;
+.topic p {
+  font-size: 16px;
 }
-@media (max-width: 700px) {
-  .about-text h3:not(:first-child) {
-    margin-top: 20px;
-  }
+.about-text a {
+  text-decoration: underline;
+  text-decoration-color: var(--mute);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.about-text a:hover {
+  color: var(--acc);
+  text-decoration-color: currentColor;
 }

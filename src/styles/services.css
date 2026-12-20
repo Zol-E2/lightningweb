@@ -4,6 +4,8 @@
   padding-block: 52px;
   border-top: 1px solid var(--line);
   align-items: start;
+  /* the sticky menu must not cover the title after a jump */
+  scroll-margin-top: 64px;
 }
 @media (min-width: 960px) {
   .sd {
