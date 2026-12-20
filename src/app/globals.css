@@ -3339,6 +3339,7 @@ a.ind {
 }
 .stage .phone {
   overflow: hidden;
+  z-index: 3;
 }
 .stage .phone .pimg {
   inset: 5px;
