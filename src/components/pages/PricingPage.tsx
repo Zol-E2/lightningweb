@@ -389,14 +389,14 @@ export default function PricingPage({ lang }: { lang: Lang }) {
                     <li>A Pro tartalma</li>
                     <li>Napi mentés</li>
                     <li>Havi 1 óra módosítás</li>
-                    <li>Webshop-figyelés, 24 órás sürgős javítás</li>
+                    <li>Webshop-figyelés, javítás 72 órán belül</li>
                   </ul>
                 ) : (
                   <ul className="ticks">
                     <li>Everything in Pro</li>
                     <li>Daily backup</li>
                     <li>1 hour of edits a month</li>
-                    <li>Store monitoring, 24-hour urgent fixes</li>
+                    <li>Store monitoring, fixes within 72 hours</li>
                   </ul>
                 )}
               </div>
