@@ -12,6 +12,8 @@ export const COMPANY = {
   name: "Elek Zoltán E.V.",
   seat: "4484 Ibrány, Toldi utca 2/A",
   tax: "90398281-1-35",
+  /** sole trader registration number */
+  reg: "59586555",
 };
 
 export const PRIVACY: Record<Lang, string> = {
@@ -19,7 +21,7 @@ export const PRIVACY: Record<Lang, string> = {
 
 Az adatkezelő: **${COMPANY.name}** (márkanév: LightningWeb)
 - Székhely: ${COMPANY.seat}
-- Nyilvántartási szám: 59586555, adószám: ${COMPANY.tax}
+- Nyilvántartási szám: ${COMPANY.reg}, adószám: ${COMPANY.tax}
 - E-mail: info@lightningweb.hu, telefon: +36 30 137 5903
 
 Ez a tájékoztató azt írja le, milyen személyes adatokat kezelünk a lightningweb.hu weboldalon és a kapcsolódó szolgáltatásainkban, milyen célból, meddig, és milyen jogaid vannak. A tájékoztató az Európai Unió általános adatvédelmi rendelete (GDPR, 2016/679/EU rendelet) és az információs önrendelkezési jogról szóló 2011. évi CXII. törvény (Infotv.) alapján készült.
@@ -107,7 +109,7 @@ Ezt a tájékoztatót a jogszabályok vagy a szolgáltatásaink változásakor f
 
 The data controller is **${COMPANY.name}** (sole trader, brand: LightningWeb)
 - Registered office: ${COMPANY.seat}, Hungary
-- Registration number: 59586555, tax number: ${COMPANY.tax}
+- Registration number: ${COMPANY.reg}, tax number: ${COMPANY.tax}
 - Email: info@lightningweb.hu, phone: +36 30 137 5903
 
 This policy explains what personal data we process on lightningweb.hu and in our related services, why, for how long, and what rights you have. It is based on the EU General Data Protection Regulation (GDPR, Regulation (EU) 2016/679) and Hungarian Act CXII of 2011.
@@ -195,7 +197,7 @@ We update this policy when laws or our services change. The current version is a
 export const TERMS: Record<Lang, string> = {
   hu: `## 1. A szolgáltató
 
-**${COMPANY.name}** (márkanév: LightningWeb), székhely: ${COMPANY.seat}, nyilvántartási szám: 59586555, adószám: ${COMPANY.tax}, e-mail: info@lightningweb.hu, telefon: +36 30 137 5903. Alanyi adómentes, az árak áfát nem tartalmaznak.
+**${COMPANY.name}** (márkanév: LightningWeb), székhely: ${COMPANY.seat}, nyilvántartási szám: ${COMPANY.reg}, adószám: ${COMPANY.tax}, e-mail: info@lightningweb.hu, telefon: +36 30 137 5903. Alanyi adómentes, az árak áfát nem tartalmaznak.
 
 ## 2. A feltételek hatálya
 
@@ -255,7 +257,7 @@ Kérdéseddel, panaszoddal írj az info@lightningweb.hu címre. Írásbeli panas
 
   en: `## 1. The provider
 
-**${COMPANY.name}** (sole trader, brand: LightningWeb), registered office: ${COMPANY.seat}, Hungary, registration number: 59586555, tax number: ${COMPANY.tax}, email: info@lightningweb.hu, phone: +36 30 137 5903. VAT exempt; prices include no VAT.
+**${COMPANY.name}** (sole trader, brand: LightningWeb), registered office: ${COMPANY.seat}, Hungary, registration number: ${COMPANY.reg}, tax number: ${COMPANY.tax}, email: info@lightningweb.hu, phone: +36 30 137 5903. VAT exempt; prices include no VAT.
 
 ## 2. Scope
 

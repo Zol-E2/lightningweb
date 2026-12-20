@@ -1,5 +1,5 @@
 import { CONTACT, type Lang } from "@/lib/i18n";
-import { LEGAL_UPDATED, PRIVACY } from "@/lib/legal";
+import { COMPANY, LEGAL_UPDATED, PRIVACY } from "@/lib/legal";
 import ArticleBody from "@/components/ArticleBody";
 import { formatDate } from "@/components/pages/PostPage";
 
@@ -23,20 +23,20 @@ export default function PrivacyPage({ lang }: { lang: Lang }) {
           <h2 id="impresszum">{hu ? "Impresszum" : "Imprint"}</h2>
           <ul>
             <li>
-              {hu ? "Szolgáltató" : "Provider"}: Elek Zoltán E.V. (
+              {hu ? "Szolgáltató" : "Provider"}: {COMPANY.name} (
               {hu ? "márkanév" : "brand"}: LightningWeb)
             </li>
             <li>
-              {hu ? "Székhely és telephely" : "Registered office"}: 4484 Ibrány,
-              Toldi utca 2/A
+              {hu ? "Székhely és telephely" : "Registered office"}:{" "}
+              {COMPANY.seat}
             </li>
             <li>
               {hu
                 ? "Egyéni vállalkozói nyilvántartási szám"
                 : "Sole trader registration number"}
-              : 59586555
+              : {COMPANY.reg}
             </li>
-            <li>{hu ? "Adószám" : "Tax number"}: 90398281-1-35</li>
+            <li>{hu ? "Adószám" : "Tax number"}: {COMPANY.tax}</li>
             <li>
               {hu
                 ? "Alanyi adómentes, az árak áfát nem tartalmaznak."

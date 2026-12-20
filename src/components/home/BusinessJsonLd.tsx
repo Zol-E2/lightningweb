@@ -1,5 +1,6 @@
 import JsonLd from "@/components/JsonLd";
 import { CONTACT, SITE_URL, type Lang } from "@/lib/i18n";
+import { COMPANY } from "@/lib/legal";
 import { PRICE } from "@/lib/prices";
 
 /** Structured data so Google understands the business (name, area, services). */
@@ -21,7 +22,7 @@ export default function BusinessJsonLd({ lang }: { lang: Lang }) {
     "@type": "ProfessionalService",
     "@id": `${SITE_URL}/#business`,
     name: "LightningWeb",
-    legalName: "Elek Zoltán E.V.",
+    legalName: COMPANY.name,
     url: SITE_URL,
     logo: `${SITE_URL}/apple-icon.png`,
     image: `${SITE_URL}/og.png`,
