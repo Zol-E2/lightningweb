@@ -58,11 +58,13 @@ A weboldal **nem használ követő, reklám- vagy marketingsütiket**, és nem �
 
 **Látogatottság-mérés.** Az oldal látogatottságát és betöltési sebességét a Cloudflare Web Analytics méri. Ez nem használ sütit és nem tárol adatot a böngésződben, nem azonosít téged, és nem követ más weboldalakon. Csak összesített adatokat látunk: hány oldalt néztek meg, melyik oldalról érkeztek a látogatók, milyen eszközt és böngészőt használtak, melyik országból, és milyen gyorsan töltött be az oldal. Az adatkezelés célja az oldal működésének és sebességének javítása, jogalapja a jogos érdekünk (GDPR 6. cikk (1) bekezdés f) pont). A mérést a Cloudflare, Inc. végzi adatfeldolgozóként.
 
+**Robotszűrés az űrlapon.** Az ajánlatkérő űrlapot a Cloudflare Turnstile védi a kéretlen, automatizált üzenetektől. Ehhez az űrlap elküldésekor a Cloudflare technikai adatokat vizsgál, például az IP-címedet és a böngésződ jellemzőit. Ezeket csak a robotok kiszűrésére használjuk, jogalapja a jogos érdekünk (GDPR 6. cikk (1) bekezdés f) pont). A Cloudflare ezeket az adatokat a robotszűrés fejlesztésére saját adatkezelőként is felhasználhatja, a Turnstile adatvédelmi kiegészítője szerint.
+
 ## 4. Kik férhetnek hozzá az adataidhoz? (adatfeldolgozók)
 
 Az adataidat nem adjuk el és nem adjuk át harmadik félnek marketingcélra. A szolgáltatás működéséhez az alábbi partnereket (adatfeldolgozókat) vesszük igénybe:
 
-- **Cloudflare, Inc.** (101 Townsend St, San Francisco, CA 94107, USA): tárhely, a weboldal kiszolgálása és védelme, látogatottság-mérés (Web Analytics).
+- **Cloudflare, Inc.** (101 Townsend St, San Francisco, CA 94107, USA): tárhely, a weboldal kiszolgálása és védelme, látogatottság-mérés (Web Analytics), robotszűrés az űrlapon (Turnstile).
 - **Resend, Inc.** (USA): az ajánlatkérő űrlap üzeneteinek e-mailben történő továbbítása hozzánk.
 - **Google Ireland Limited** (Gordon House, Barrow Street, Dublin 4, Írország): e-mail fiók és naptár, ahová a megkeresések és foglalások érkeznek.
 - **Cal.com, Inc.** (USA): időpontfoglalás, visszaigazoló és emlékeztető e-mailek.
@@ -144,11 +146,13 @@ This website uses **no tracking, advertising or marketing cookies**, and we do n
 
 **Visitor analytics.** We measure visits and page speed with Cloudflare Web Analytics. It uses no cookies and stores nothing in your browser, does not identify you and does not track you across other websites. We only see aggregated data: how many pages were viewed, which site visitors came from, what device and browser they used, which country they were in, and how fast the page loaded. The purpose is to improve how the site works and how fast it is; the legal basis is our legitimate interest (Article 6(1)(f) GDPR). The measurement is carried out by Cloudflare, Inc. as a data processor.
 
+**Bot protection on the form.** The enquiry form is protected from spam and automated submissions by Cloudflare Turnstile. To do this, Cloudflare checks technical data when the form is used, such as your IP address and browser characteristics. We use this only to filter out bots; the legal basis is our legitimate interest (Article 6(1)(f) GDPR). Cloudflare may also use this data as an independent controller to improve its bot detection, as described in the Turnstile Privacy Addendum.
+
 ## 4. Who can access your data (processors)
 
 We never sell your data or share it with third parties for marketing. To run our services we use these processors:
 
-- **Cloudflare, Inc.** (101 Townsend St, San Francisco, CA 94107, USA): hosting, delivery and protection of the website, visitor analytics (Web Analytics).
+- **Cloudflare, Inc.** (101 Townsend St, San Francisco, CA 94107, USA): hosting, delivery and protection of the website, visitor analytics (Web Analytics), bot protection on the form (Turnstile).
 - **Resend, Inc.** (USA): forwarding enquiry form messages to us by email.
 - **Google Ireland Limited** (Gordon House, Barrow Street, Dublin 4, Ireland): the email account and calendar where enquiries and bookings arrive.
 - **Cal.com, Inc.** (USA): booking, confirmation and reminder emails.
