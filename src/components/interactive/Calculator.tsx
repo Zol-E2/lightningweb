@@ -238,7 +238,7 @@ export default function Calculator({ lang }: { lang: Lang }) {
         <Link
           className="btn btn-volt"
           href={href(lang, "contact")}
-          onClick={() => setDraft(summary)}
+          onClick={() => setDraft(summary, true)}
         >
           {L("Ajánlatot kérek ezzel", "Request a quote with this")}
         </Link>

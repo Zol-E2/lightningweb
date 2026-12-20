@@ -72,7 +72,43 @@ export default function ContactPage({ lang }: { lang: Lang }) {
               </div>
             </div>
           </div>
-          <ContactForm lang={lang} />
+          <div>
+            <h2 className="next-title">
+              {hu ? "Mi történik ezután?" : "What happens next?"}
+            </h2>
+            {hu ? (
+              <ol className="next">
+                <li>
+                  <h3>72 órán belül válaszolok.</h3>
+                  <p>E-mailben vagy telefonon, ahogy neked kényelmes.</p>
+                </li>
+                <li>
+                  <h3>20 perces ingyenes hívás.</h3>
+                  <p>Megnézzük, mire van szükséged, és mire nincs.</p>
+                </li>
+                <li>
+                  <h3>Írásos ajánlat 3 napon belül.</h3>
+                  <p>Oldaltérkép, fix ár és határidő.</p>
+                </li>
+              </ol>
+            ) : (
+              <ol className="next">
+                <li>
+                  <h3>I reply within 72 hours.</h3>
+                  <p>By email or phone, whichever suits you.</p>
+                </li>
+                <li>
+                  <h3>A free 20-minute call.</h3>
+                  <p>We look at what you need, and what you don&apos;t.</p>
+                </li>
+                <li>
+                  <h3>A written quote within 3 days.</h3>
+                  <p>Site map, fixed price and deadline.</p>
+                </li>
+              </ol>
+            )}
+            <ContactForm lang={lang} />
+          </div>
         </div>
       </section>
     </>

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Script from "next/script";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { CONTACT, href, type Lang } from "@/lib/i18n";
 import { takeDraft } from "@/lib/draft";
 import { TURNSTILE_ACTION, TURNSTILE_SITE_KEY } from "@/lib/turnstile";
@@ -33,14 +33,16 @@ export default function ContactForm({ lang }: { lang: Lang }) {
   const L = (h: string, e: string) => (hu ? h : e);
   const msg = useRef<HTMLTextAreaElement>(null);
   const captcha = useRef<HTMLDivElement>(null);
+  const planned = useRef<HTMLParagraphElement>(null);
   const widget = useRef<string | undefined>(undefined);
   const [status, setStatus] = useState<Status>("idle");
   const [problem, setProblem] = useState<string | null>(null);
 
   /* Message pre-filled from a package button, the calculator or the site checker. */
-  useEffect(() => {
+  useLayoutEffect(() => {
     const d = takeDraft();
-    if (d && msg.current) msg.current.value = d;
+    if (d && msg.current) msg.current.value = d.text;
+    if (d?.planner && planned.current) planned.current.hidden = false;
   }, []);
 
   /* Spam protection widget. It gives a one-time token that the server checks. */
@@ -148,6 +150,12 @@ export default function ContactForm({ lang }: { lang: Lang }) {
 
   return (
     <form id="lead" onSubmit={onSubmit} noValidate>
+      <p className="planned" ref={planned} hidden>
+        {L(
+          "A tervező összefoglalóját betettem az üzenetbe, nyugodtan átírhatod.",
+          "I’ve put the planner’s summary in the message. Feel free to change it.",
+        )}
+      </p>
       <div className="row2">
         <label className="fl note">
           {L("Név", "Name")}
