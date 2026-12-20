@@ -56,7 +56,7 @@ export default function Calculator({ lang }: { lang: Lang }) {
   const [basePrice, included] = PRICE.base[type];
   const rows: [string, number][] = [
     [
-      `${types.find((t) => t.id === type)!.name} ${L("oldal", "site")} (${included} ${L("oldal", "pages")})`,
+      `${types.find((t) => t.id === type)!.name} ${L("oldal", "site")} (${L(`max. ${included} aloldal`, `up to ${included} pages`)})`,
       basePrice,
     ],
   ];
