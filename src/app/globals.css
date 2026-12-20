@@ -720,6 +720,33 @@ header.nav {
 .slot a:hover {
   border-color: #3a4048;
 }
+/* two lines where one doesn't fit: the booking card on phones, the hero on very narrow ones */
+@media (max-width: 480px) {
+  .booking .slot {
+    min-height: 54px;
+  }
+  .booking .slot a {
+    height: auto;
+    min-height: 36px;
+    padding-block: 7px;
+    border-radius: 18px;
+    line-height: 1.4;
+    white-space: normal;
+  }
+}
+@media (max-width: 374px) {
+  .hero .slot {
+    min-height: 54px;
+  }
+  .hero .slot a {
+    height: auto;
+    min-height: 36px;
+    padding-block: 7px;
+    border-radius: 18px;
+    line-height: 1.4;
+    white-space: normal;
+  }
+}
 .proof {
   display: flex;
   flex-wrap: wrap;
@@ -2047,6 +2074,7 @@ header.nav {
 }
 .contact-grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 48px;
 }
 @media (min-width: 1000px) {
