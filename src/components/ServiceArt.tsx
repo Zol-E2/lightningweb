@@ -60,7 +60,7 @@ export function ShopArt({ lang }: { lang: Lang }) {
             <rect width="34" height="34" rx="8" fill="#fdf1cf" />
             <path d="M11 13h12l-1 12H12zM13 13a4 4 0 0 1 8 0" />
           </svg>
-          <span>{hu ? "Akácméz, 500\u00a0g" : "Acacia honey, 500\u00a0g"}</span>
+          <span>{hu ? "Akácméz, 500\u00a0g" : "Honey, 500\u00a0g"}</span>
           <b>{formatFt(3400, lang)}</b>
         </div>
         <div className="pay">
