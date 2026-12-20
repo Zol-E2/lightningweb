@@ -411,6 +411,17 @@ export default function PricingPage({ lang }: { lang: Lang }) {
                   {hu ? <small>-tól</small> : <small>from</small>}
                 </div>
                 {hu ? (
+                  <p>
+                    A Google-helyezés javulása általában néhány hónap alatt
+                    látszik.
+                  </p>
+                ) : (
+                  <p>
+                    Improvements in Google rankings usually show within a few
+                    months.
+                  </p>
+                )}
+                {hu ? (
                   <ul className="ticks">
                     <li>Havi 2 cikk</li>
                     <li>Helyezések követése</li>
