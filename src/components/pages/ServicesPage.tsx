@@ -118,7 +118,9 @@ export default function ServicesPage({ lang }: { lang: Lang }) {
           <div className="sd" id="seo">
             <div>
               {hu ? (
-                <h2>Google-keresés (SEO)</h2>
+                <h2>
+                  <span className="nw">Google-keresés</span> (SEO)
+                </h2>
               ) : (
                 <h2>Google search (SEO)</h2>
               )}

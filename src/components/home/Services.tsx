@@ -91,7 +91,8 @@ export default function Services({ lang }: { lang: Lang }) {
               {hu ? (
                 <p>
                   Feljebb kerülsz a helyi keresésekben, amikor valaki a
-                  szolgáltatásodat keresi a környéken. Ezt hívják SEO-nak.
+                  szolgáltatásodat keresi a környéken. Ezt hívják{" "}
+                  <span className="nw">SEO-nak.</span>
                 </p>
               ) : (
                 <p>

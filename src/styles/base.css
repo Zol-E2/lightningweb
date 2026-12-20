@@ -103,6 +103,10 @@ main:focus {
     padding-right: max(40px, env(safe-area-inset-right, 0px));
   }
 }
+/* words with a hyphen that stay on one line */
+.nw {
+  white-space: nowrap;
+}
 /* small print: captions and short facts */
 .note {
   font-size: 13px;
