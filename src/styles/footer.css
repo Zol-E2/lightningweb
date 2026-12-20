@@ -3,7 +3,7 @@
   padding-block: clamp(48px, 7vw, 96px);
 }
 /* right after a dark section the gap is already there */
-main:has(> .sec.ink:last-child) + .closing {
+main > .sec.ink + .closing {
   padding-top: 0;
 }
 .panel {

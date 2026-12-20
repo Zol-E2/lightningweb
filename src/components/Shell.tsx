@@ -32,43 +32,43 @@ export default function Shell({
       <Nav lang={lang} page={page} alt={alt} />
       <main id="main" tabIndex={-1}>
         {children}
-      </main>
 
-      {/* the contact page has its own booking card */}
-      {page !== "contact" && (
-      <section className="closing ink">
-        <div className="wrap">
-          <div className="panel">
-            {/* the logo's bolt in the corner, as a faint background; its outline draws itself once */}
-            <svg className="bolt fx" viewBox="0 0 270 660" aria-hidden="true">
-              <path
-                d="M270 0 170 235h66L0 660l105-330H58z"
-                pathLength="1"
-              />
-            </svg>
-            {hu ? (
-              <h2>Beszéljünk a weboldaladról.</h2>
-            ) : (
-              <h2>Let’s talk about your website.</h2>
-            )}
-            <p>
-              {hu
-                ? "Foglalj egy 20 perces ingyenes hívást, és megmondom, mit tenne jobbá az oldalad."
-                : "Book a free 20-minute call and I’ll tell you what would make your site better."}
-            </p>
-            <div className="acts">
-              <Link className="btn btn-volt" href={href(lang, "contact")}>
-                {hu ? "Ingyenes konzultáció" : "Free consultation"}
-              </Link>
-              <a className="btn btn-line" href={CONTACT.phoneHref}>
-                {CONTACT.phone}
-              </a>
+        {/* the contact page has its own booking card */}
+        {page !== "contact" && (
+          <section className="closing ink">
+            <div className="wrap">
+              <div className="panel">
+                {/* the logo's bolt in the corner, as a faint background; its outline draws itself once */}
+                <svg className="bolt fx" viewBox="0 0 270 660" aria-hidden="true">
+                  <path
+                    d="M270 0 170 235h66L0 660l105-330H58z"
+                    pathLength="1"
+                  />
+                </svg>
+                {hu ? (
+                  <h2>Beszéljünk a weboldaladról.</h2>
+                ) : (
+                  <h2>Let’s talk about your website.</h2>
+                )}
+                <p>
+                  {hu
+                    ? "Foglalj egy 20 perces ingyenes hívást, és megmondom, mit tenne jobbá az oldalad."
+                    : "Book a free 20-minute call and I’ll tell you what would make your site better."}
+                </p>
+                <div className="acts">
+                  <Link className="btn btn-volt" href={href(lang, "contact")}>
+                    {hu ? "Ingyenes konzultáció" : "Free consultation"}
+                  </Link>
+                  <a className="btn btn-line" href={CONTACT.phoneHref}>
+                    {CONTACT.phone}
+                  </a>
+                </div>
+                <NextSlot lang={lang} />
+              </div>
             </div>
-            <NextSlot lang={lang} />
-          </div>
-        </div>
-      </section>
-      )}
+          </section>
+        )}
+      </main>
 
       <footer>
         <div className="wrap">
