@@ -28,6 +28,20 @@ function when(iso: string, lang: Lang) {
   return `${date}, ${time}`;
 }
 
+/* Two of these can be on a page: they share one request, kept for 15 minutes. */
+let shared: { at: number; next: Promise<string | null> } | undefined;
+function nextSlot() {
+  if (!shared || Date.now() - shared.at > 900_000)
+    shared = {
+      at: Date.now(),
+      next: fetch("/api/availability")
+        .then((r) => r.json())
+        .then((d: { next?: string | null }) => d.next ?? null)
+        .catch(() => null),
+    };
+  return shared.next;
+}
+
 /**
  * The next free slot from the booking calendar; a click opens the booking.
  * Its place is reserved, and stays empty if there is no slot to show.
@@ -35,14 +49,13 @@ function when(iso: string, lang: Lang) {
 export default function NextSlot({ lang }: { lang: Lang }) {
   const [next, setNext] = useState<string | null>(null);
   useEffect(() => {
-    const stop = new AbortController();
-    fetch("/api/availability", { signal: stop.signal })
-      .then((r) => r.json())
-      .then((d: { next?: string | null }) => {
-        if (d.next && Date.parse(d.next) > Date.now()) setNext(d.next);
-      })
-      .catch(() => {});
-    return () => stop.abort();
+    let gone = false;
+    nextSlot().then((iso) => {
+      if (!gone && iso && Date.parse(iso) > Date.now()) setNext(iso);
+    });
+    return () => {
+      gone = true;
+    };
   }, []);
 
   const open = async (e: MouseEvent) => {
