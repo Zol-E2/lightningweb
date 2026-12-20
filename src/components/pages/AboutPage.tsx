@@ -48,7 +48,9 @@ export default function AboutPage({ lang }: { lang: Lang }) {
           <div className="portrait-wrap">
             <div className="portrait">
               <Img
-                src="/img/zoltan-2026.webp"
+                src="/img/zoltan-2026-640.webp"
+                srcSet="/img/zoltan-2026-640.webp 640w, /img/zoltan-2026.webp 960w"
+                sizes="(max-width: 492px) 92vw, 460px"
                 width={636}
                 height={795}
                 alt="Zoltán, a LightningWeb alapítója"
