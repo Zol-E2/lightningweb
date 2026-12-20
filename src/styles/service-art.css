@@ -148,6 +148,9 @@
 .art-shop .row rect {
   stroke: none;
 }
+.art-shop .row span {
+  white-space: nowrap;
+}
 .art-shop .row b {
   margin-left: auto;
   font-family: var(--mono);
@@ -170,17 +173,18 @@
 .art-shop .pay::before {
   content: "";
   position: absolute;
-  inset: 0;
+  /* past the edge, and at an even pace: no dark strip stays on the right */
+  inset: -1px;
   background: var(--mock-btn);
   transform-origin: left;
-  transition: transform 0.9s 0.3s var(--ease);
+  transition: transform 0.7s 0.3s linear;
 }
 .art-shop .pay span {
   position: relative;
 }
 .art-shop .pay .done {
   position: absolute;
-  inset: 0;
+  inset: -1px;
   display: grid;
   place-items: center;
   background: var(--ok);
