@@ -13,7 +13,7 @@ export default function AboutPage({ lang }: { lang: Lang }) {
           name: "Elek Zoltán",
           jobTitle: hu ? "alapító, webfejlesztő" : "founder, web developer",
           url: SITE_URL + href(lang, "about"),
-          image: `${SITE_URL}/img/zoltan.webp`,
+          image: `${SITE_URL}/img/zoltan-2026.webp`,
           worksFor: { "@id": `${SITE_URL}/#business`, name: "LightningWeb" },
           sameAs: [CONTACT.social.linkedin],
           knowsAbout: [
@@ -45,7 +45,7 @@ export default function AboutPage({ lang }: { lang: Lang }) {
           <div className="portrait-wrap">
             <div className="portrait">
               <Img
-                src="/img/zoltan.webp"
+                src="/img/zoltan-2026.webp"
                 width={636}
                 height={795}
                 alt="Zoltán, a LightningWeb alapítója"
