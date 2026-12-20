@@ -42,6 +42,8 @@ const nextConfig: NextConfig = {
   experimental: {
     // one branded 404 for both language layouts
     globalNotFound: true,
+    // the CSS arrives with the HTML, so the first paint needs no second request
+    inlineCss: true,
   },
   poweredByHeader: false,
   async headers() {

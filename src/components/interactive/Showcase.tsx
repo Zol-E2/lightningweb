@@ -93,6 +93,7 @@ export default function Showcase({ lang }: { lang: Lang }) {
             key={`mi${tick}`}
             className={`pimg ${phone ? swap : "off"}`}
             src={phone ?? REF.tasko.shots.m}
+            fetchPriority="low"
             alt=""
             width={400}
             height={700}

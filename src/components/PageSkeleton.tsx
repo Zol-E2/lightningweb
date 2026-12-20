@@ -1,7 +1,7 @@
 import { Bolt } from "@/components/Icon";
 
 /**
- * Shown while a page is loading (route loading.tsx): logo bar, hero lines and a
+ * Shown by NavProgress while the next page is loading: logo bar, hero lines and a
  * grid of cards, all shimmering, so a slow connection never looks frozen.
  */
 export default function PageSkeleton({ label }: { label: string }) {
