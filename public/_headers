@@ -1,0 +1,6 @@
+# Headers of the static files on Cloudflare (pages get theirs in next.config.ts).
+# The image names carry no hash: give a replaced picture a new name.
+/img/*
+  Cache-Control: public, max-age=2592000
+/og.png
+  Cache-Control: public, max-age=86400
