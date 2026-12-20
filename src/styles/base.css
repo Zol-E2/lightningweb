@@ -28,6 +28,10 @@ body::before {
 a {
   color: inherit;
 }
+/* links inside text: a taller touch area that doesn't move the lines */
+:where(p, li, .crumb, .tabs-cap, .ch, .consent) a:not([class]) {
+  padding-block: 4px;
+}
 p {
   margin: 0;
 }

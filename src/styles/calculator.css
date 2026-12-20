@@ -78,6 +78,9 @@
   accent-color: var(--volt);
   border: 0;
   padding: 0;
+  /* 44px to grab, but the row stays as high as the track */
+  height: 44px;
+  margin-block: -14px;
 }
 .range-row output {
   font-family: var(--mono);
