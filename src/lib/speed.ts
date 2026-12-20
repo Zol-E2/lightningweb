@@ -19,8 +19,8 @@ export type Measurement = {
  */
 export const OWN_SPEED = {
   domain: "lightningweb.hu",
-  lcp: 1300,
-  perf: 100,
+  lcp: 1700,
+  perf: 99,
   acc: 100,
   seo: 100,
   date: { hu: "2026. december 20.", en: "20 December 2026" },
