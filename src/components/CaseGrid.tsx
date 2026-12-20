@@ -53,7 +53,7 @@ export function CaseCard({
 /** All projects as cards (home page). */
 export default function CaseGrid({ lang }: { lang: Lang }) {
   return (
-    <div className="cases">
+    <div className="cases compact">
       {REF_KEYS.map((k) => (
         <CaseCard key={k} k={k} lang={lang} />
       ))}

@@ -4519,3 +4519,36 @@ img.ld:not([data-loaded]) {
     min-height: 180px;
   }
 }
+/* home page: four projects in one row, two columns without text on phones */
+.cases.compact {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 12px;
+}
+.cases.compact .case h3 {
+  font-size: 22px;
+}
+@media (min-width: 1000px) {
+  .cases.compact {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+@media (max-width: 640px) {
+  .cases.compact .case {
+    gap: 10px;
+  }
+  .cases.compact .case h3 {
+    font-size: 18px;
+  }
+  .cases.compact .shot {
+    border-radius: 16px;
+  }
+  .cases.compact .frame {
+    grid-template-rows: 10px 1fr;
+  }
+  .cases.compact .res,
+  .cases.compact .live-dot,
+  .cases.compact .meta span:last-child {
+    display: none;
+  }
+}

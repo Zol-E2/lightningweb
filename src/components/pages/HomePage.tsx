@@ -229,9 +229,6 @@ export default function HomePage({ lang }: { lang: Lang }) {
           </div>
         </div>
       </div>
-      <section className="sec ink" id="checker">
-        <Checker lang={lang} />
-      </section>
       <section className="sec paper">
         <div className="wrap">
           <div className="sec-head">
@@ -392,6 +389,35 @@ export default function HomePage({ lang }: { lang: Lang }) {
           </div>
         </div>
       </section>
+      <section className="sec ink">
+        <div className="wrap">
+          <div className="sec-head">
+            {hu ? (
+              <h2>
+                Munkák, amik élesben futnak.
+              </h2>
+            ) : (
+              <h2>
+                Work that’s live right now.
+              </h2>
+            )}
+            <div>
+              <Link className="btn btn-line" href={href(lang, "work")}>
+                {hu ? (
+                  <span>Összes referencia</span>
+                ) : (
+                  <span>All projects</span>
+                )}{" "}
+                <span className="ar">→</span>
+              </Link>
+            </div>
+          </div>
+          <CaseGrid lang={lang} />
+        </div>
+      </section>
+      <section className="sec ink" id="checker">
+        <Checker lang={lang} />
+      </section>
       <section className="sec paper">
         <div className="wrap">
           <div className="sec-head">
@@ -499,6 +525,33 @@ export default function HomePage({ lang }: { lang: Lang }) {
               )}
             </div>
           </div>
+        </div>
+      </section>
+      <section className="sec paper">
+        <div className="wrap">
+          <div className="sec-head">
+            {hu ? (
+              <h2>
+                Neked csak két dolgod van.
+              </h2>
+            ) : (
+              <h2>
+                You only do two things.
+              </h2>
+            )}
+            {hu ? (
+              <p>
+                Elmondod, mit szeretnél, és jóváhagyod a tervet. Minden mást én
+                csinálok, fix határidőre.
+              </p>
+            ) : (
+              <p>
+                Tell me what you want and approve the design. I do everything
+                else, on a fixed deadline.
+              </p>
+            )}
+          </div>
+          <Steps lang={lang} />
         </div>
       </section>
       <section className="sec ink">
@@ -648,59 +701,6 @@ export default function HomePage({ lang }: { lang: Lang }) {
               </span>
             </div>
           </div>
-        </div>
-      </section>
-      <section className="sec paper">
-        <div className="wrap">
-          <div className="sec-head">
-            {hu ? (
-              <h2>
-                Neked csak két dolgod van.
-              </h2>
-            ) : (
-              <h2>
-                You only do two things.
-              </h2>
-            )}
-            {hu ? (
-              <p>
-                Elmondod, mit szeretnél, és jóváhagyod a tervet. Minden mást én
-                csinálok, fix határidőre.
-              </p>
-            ) : (
-              <p>
-                Tell me what you want and approve the design. I do everything
-                else, on a fixed deadline.
-              </p>
-            )}
-          </div>
-          <Steps lang={lang} />
-        </div>
-      </section>
-      <section className="sec ink">
-        <div className="wrap">
-          <div className="sec-head">
-            {hu ? (
-              <h2>
-                Munkák, amik élesben futnak.
-              </h2>
-            ) : (
-              <h2>
-                Work that’s live right now.
-              </h2>
-            )}
-            <div>
-              <Link className="btn btn-line" href={href(lang, "work")}>
-                {hu ? (
-                  <span>Összes referencia</span>
-                ) : (
-                  <span>All projects</span>
-                )}{" "}
-                <span className="ar">→</span>
-              </Link>
-            </div>
-          </div>
-          <CaseGrid lang={lang} />
         </div>
       </section>
       <section className="sec paper">
