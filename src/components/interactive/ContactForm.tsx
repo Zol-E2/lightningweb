@@ -249,7 +249,7 @@ export default function ContactForm({ lang }: { lang: Lang }) {
           .
         </span>
       </label>
-      <div className="captcha" ref={captcha} />
+      <div className="captcha" ref={captcha} hidden={blocked} />
       <Script
         src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
         onReady={renderCaptcha}
