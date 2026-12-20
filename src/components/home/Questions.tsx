@@ -1,0 +1,212 @@
+import { CONTACT, type Lang } from "@/lib/i18n";
+
+/** Home page: frequent questions, then a longer introduction. */
+export default function Questions({ lang }: { lang: Lang }) {
+  const hu = lang === "hu";
+  return (
+    <section className="sec ink">
+      <div className="wrap faq-sec">
+        <div>
+          <h2>{hu ? "Gyakori kérdések" : "Frequently asked questions"}</h2>
+          <p>
+            {hu ? "Ha valami kimaradt: " : "If something is missing: "}
+            <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
+          </p>
+        </div>
+        <div className="faq">
+          <details open>
+            <summary>
+              {hu ? (
+                <span>Mennyibe kerül egy weboldal?</span>
+              ) : (
+                <span>How much does a website cost?</span>
+              )}
+            </summary>
+            {hu ? (
+              <p>
+                Egy bemutatkozó oldal 290 000 Ft-tól, egy céges oldal 490 000
+                Ft-tól, egy webshop 590 000 Ft-tól indul. Az árak véglegesek,
+                áfa nem kerül rájuk. A pontos, fix árat egy ingyenes
+                beszélgetés után mondom meg, rejtett költségek nélkül.
+              </p>
+            ) : (
+              <p>
+                A starter site begins at 290,000 HUF, a business site at
+                490,000 HUF and an online store at 590,000 HUF. Prices are
+                final, with no VAT added. I give an exact, fixed price after
+                a free call, with no hidden costs.
+              </p>
+            )}
+          </details>
+          <details>
+            <summary>
+              {hu ? (
+                <span>Nekem kell megírnom a szövegeket?</span>
+              ) : (
+                <span>Do I have to write the text?</span>
+              )}
+            </summary>
+            {hu ? (
+              <p>
+                Nem. Elég, ha elmondod, mivel foglalkozol. A szövegeket én
+                írom meg úgy, hogy a vevőid és a Google is értse.
+              </p>
+            ) : (
+              <p>
+                No. Just tell me what you do. I write the copy so both
+                customers and Google understand it.
+              </p>
+            )}
+          </details>
+          <details>
+            <summary>
+              {hu ? (
+                <span>Tudom majd én is módosítani az oldalt?</span>
+              ) : (
+                <span>Can I edit the site myself?</span>
+              )}
+            </summary>
+            {hu ? (
+              <p>
+                Igen. Kapsz egy egyszerű felületet, ahol a szövegeket,
+                képeket, árakat magad is átírhatod. Ha nem szeretnéd,
+                megcsinálom helyetted. A karbantartási kéréseket 72 órán
+                belül elvégzem.
+              </p>
+            ) : (
+              <p>
+                Yes. You get a simple panel to change text, images and prices.
+                If you&apos;d rather not, I&apos;ll do it for you. Maintenance
+                requests are completed within 72 hours.
+              </p>
+            )}
+          </details>
+          <details>
+            <summary>
+              {hu ? (
+                <span>Mi az a SEO, egyszerűen?</span>
+              ) : (
+                <span>What is SEO, simply?</span>
+              )}
+            </summary>
+            {hu ? (
+              <p>
+                Az a munka, amitől a Google előrébb sorolja az oldaladat,
+                amikor valaki rákeres arra, amit árulsz. Minél előrébb vagy,
+                annál több vevő talál meg.
+              </p>
+            ) : (
+              <p>
+                It&apos;s the work that makes Google rank your site higher
+                when someone searches for what you sell. The higher you are,
+                the more customers find you.
+              </p>
+            )}
+          </details>
+          <details>
+            <summary>
+              {hu ? (
+                <span>Mennyi idő alatt készül el?</span>
+              ) : (
+                <span>How long does it take?</span>
+              )}
+            </summary>
+            {hu ? (
+              <p>
+                Egy bemutatkozó oldal általában 2–3 hét, egy webshop 4–6 hét.
+              </p>
+            ) : (
+              <p>
+                A starter site usually takes 2–3 weeks, an online store 4–6
+                weeks.
+              </p>
+            )}
+          </details>
+          <details>
+            <summary>
+              {hu ? (
+                <span>Van hűségidő a havi szolgáltatásoknál?</span>
+              ) : (
+                <span>Is there a lock-in for monthly services?</span>
+              )}
+            </summary>
+            {hu ? (
+              <p>
+                Nincs hűségidő. A havi szolgáltatásokat 30 napos felmondással,
+                a hónap végére mondhatod le.
+              </p>
+            ) : (
+              <p>
+                No lock-in. Monthly services can be cancelled with 30
+                days&apos; notice, effective at the end of the month.
+              </p>
+            )}
+          </details>
+        </div>
+      </div>
+      <div className="wrap">
+        <div className="about-text">
+          {hu ? (
+            <h2>
+              Weboldal készítés, webshop és online marketing{" "}
+              egy helyen.
+            </h2>
+          ) : (
+            <h2>
+              Web design, online stores and marketing{" "}
+              in one place.
+            </h2>
+          )}
+          {hu ? (
+            <div className="cols">
+              <p>
+                A LightningWeb helyi vállalkozásoknak, kisvállalkozásoknak és
+                webshopoknak készít weboldalt. Legyen szó gyártó cégről,
+                kereskedésről, virágboltról, étteremről vagy szolgáltatóról,
+                olyan oldalt építek, ami érthetően bemutatja, mit kínálsz, és
+                amiből érdeklődő, hívás vagy vásárlás lesz.
+              </p>
+              <h3>Gyors és biztonságos weboldalak</h3>
+              <p>
+                Az egyedi weboldalakat modern technológiával (Next.js) építem,
+                ezért gyorsabbak és biztonságosabbak a hagyományos
+                megoldásoknál. Ha egyszerűbb, könnyen szerkeszthető oldalra
+                van szükséged, WordPress alapon is dolgozom.
+              </p>
+              <h3>Hogy meg is találjanak</h3>
+              <p>
+                A jó weboldal csak az első lépés. Keresőoptimalizálással
+                (SEO), Google Cégprofillal, Google és Facebook hirdetésekkel,
+                valamint közösségi média kezeléssel segítek, hogy a
+                környékeden keresők könnyebben rád találjanak.
+              </p>
+            </div>
+          ) : (
+            <div className="cols">
+              <p>
+                LightningWeb builds websites for local businesses, small
+                companies and online stores. Whether you run a manufacturing
+                company, a shop, a florist, a restaurant or a service, I
+                build a site that clearly explains what you offer and turns
+                visitors into enquiries, calls and sales.
+              </p>
+              <h3>Fast, secure websites</h3>
+              <p>
+                I build custom sites with modern technology (Next.js), so
+                they&apos;re faster and more secure than traditional setups.
+                If you need a simpler, easy-to-edit site, I also work with
+                WordPress.
+              </p>
+              <h3>So people actually find you</h3>
+              <p>
+                A good website is just the first step. With SEO, Google
+                Business Profile, Google and Facebook ads and social media
+                management, I help local searchers find you more easily.
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
