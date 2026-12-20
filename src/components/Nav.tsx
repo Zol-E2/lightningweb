@@ -261,7 +261,6 @@ export default function Nav({
           </div>
         </div>
         <div className="wrap ov-foot note">
-          <span>Finest Quality Quickly</span>
           <span>
             <a href={CONTACT.social.facebook} target="_blank" rel="noopener">
               Facebook
