@@ -3,7 +3,6 @@ import { CONTACT, SITE_URL, href, caseHref, type Lang } from "@/lib/i18n";
 import { PRICE } from "@/lib/prices";
 import Showcase from "@/components/interactive/Showcase";
 import Checker from "@/components/interactive/Checker";
-import Race from "@/components/interactive/Race";
 import CaseGrid from "@/components/CaseGrid";
 import Steps from "@/components/Steps";
 import JsonLd from "@/components/JsonLd";
@@ -15,17 +14,6 @@ import {
   SiteArt,
   SocialArt,
 } from "@/components/ServiceArt";
-
-// Google PageSpeed scores of lightningweb.hu on mobile. Update the date
-// together with the numbers after every new measurement.
-const PAGESPEED = {
-  date: { hu: "2026. december 20.", en: "20 December 2026" },
-  scores: [
-    { hu: "Sebesség", en: "Speed", value: 100 },
-    { hu: "Akadálymentesség", en: "Accessibility", value: 100 },
-    { hu: "SEO", en: "SEO", value: 100 },
-  ],
-};
 
 // The client quote stays hidden until a real testimonial replaces the
 // placeholder text below (no made-up reviews on the live site).
@@ -409,115 +397,6 @@ export default function HomePage({ lang }: { lang: Lang }) {
       </section>
       <section className="sec ink" id="checker">
         <Checker lang={lang} />
-      </section>
-      <section className="sec paper">
-        <div className="wrap">
-          <div className="sec-head">
-            {hu ? (
-              <h2>
-                A vevőid nem várnak.
-              </h2>
-            ) : (
-              <h2>
-                Your customers won&apos;t wait.
-              </h2>
-            )}
-            {hu ? (
-              <p>
-                Ha egy oldal lassan tölt be, a látogató visszalép, és a
-                konkurenciánál köt ki. A legmodernebb technológiával építek,
-                hogy az oldalad azonnal megjelenjen.
-              </p>
-            ) : (
-              <p>
-                If a page loads slowly, visitors go back and end up with a
-                competitor. I build with the latest technology so your site
-                appears instantly.
-              </p>
-            )}
-          </div>
-          <div className="speed">
-            <Race>
-              <div className="race-head">
-                <span className="note mute">
-                  {hu ? (
-                    <span>Betöltési idő telefonon</span>
-                  ) : (
-                    <span>Load time on a phone</span>
-                  )}
-                </span>
-                <button className="btn btn-dark" type="button" id="race-btn">
-                  {hu ? <span>Indítsd újra</span> : <span>Run again</span>}{" "}
-                  <span className="ar">↻</span>
-                </button>
-              </div>
-              <div className="lane fast">
-                <div className="lane-top">
-                  {hu ? <b>LightningWeb oldal</b> : <b>LightningWeb site</b>}
-                  <span className="t" data-to="0.8">
-                    0.8 s
-                  </span>
-                </div>
-                <div className="track">
-                  <i />
-                </div>
-                <span className="out">
-                  {hu ? (
-                    <span>A látogató már nézelődik és telefonál.</span>
-                  ) : (
-                    <span>The visitor is already browsing and calling.</span>
-                  )}
-                </span>
-              </div>
-              <div className="lane">
-                <div className="lane-top">
-                  {hu ? <b>Átlagos régi oldal</b> : <b>Typical old site</b>}
-                  <span className="t" data-to="4.2">
-                    4.2 s
-                  </span>
-                </div>
-                <div className="track">
-                  <i />
-                </div>
-                <span className="out">
-                  {hu ? (
-                    <span>A látogató közben visszalépett.</span>
-                  ) : (
-                    <span>The visitor has already left.</span>
-                  )}
-                </span>
-              </div>
-              <span className="note mute" style={{ fontSize: "12px" }}>
-                {hu ? <span>Szemléltetés</span> : <span>Illustration</span>}
-              </span>
-            </Race>
-            <div className="live">
-              <span className="note">Google PageSpeed</span>
-              <dl className="scores">
-                {PAGESPEED.scores.map((s) => (
-                  <div key={s.en}>
-                    <dt>{s[lang]}</dt>
-                    <dd>
-                      {s.value}
-                      <small>/100</small>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              {hu ? (
-                <p>
-                  Ennek a weboldalnak a mobilos eredménye. Mérés dátuma:{" "}
-                  {PAGESPEED.date.hu}
-                </p>
-              ) : (
-                <p>
-                  This website&apos;s own mobile result. Measured on{" "}
-                  {PAGESPEED.date.en}.
-                </p>
-              )}
-            </div>
-          </div>
-        </div>
       </section>
       <section className="sec paper">
         <div className="wrap">

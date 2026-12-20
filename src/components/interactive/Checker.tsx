@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
   useEffect,
@@ -8,42 +9,22 @@ import {
   type CSSProperties,
   type FormEvent,
 } from "react";
+import Lane from "@/components/Lane";
 import { href, type Lang } from "@/lib/i18n";
 import { setDraft } from "@/lib/draft";
+import { compare, OWN_SPEED, type Measurement } from "@/lib/speed";
 
-type Scores = { perf: number; mob: number; seo: number; sec: boolean };
-type Report = { dom: string; s: Scores; sample: boolean };
+const loadResult = () => import("@/components/interactive/CheckResult");
+const CheckResult = dynamic(loadResult);
 
-/** Illustrative result shown before the visitor runs a check (clearly labelled as a sample). */
-const SAMPLE: Report = {
-  dom: "pelda-ceg.hu",
-  s: { perf: 38, mob: 54, seo: 46, sec: true },
-  sample: true,
-};
+type Report = { dom: string; site: Measurement; own: Measurement | null };
 
-const colorOf = (v: number) =>
-  v >= 80 ? "#34d17f" : v >= 50 ? "#f5b83d" : "#ff5d5d";
-
-function Gauge({ label, v, txt }: { label: string; v: number; txt?: string }) {
-  const off = (201 * (1 - v / 100)).toFixed(1);
-  return (
-    <div className="gauge" style={{ "--c": colorOf(v) } as CSSProperties}>
-      <div className="gw">
-        <svg viewBox="0 0 76 76" aria-hidden="true">
-          <circle className="bg" cx="38" cy="38" r="32" />
-          <circle
-            className="fg"
-            cx="38"
-            cy="38"
-            r="32"
-            style={{ strokeDashoffset: off }}
-          />
-        </svg>
-        <b>{txt ?? v}</b>
-      </div>
-      {label}
-    </div>
-  );
+async function measure(dom: string) {
+  const res = await fetch(`/api/pagespeed?url=${encodeURIComponent(dom)}`);
+  const data = (await res.json()) as Partial<Measurement> & { error?: string };
+  if (!res.ok || data.error || data.perf == null)
+    throw new Error(data.error ?? "failed");
+  return { lcp: null, frames: [], ...data } as Measurement;
 }
 
 function cleanDomain(raw: string) {
@@ -56,15 +37,18 @@ function cleanDomain(raw: string) {
 }
 
 /**
- * Free website check. Runs Google's real PageSpeed measurement through
- * /api/pagespeed and explains the result in plain words.
+ * Speed duel and free website check. Runs Google's real PageSpeed measurement
+ * through /api/pagespeed for the visitor's site and for this one, then replays
+ * the two loads side by side and explains the result in plain words.
  */
 export default function Checker({ lang }: { lang: Lang }) {
   const hu = lang === "hu";
   const L = (h: string, e: string) => (hu ? h : e);
-  const [rep, setRep] = useState<Report>(SAMPLE);
+  const [rep, setRep] = useState<Report | null>(null);
   const [scan, setScan] = useState<{ dom: string; step: number } | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<{ dom: string; text: string } | null>(
+    null,
+  );
   const form = useRef<HTMLFormElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const stepTimer = useRef<ReturnType<typeof setInterval>>(undefined);
@@ -92,6 +76,8 @@ export default function Checker({ lang }: { lang: Lang }) {
       return;
     }
     setError(null);
+    setRep(null);
+    void loadResult(); // the result view arrives while Google measures
     setScan({ dom, step: 0 });
     // The real measurement takes 10-30 s; advance the step list while we wait.
     stepTimer.current = setInterval(
@@ -102,110 +88,39 @@ export default function Checker({ lang }: { lang: Lang }) {
       4000,
     );
     try {
-      const res = await fetch(`/api/pagespeed?url=${encodeURIComponent(dom)}`);
-      const data = (await res.json()) as Partial<Scores> & { error?: string };
-      if (!res.ok || data.error || data.perf == null)
-        throw new Error(data.error ?? "failed");
-      setRep({ dom, s: data as Scores, sample: false });
+      const theirs = measure(dom);
+      const own = measure(OWN_SPEED.domain).catch(() => null);
+      const site = await theirs;
+      // our own result is usually stored already; don't hold up the visitor's
+      const late = new Promise<null>((r) => setTimeout(() => r(null), 5000));
+      setRep({ dom, site, own: await Promise.race([own, late]) });
     } catch (err) {
       const code = err instanceof Error ? err.message : "";
-      setRep({ dom, s: SAMPLE.s, sample: false });
-      setError(
-        code === "busy"
-          ? L(
-              "A Google mérőszolgáltatása most túlterhelt. Próbáld újra egy perc múlva, vagy kérj ingyenes elemzést, és megnézem helyetted.",
-              "Google’s measuring service is busy right now. Try again in a minute, or request a free analysis and I’ll check it for you.",
-            )
-          : L(
-              "Ezt az oldalt most nem sikerült lemérni. Lehet, hogy nem elérhető, túl lassan válaszol, vagy letiltja az automatikus mérést (ilyen például a Facebook). Kérj ingyenes elemzést, és megnézem helyetted.",
-              "This site couldn’t be measured. It may be offline, too slow to respond, or it blocks automated tests (Facebook does, for example). Request a free analysis and I’ll check it for you.",
-            ),
-      );
+      setError({
+        dom,
+        text:
+          code === "busy"
+            ? L(
+                "A Google mérőszolgáltatása most túlterhelt. Próbáld újra egy perc múlva, vagy kérj ingyenes elemzést, és megnézem helyetted.",
+                "Google’s measuring service is busy right now. Try again in a minute, or request a free analysis and I’ll check it for you.",
+              )
+            : L(
+                "Ezt az oldalt most nem sikerült lemérni. Lehet, hogy nem elérhető, túl lassan válaszol, vagy letiltja az automatikus mérést (ilyen például a Facebook). Kérj ingyenes elemzést, és megnézem helyetted.",
+                "This site couldn’t be measured. It may be offline, too slow to respond, or it blocks automated tests (Facebook does, for example). Request a free analysis and I’ll check it for you.",
+              ),
+      });
     } finally {
       clearInterval(stepTimer.current);
       setScan(null);
     }
   }
 
-  const s = rep.s;
-  /* Speed weighs most: it is what visitors feel first. One weak area caps the grade. */
-  const avg = Math.round(
-    s.perf * 0.4 + s.mob * 0.25 + s.seo * 0.25 + (s.sec ? 10 : 0),
-  );
-  const low = Math.min(s.perf, s.mob, s.seo);
-  const c = colorOf(avg);
-  let g: "A" | "B" | "C" | "D" | "E" =
-    avg >= 90 ? "A" : avg >= 75 ? "B" : avg >= 60 ? "C" : avg >= 45 ? "D" : "E";
-  if (g === "A" && low < 80) g = "B";
-  if ((g === "A" || g === "B") && (low < 50 || !s.sec)) g = "C";
-  const verdict = {
-    A: L("Kiváló állapot", "Excellent"),
-    B: L("Jó, de van mit javítani", "Good, room to improve"),
-    C: L(
-      "Közepes: vevőket veszíthetsz",
-      "Average: you may be losing customers",
-    ),
-    D: L("Gyenge: sok vevőt veszítesz", "Weak: you’re losing customers"),
-    E: L("Kritikus: sürgős frissítés kell", "Critical: needs an urgent update"),
-  }[g];
-  type Level = "ok" | "warn" | "bad";
-  const lvl = (v: number): Level => (v >= 90 ? "ok" : v >= 50 ? "warn" : "bad");
-  const pick = (v: number, t: Record<Level, string>): [Level, string] => [
-    lvl(v),
-    t[lvl(v)],
-  ];
-  const finds: [Level, string][] = [
-    pick(s.perf, {
-      ok: L("Gyorsan tölt be.", "Loads fast."),
-      warn: L(
-        "Lehetne gyorsabb. Minden plusz másodperc betöltés látogatókba kerül.",
-        "Could be faster. Every extra second of loading costs visitors.",
-      ),
-      bad: L(
-        "Lassan tölt be. A látogatók egy része már a betöltés előtt elmegy.",
-        "Loads slowly. Some visitors leave before it appears.",
-      ),
-    }),
-    pick(s.mob, {
-      ok: L("Telefonon jól használható.", "Works well on phones."),
-      warn: L(
-        "Telefonon használható, de vannak apró hibák (kis gombok, kontraszt).",
-        "Usable on phones, with small issues (small buttons, contrast).",
-      ),
-      bad: L(
-        "Telefonon nehezen használható: apró szövegek, kis gombok.",
-        "Hard to use on phones: tiny text, small buttons.",
-      ),
-    }),
-    pick(s.seo, {
-      ok: L(
-        "A Google jól érti az oldalt.",
-        "Google understands the site well.",
-      ),
-      warn: L(
-        "A Google nagyjából érti az oldalt, de van mit pontosítani.",
-        "Google mostly understands the site, but there’s room to improve.",
-      ),
-      bad: L(
-        "A Google nem érti pontosan, mivel foglalkozol, ezért hátrébb sorol.",
-        "Google doesn’t clearly understand what you do, so it ranks you lower.",
-      ),
-    }),
-  ];
-  if (!s.sec)
-    finds.push([
-      "bad",
-      L(
-        "Nincs biztonságos (https) kapcsolat, a böngésző figyelmeztet.",
-        "No secure (https) connection; browsers show a warning.",
-      ),
-    ]);
-
+  const shown = rep?.dom ?? error?.dom;
   const askAnalysis = () =>
     setDraft(
       L(
-        `Kérem a(z) ${rep.sample ? "weboldalam" : rep.dom} részletes elemzését.`,
-        `Please send me a full analysis of ${rep.sample ? "my website" : rep.dom}.`,
+        `Kérem a(z) ${shown} részletes elemzését.`,
+        `Please send me a full analysis of ${shown}.`,
       ),
     );
 
@@ -242,15 +157,17 @@ export default function Checker({ lang }: { lang: Lang }) {
           <span>{L("Google-láthatóság", "Google visibility")}</span>
           <span>{L("Biztonság", "Security")}</span>
         </div>
-        <span className="chk-note">
-          {L(
-            "A mérést a Google PageSpeed végzi, telefonos nézetben. 10–30 másodpercig is eltarthat. A biztonságnál csak a HTTPS-kapcsolatot ellenőrzi.",
-            "The measurement is run by Google PageSpeed, in mobile view. It can take 10–30 seconds. Security only checks for an HTTPS connection.",
-          )}
-        </span>
       </div>
 
-      <div className="report" aria-live="polite">
+      <p className="sr-only" aria-live="polite">
+        {scan
+          ? L("Mérés folyamatban.", "Measuring.")
+          : error
+            ? error.text
+            : rep?.site.lcp != null &&
+              compare(rep.own?.lcp ?? OWN_SPEED.lcp, rep.site.lcp, lang)}
+      </p>
+      <div className="report">
         {scan ? (
           <>
             <div className="rep-top">
@@ -282,66 +199,26 @@ export default function Checker({ lang }: { lang: Lang }) {
               ))}
             </div>
           </>
-        ) : (
+        ) : shown ? (
           <>
-            <div className="rep-top">
-              <span
-                className="rep-dom"
-                style={{ "--c": error ? "#ff5d5d" : c } as CSSProperties}
-              >
-                <i />
-                {rep.dom}
-              </span>
-              <span className="rep-tag">
-                {error
-                  ? L("Sikertelen mérés", "Test failed")
-                  : rep.sample
-                    ? L("Minta eredmény", "Sample result")
-                    : L("Mobil mérés", "Mobile test")}
-              </span>
-            </div>
-            {error && <p className="chk-err">{error}</p>}
-            {!error && (
+            {error ? (
               <>
-                <div className="grade" style={{ "--c": c } as CSSProperties}>
-                  <b>{g}</b>
-                  <span>
-                    <strong>{verdict}</strong>
-                    {L("Összpontszám: ", "Overall score: ")}
-                    {avg}/100
+                <div className="rep-top">
+                  <span
+                    className="rep-dom"
+                    style={{ "--c": "#ff5d5d" } as CSSProperties}
+                  >
+                    <i />
+                    {shown}
+                  </span>
+                  <span className="rep-tag">
+                    {L("Sikertelen mérés", "Test failed")}
                   </span>
                 </div>
-                <div className="gauges">
-                  <Gauge label={L("Sebesség", "Speed")} v={s.perf} />
-                  <Gauge label={L("Használhatóság", "Usability")} v={s.mob} />
-                  <Gauge label="Google" v={s.seo} />
-                  <Gauge
-                    label={L("Biztonság", "Security")}
-                    v={s.sec ? 100 : 15}
-                    txt={s.sec ? "✓" : "✕"}
-                  />
-                </div>
-                <ul className="finds">
-                  {finds.map(([lv, t]) => (
-                    <li
-                      key={t}
-                      className={lv === "ok" ? "ok" : undefined}
-                      style={
-                        {
-                          "--c":
-                            lv === "ok"
-                              ? "#34d17f"
-                              : lv === "warn"
-                                ? "#f5b83d"
-                                : "#ff5d5d",
-                        } as CSSProperties
-                      }
-                    >
-                      {t}
-                    </li>
-                  ))}
-                </ul>
+                <p className="chk-err">{error.text}</p>
               </>
+            ) : (
+              rep && <CheckResult lang={lang} {...rep} />
             )}
             <div>
               <Link
@@ -356,8 +233,31 @@ export default function Checker({ lang }: { lang: Lang }) {
               </Link>
             </div>
           </>
+        ) : (
+          <div className="duel">
+            <Lane lang={lang} name={OWN_SPEED.domain} lcp={OWN_SPEED.lcp} own>
+              <span className="note">
+                {L(
+                  `Sebesség ${OWN_SPEED.perf}, akadálymentesség ${OWN_SPEED.acc}, SEO ${OWN_SPEED.seo} a 100-ból. Mérve: ${OWN_SPEED.date.hu}`,
+                  `Speed ${OWN_SPEED.perf}, accessibility ${OWN_SPEED.acc}, SEO ${OWN_SPEED.seo} out of 100. Measured on ${OWN_SPEED.date.en}.`,
+                )}
+              </span>
+            </Lane>
+            <p className="duel-sum on">
+              {L(
+                "Írd be a címedet, és a te oldalad betöltése is lefut mellette.",
+                "Enter your address and your own site will load next to it.",
+              )}
+            </p>
+          </div>
         )}
       </div>
+      <p className="chk-note">
+        {L(
+          "Google PageSpeed mobilmérés, lassú 4G emulációval. Az eredmény egy órán át tárolva. A mérés 10–30 másodperc, a biztonságnál csak a HTTPS-kapcsolatot nézi.",
+          "Google PageSpeed mobile test with emulated slow 4G. Results are stored for an hour. A test takes 10–30 seconds, and security only checks for HTTPS.",
+        )}
+      </p>
     </div>
   );
 }
