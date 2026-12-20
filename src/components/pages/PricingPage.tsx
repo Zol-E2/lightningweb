@@ -1,6 +1,7 @@
 import type { Lang } from "@/lib/i18n";
 import Calculator from "@/components/interactive/Calculator";
 import PickLink from "@/components/interactive/PickLink";
+import { formatFt, PRICE, thousands } from "@/lib/prices";
 export default function PricingPage({ lang }: { lang: Lang }) {
   const hu = lang === "hu";
   return (
@@ -44,7 +45,7 @@ export default function PricingPage({ lang }: { lang: Lang }) {
             <div className="plan">
               <h3>Start</h3>
               <div className="price">
-                290 000 Ft {hu ? <small>-tól</small> : <small>from</small>}
+                {formatFt(PRICE.base.starter[0], lang)} {hu ? <small>-tól</small> : <small>from</small>}
               </div>
               {hu ? (
                 <p>Ha most indulsz, vagy egy egyszerű, profi oldal kell.</p>
@@ -82,7 +83,7 @@ export default function PricingPage({ lang }: { lang: Lang }) {
               )}
               <h3>Business</h3>
               <div className="price">
-                490 000 Ft {hu ? <small>-tól</small> : <small>from</small>}
+                {formatFt(PRICE.base.business[0], lang)} {hu ? <small>-tól</small> : <small>from</small>}
               </div>
               {hu ? (
                 <p>
@@ -115,7 +116,7 @@ export default function PricingPage({ lang }: { lang: Lang }) {
             <div className="plan">
               <h3>Webshop</h3>
               <div className="price">
-                590 000 Ft {hu ? <small>-tól</small> : <small>from</small>}
+                {formatFt(PRICE.base.shop[0], lang)} {hu ? <small>-tól</small> : <small>from</small>}
               </div>
               {hu ? (
                 <p>Ha online szeretnél eladni.</p>
@@ -303,7 +304,8 @@ export default function PricingPage({ lang }: { lang: Lang }) {
               <div className="plan">
                 {hu ? <h3>Alap</h3> : <h3>Basic</h3>}
                 <div className="price">
-                  9 900 {hu ? <small>Ft / hó</small> : <small>Ft / mo</small>}
+                  {thousands(PRICE.care.starter, lang)}{" "}
+                  {hu ? <small>Ft / hó</small> : <small>HUF / mo</small>}
                 </div>
                 {hu ? (
                   <ul className="ticks">
@@ -329,7 +331,8 @@ export default function PricingPage({ lang }: { lang: Lang }) {
                 )}
                 <h3>Pro</h3>
                 <div className="price">
-                  19 900 {hu ? <small>Ft / hó</small> : <small>Ft / mo</small>}
+                  {thousands(PRICE.care.business, lang)}{" "}
+                  {hu ? <small>Ft / hó</small> : <small>HUF / mo</small>}
                 </div>
                 {hu ? (
                   <ul className="ticks">
@@ -350,7 +353,8 @@ export default function PricingPage({ lang }: { lang: Lang }) {
               <div className="plan">
                 <h3>Webshop</h3>
                 <div className="price">
-                  34 900 {hu ? <small>Ft / hó</small> : <small>Ft / mo</small>}
+                  {thousands(PRICE.care.shop, lang)}{" "}
+                  {hu ? <small>Ft / hó</small> : <small>HUF / mo</small>}
                 </div>
                 {hu ? (
                   <ul className="ticks">
@@ -407,7 +411,8 @@ export default function PricingPage({ lang }: { lang: Lang }) {
               <div className="plan">
                 <h3>Google / SEO</h3>
                 <div className="price">
-                  89 000 {hu ? <small>Ft / hó</small> : <small>Ft / mo</small>}{" "}
+                  {thousands(PRICE.monthly.seo, lang)}{" "}
+                  {hu ? <small>Ft / hó</small> : <small>HUF / mo</small>}{" "}
                   {hu ? <small>-tól</small> : <small>from</small>}
                 </div>
                 {hu ? (
@@ -438,7 +443,8 @@ export default function PricingPage({ lang }: { lang: Lang }) {
               <div className="plan">
                 <h3>Social media</h3>
                 <div className="price">
-                  79 000 {hu ? <small>Ft / hó</small> : <small>Ft / mo</small>}{" "}
+                  {thousands(PRICE.monthly.social, lang)}{" "}
+                  {hu ? <small>Ft / hó</small> : <small>HUF / mo</small>}{" "}
                   {hu ? <small>-tól</small> : <small>from</small>}
                 </div>
                 {hu ? (
@@ -470,8 +476,8 @@ export default function PricingPage({ lang }: { lang: Lang }) {
                 {hu ? (
                   <ul className="ticks">
                     <li>Google és Meta (Facebook, Instagram)</li>
-                    <li>Minimum 39 000 Ft / hó</li>
-                    <li>Egyszeri beállítás 29 000 Ft</li>
+                    <li>Minimum {formatFt(PRICE.monthly.ads)} / hó</li>
+                    <li>Egyszeri beállítás {formatFt(PRICE.adSetup)}</li>
                     <li>
                       <span>
                         Kötöttség nélküli első hónap
@@ -485,8 +491,8 @@ export default function PricingPage({ lang }: { lang: Lang }) {
                 ) : (
                   <ul className="ticks">
                     <li>Google and Meta (Facebook, Instagram)</li>
-                    <li>Minimum 39,000 Ft / mo</li>
-                    <li>One-off set-up 29,000 Ft</li>
+                    <li>Minimum {formatFt(PRICE.monthly.ads, lang)} / mo</li>
+                    <li>One-off set-up {formatFt(PRICE.adSetup, lang)}</li>
                     <li>
                       <span>
                         First month with no commitment

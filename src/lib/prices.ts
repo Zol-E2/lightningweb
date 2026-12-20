@@ -1,7 +1,6 @@
-/**
- * Prices used by the calculator (HUF, no VAT: átalányadó).
- * The package cards on the pricing page show the same numbers; keep them in sync.
- */
+import type { Lang } from "@/lib/i18n";
+
+/** Every price on the site comes from here (HUF, no VAT: átalányadó). */
 export const PRICE = {
   /** [price from, pages included] */
   base: {
@@ -15,6 +14,8 @@ export const PRICE = {
   /** second language adds this share of the site's price (base, extra pages, blog) */
   secondLanguage: 0.25,
   monthly: { care: 0, seo: 89000, ads: 39000, social: 79000 },
+  /** one-off set-up of an ad account */
+  adSetup: 29000,
   /** maintenance depends on the site type */
   care: { starter: 9900, business: 19900, shop: 34900 } as Record<
     SiteType,
@@ -24,7 +25,14 @@ export const PRICE = {
 
 export type SiteType = "starter" | "business" | "shop";
 
-export function formatFt(n: number): string {
-  // Hungarian thousands separator is a (non-breaking) space: 490 000 Ft
-  return n.toLocaleString("hu-HU").replace(/\s/g, " ") + " Ft";
+/** 490 000 in Hungarian (the separator is a non-breaking space), 490,000 in English */
+export function thousands(n: number, lang: Lang = "hu"): string {
+  return n
+    .toLocaleString(lang === "hu" ? "hu-HU" : "en-US", { useGrouping: true })
+    .replace(/\s/g, "\u00a0");
+}
+
+/** 490 000 Ft or 490,000 HUF */
+export function formatFt(n: number, lang: Lang = "hu"): string {
+  return `${thousands(n, lang)}\u00a0${lang === "hu" ? "Ft" : "HUF"}`;
 }

@@ -122,7 +122,7 @@ export default function Calculator({ lang }: { lang: Lang }) {
     (mList.length
       ? `\n${L("Havi: ", "Monthly: ")}${mList.map((m) => monthlyNames[m]).join(", ")}`
       : "") +
-    `\n${L("Becsült ár: ", "Estimate: ")}${formatFt(once)}${month ? ` + ${formatFt(month)}${L("/hó", "/mo")}` : ""}`;
+    `\n${L("Becsült ár: ", "Estimate: ")}${formatFt(once, lang)}${month ? ` + ${formatFt(month, lang)}${L("/hó", "/mo")}` : ""}`;
 
   const copy = () =>
     navigator.clipboard.writeText(summary).then(
@@ -218,13 +218,13 @@ export default function Calculator({ lang }: { lang: Lang }) {
         </span>
         {/* only the price is read out after a change, not the whole summary */}
         <div className="big" aria-live="polite">
-          {formatFt(once)} <small>{L("-tól, egyszeri", "from, one-off")}</small>
+          {formatFt(once, lang)} <small>{L("-tól, egyszeri", "from, one-off")}</small>
         </div>
         <ul className="calc-sum">
           {rows.map((r) => (
             <li key={r[0]}>
               <span>{r[0]}</span>
-              <b>{formatFt(r[1])}</b>
+              <b>{formatFt(r[1], lang)}</b>
             </li>
           ))}
         </ul>
@@ -235,7 +235,7 @@ export default function Calculator({ lang }: { lang: Lang }) {
         <div className="mo">
           <span>{L("Havidíj", "Monthly")}</span>
           <b>
-            {month ? `${formatFt(month)}${L(" / hó-tól", " / mo from")}` : "—"}
+            {month ? `${formatFt(month, lang)}${L(" / hó-tól", " / mo from")}` : "—"}
           </b>
         </div>
         <Link

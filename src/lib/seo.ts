@@ -9,6 +9,7 @@ import {
 } from "@/lib/i18n";
 import { REF, type RefKey } from "@/lib/refs";
 import { postHref, type Post } from "@/lib/posts";
+import { formatFt, PRICE } from "@/lib/prices";
 
 /** Default share image (Facebook, Messenger, LinkedIn…). */
 const OG_IMAGE = {
@@ -26,7 +27,7 @@ const TEXT: Record<
     hu: {
       title: "Weboldal, honlap és webshop készítés – LightningWeb",
       description:
-        "Gyors, modern weboldal, honlap és webshop kisvállalkozásoknak 290 000 Ft-tól. Fix ár, fix határidő, érthető nyelv. Nyíregyháza, Debrecen és országosan.",
+        `Gyors, modern weboldal, honlap és webshop kisvállalkozásoknak ${formatFt(PRICE.base.starter[0])}-tól. Fix ár, fix határidő, érthető nyelv. Nyíregyháza, Debrecen és országosan.`,
     },
     en: {
       title: "LightningWeb – Websites, online stores and digital marketing",
@@ -60,14 +61,14 @@ const TEXT: Record<
   },
   pricing: {
     hu: {
-      title: "Weboldal készítés árak, honlap 290 000 Ft-tól",
+      title: `Weboldal készítés árak, honlap ${formatFt(PRICE.base.starter[0])}-tól`,
       description:
-        "Átlátható árak: weboldal 290 000 Ft-tól, webshop 590 000 Ft-tól, karbantartás 9 900 Ft/hótól. Árkalkulátor, áfa nélküli végleges árak.",
+        `Átlátható árak: weboldal ${formatFt(PRICE.base.starter[0])}-tól, webshop ${formatFt(PRICE.base.shop[0])}-tól, karbantartás ${formatFt(PRICE.care.starter)}/hótól. Árkalkulátor, áfa nélküli végleges árak.`,
     },
     en: {
-      title: "Pricing – websites from 290,000 HUF",
+      title: `Pricing – websites from ${formatFt(PRICE.base.starter[0], "en")}`,
       description:
-        "Clear pricing: websites from 290,000 HUF, online stores from 590,000 HUF, maintenance from 9,900 HUF/month. Price calculator included.",
+        `Clear pricing: websites from ${formatFt(PRICE.base.starter[0], "en")}, online stores from ${formatFt(PRICE.base.shop[0], "en")}, maintenance from ${formatFt(PRICE.care.starter, "en")}/month. Price calculator included.`,
     },
   },
   about: {

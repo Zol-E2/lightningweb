@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Lang } from "@/lib/i18n";
+import { formatFt } from "@/lib/prices";
 
 /*
  * Small flat drawings for the services (home page cards and Services page).
@@ -52,7 +53,7 @@ export function ShopArt({ lang }: { lang: Lang }) {
             <path d="M8 20h18M10 20l2 6h10l2-6M13 20v-6M21 20v-6M17 20v-8" />
           </svg>
           <span>{hu ? "Acél grillsütő" : "Steel grill"}</span>
-          <b>89 900 Ft</b>
+          <b>{formatFt(89900, lang)}</b>
         </div>
         <div className="row">
           <svg viewBox="0 0 34 34" style={{ color: "#c48a07" }}>
@@ -60,7 +61,7 @@ export function ShopArt({ lang }: { lang: Lang }) {
             <path d="M11 13h12l-1 12H12zM13 13a4 4 0 0 1 8 0" />
           </svg>
           <span>{hu ? "Akácméz, 500\u00a0g" : "Acacia honey, 500\u00a0g"}</span>
-          <b>3 400 Ft</b>
+          <b>{formatFt(3400, lang)}</b>
         </div>
         <div className="pay">
           <span>{hu ? "Fizetés kártyával" : "Pay by card"}</span>

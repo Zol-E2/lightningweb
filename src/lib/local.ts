@@ -1,3 +1,5 @@
+import { formatFt, PRICE } from "@/lib/prices";
+
 /**
  * Local landing pages (Hungarian only): one per city where clients search for
  * "weboldal készítés <város>". Each has its own text so they are not duplicates.
@@ -27,7 +29,7 @@ export const LOCAL: LocalPage[] = [
     adj: "nyíregyházi",
     title: "Weboldal és honlap készítés Nyíregyházán – LightningWeb",
     description:
-      "Weboldal, honlap és webshop készítés nyíregyházi vállalkozásoknak 290 000 Ft-tól. Fix ár, fix határidő, Google-optimalizálás. Ingyenes konzultáció.",
+      `Weboldal, honlap és webshop készítés nyíregyházi vállalkozásoknak ${formatFt(PRICE.base.starter[0])}-tól. Fix ár, fix határidő, Google-optimalizálás. Ingyenes konzultáció.`,
     lead: "Szabolcsi vállalkozóként szabolcsi vállalkozásoknak készítek gyors, modern weboldalt és webshopot, hogy a nyíregyházi és környékbeli vevők téged találjanak meg a Google-ön.",
     why: [
       [
@@ -58,7 +60,7 @@ export const LOCAL: LocalPage[] = [
     faq: [
       [
         "Mennyibe kerül egy weboldal Nyíregyházán?",
-        "Egy bemutatkozó weboldal 290 000 Ft-tól, egy céges oldal 490 000 Ft-tól, egy webshop 590 000 Ft-tól indul. Áfát nem számolok fel, a végleges, fix árat egy ingyenes beszélgetés után mondom meg.",
+        `Egy bemutatkozó weboldal ${formatFt(PRICE.base.starter[0])}-tól, egy céges oldal ${formatFt(PRICE.base.business[0])}-tól, egy webshop ${formatFt(PRICE.base.shop[0])}-tól indul. Áfát nem számolok fel, a végleges, fix árat egy ingyenes beszélgetés után mondom meg.`,
       ],
       [
         "Mennyi idő alatt készül el?",
@@ -81,7 +83,7 @@ export const LOCAL: LocalPage[] = [
     adj: "debreceni",
     title: "Weboldal és honlap készítés Debrecenben – LightningWeb",
     description:
-      "Weboldal, honlap és webshop készítés debreceni vállalkozásoknak 290 000 Ft-tól. Fix ár, gyors oldalak, Google-optimalizálás. Ingyenes konzultáció.",
+      `Weboldal, honlap és webshop készítés debreceni vállalkozásoknak ${formatFt(PRICE.base.starter[0])}-tól. Fix ár, gyors oldalak, Google-optimalizálás. Ingyenes konzultáció.`,
     lead: "Debreceni kis- és középvállalkozásoknak készítek gyors, modern weboldalt és webshopot, ami érthetően bemutatja, mit kínálsz, és amiből érdeklődő, hívás vagy vásárlás lesz.",
     why: [
       [
@@ -110,7 +112,7 @@ export const LOCAL: LocalPage[] = [
     faq: [
       [
         "Mennyibe kerül egy weboldal Debrecenben?",
-        "Egy bemutatkozó weboldal 290 000 Ft-tól, egy céges oldal 490 000 Ft-tól, egy webshop 590 000 Ft-tól indul. Áfát nem számolok fel, a végleges, fix árat egy ingyenes beszélgetés után mondom meg.",
+        `Egy bemutatkozó weboldal ${formatFt(PRICE.base.starter[0])}-tól, egy céges oldal ${formatFt(PRICE.base.business[0])}-tól, egy webshop ${formatFt(PRICE.base.shop[0])}-tól indul. Áfát nem számolok fel, a végleges, fix árat egy ingyenes beszélgetés után mondom meg.`,
       ],
       [
         "Mennyi idő alatt készül el?",

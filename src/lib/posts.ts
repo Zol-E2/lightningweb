@@ -1,4 +1,5 @@
 import type { Lang } from "@/lib/i18n";
+import { formatFt, PRICE } from "@/lib/prices";
 
 /**
  * Blog articles. Each post has its own slug per language (better for SEO).
@@ -154,7 +155,7 @@ A piacon nagyon széles a skála. Nagyjából így néz ki:
 - **300–600 ezer Ft:** egyedi tervezés, szövegek, alap SEO, mobilra optimalizálva. A legtöbb kisvállalkozásnak ez a jó választás.
 - **600 ezer Ft felett:** webshopok, egyedi funkciók, nagyobb céges oldalak.
 
-Nálam egy bemutatkozó oldal 290 000 Ft-tól, egy céges oldal 490 000 Ft-tól, egy webshop 590 000 Ft-tól indul, áfa nélkül, mert alanyi adómentes vagyok. A pontos összeget [az árkalkulátorral pár kattintással kiszámolhatod](page:pricing).
+Nálam egy bemutatkozó oldal ${formatFt(PRICE.base.starter[0])}-tól, egy céges oldal ${formatFt(PRICE.base.business[0])}-tól, egy webshop ${formatFt(PRICE.base.shop[0])}-tól indul, áfa nélkül, mert alanyi adómentes vagyok. A pontos összeget [az árkalkulátorral pár kattintással kiszámolhatod](page:pricing).
 
 ## A rejtett költségek
 
@@ -195,7 +196,7 @@ The range is wide. Roughly:
 - **300–600k HUF:** custom design, copywriting, basic SEO, mobile-optimised. The right choice for most small businesses.
 - **Over 600k HUF:** online stores, custom features, larger business sites.
 
-With me, a starter site begins at 290,000 HUF, a business site at 490,000 HUF and an online store at 590,000 HUF, with no VAT added. You can [work out the exact price in a few clicks with the calculator](page:pricing).
+With me, a starter site begins at ${formatFt(PRICE.base.starter[0], "en")}, a business site at ${formatFt(PRICE.base.business[0], "en")} and an online store at ${formatFt(PRICE.base.shop[0], "en")}, with no VAT added. You can [work out the exact price in a few clicks with the calculator](page:pricing).
 
 ## The hidden costs
 

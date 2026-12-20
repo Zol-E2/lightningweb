@@ -1,7 +1,7 @@
 import JsonLd from "@/components/JsonLd";
 import { CONTACT, SITE_URL, type Lang } from "@/lib/i18n";
 import { COMPANY } from "@/lib/legal";
-import { PRICE } from "@/lib/prices";
+import { formatFt, PRICE } from "@/lib/prices";
 
 /** Structured data so Google understands the business (name, area, services). */
 export default function BusinessJsonLd({ lang }: { lang: Lang }) {
@@ -103,7 +103,7 @@ export default function BusinessJsonLd({ lang }: { lang: Lang }) {
       lang === "hu"
         ? "Weboldal készítés, webshop, Google és Facebook hirdetés, SEO és közösségi média kisvállalkozásoknak."
         : "Websites, online stores, Google and Facebook ads, SEO and social media for small businesses.",
-    priceRange: "290 000 Ft –",
+    priceRange: `${formatFt(PRICE.base.starter[0], lang)} –`,
   };
   return <JsonLd data={data} />;
 }

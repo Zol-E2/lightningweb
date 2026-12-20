@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { CONTACT, href, type Lang } from "@/lib/i18n";
+import { formatFt, PRICE } from "@/lib/prices";
 
 /** Home page: frequent questions, then a longer introduction. */
 export default function Questions({ lang }: { lang: Lang }) {
@@ -27,15 +28,17 @@ export default function Questions({ lang }: { lang: Lang }) {
             </summary>
             {hu ? (
               <p>
-                Egy bemutatkozó oldal 290 000 Ft-tól, egy céges oldal 490 000
-                Ft-tól, egy webshop 590 000 Ft-tól indul. Az árak véglegesek,
+                Egy bemutatkozó oldal {formatFt(PRICE.base.starter[0])}-tól, egy
+                céges oldal {formatFt(PRICE.base.business[0])}-tól, egy webshop{" "}
+                {formatFt(PRICE.base.shop[0])}-tól indul. Az árak véglegesek,
                 áfa nem kerül rájuk. A pontos, fix árat egy ingyenes
                 beszélgetés után mondom meg, rejtett költségek nélkül.
               </p>
             ) : (
               <p>
-                A starter site begins at 290,000 HUF, a business site at
-                490,000 HUF and an online store at 590,000 HUF. Prices are
+                A starter site begins at {formatFt(PRICE.base.starter[0], lang)}, a
+                business site at {formatFt(PRICE.base.business[0], lang)} and an
+                online store at {formatFt(PRICE.base.shop[0], lang)}. Prices are
                 final, with no VAT added. I give an exact, fixed price after
                 a free call, with no hidden costs.
               </p>

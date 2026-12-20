@@ -4,11 +4,12 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { href, type Lang } from "@/lib/i18n";
 import { setDraft } from "@/lib/draft";
+import { formatFt, PRICE } from "@/lib/prices";
 
-const PRICE: Record<string, string> = {
-  Start: "290 000 Ft",
-  Business: "490 000 Ft",
-  Webshop: "590 000 Ft",
+const FROM: Record<string, number> = {
+  Start: PRICE.base.starter[0],
+  Business: PRICE.base.business[0],
+  Webshop: PRICE.base.shop[0],
 };
 
 /** Package button: goes to the contact page with the chosen package pre-filled in the message. */
@@ -30,8 +31,8 @@ export default function PickLink({
         ? "Egyedi (Next.js) weboldal érdekel, kérek ajánlatot."
         : "I’m interested in a custom (Next.js) website, please send a quote."
       : hu
-        ? `A ${pick} csomag érdekel (${PRICE[pick]}-tól).`
-        : `I’m interested in the ${pick} package (from ${PRICE[pick]}).`;
+        ? `A ${pick} csomag érdekel (${formatFt(FROM[pick], lang)}-tól).`
+        : `I’m interested in the ${pick} package (from ${formatFt(FROM[pick], lang)}).`;
   return (
     <Link
       className={className}
