@@ -34,3 +34,10 @@ export function pickFrames(
   }
   return [];
 }
+
+/** The picture of the page at a given moment; undefined before the first one. */
+export const stateAt = (frames: Measurement["frames"], t: number) =>
+  frames.findLast((f) => f.t <= Math.round(t))?.src;
+
+/** A screen of one single colour: such a picture compresses to almost nothing. */
+export const isBlank = (src: string) => src.length < 2000;

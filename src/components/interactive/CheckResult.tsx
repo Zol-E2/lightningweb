@@ -3,7 +3,21 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import Lane from "@/components/Lane";
 import type { Lang } from "@/lib/i18n";
-import { compare, OWN_SPEED, type Measurement } from "@/lib/speed";
+import {
+  compare,
+  OWN_SPEED,
+  seconds,
+  ticks,
+  verdict,
+  type Measurement,
+} from "@/lib/speed";
+
+type Props = {
+  lang: Lang;
+  dom: string;
+  site: Measurement;
+  own: Measurement | null;
+};
 
 const colorOf = (v: number) =>
   v >= 80 ? "#34d17f" : v >= 50 ? "#f5b83d" : "#ff5d5d";
@@ -30,26 +44,12 @@ function Gauge({ label, v, txt }: { label: string; v: number; txt?: string }) {
   );
 }
 
-/** The two measured loads side by side, replayed at 1.4 times the real speed. */
-function Duel({
-  lang,
-  dom,
-  site,
-  own,
-}: {
-  lang: Lang;
-  dom: string;
-  site: Measurement;
-  own: Measurement | null;
-}) {
+/** The two measured loads on one time axis, replayed at 1.4 times the real speed. */
+export function Duel({ lang, dom, site, own }: Props) {
   const hu = lang === "hu";
   const ownLcp = own?.lcp ?? OWN_SPEED.lcp;
   const ownFrames = own?.frames ?? [];
   const scale = Math.max(ownLcp, site.lcp ?? 0);
-  const end = Math.max(
-    scale,
-    ...[...ownFrames, ...site.frames].map((f) => f.t),
-  );
   const [elapsed, setElapsed] = useState(() =>
     matchMedia("(prefers-reduced-motion: reduce)").matches ? Infinity : 0,
   );
@@ -59,14 +59,22 @@ function Duel({
     let raf = requestAnimationFrame(function step(now) {
       start ??= now;
       const t = (now - start) * 1.4;
-      setElapsed(t < end ? t : Infinity);
-      if (t < end) raf = requestAnimationFrame(step);
+      setElapsed(t < scale ? t : Infinity);
+      if (t < scale) raf = requestAnimationFrame(step);
     });
     return () => cancelAnimationFrame(raf);
-  }, [end]);
+  }, [scale]);
 
   return (
     <div className="duel">
+      <div className="axis" aria-hidden="true">
+        {ticks(scale).map((t) => (
+          <span key={t} style={{ left: `${(t / scale) * 100}%` }}>
+            {t % 1000 ? seconds(t, lang) : t / 1000}
+            {t === 0 && " s"}
+          </span>
+        ))}
+      </div>
       <Lane
         lang={lang}
         name={OWN_SPEED.domain}
@@ -91,27 +99,12 @@ function Duel({
         scale={scale}
         frames={site.frames}
       />
-      {site.lcp != null && (
-        <p className={`duel-sum${elapsed === Infinity ? " on" : ""}`}>
-          {compare(ownLcp, site.lcp, lang)}
-        </p>
-      )}
     </div>
   );
 }
 
-/** Result of a website check: the speed duel, the grade and what it means in plain words. */
-export default function CheckResult({
-  lang,
-  dom,
-  site: s,
-  own,
-}: {
-  lang: Lang;
-  dom: string;
-  site: Measurement;
-  own: Measurement | null;
-}) {
+/** Result of a website check in short: who is faster, the grade and what it means in plain words. */
+export function Summary({ lang, site: s, own }: Omit<Props, "dom">) {
   const hu = lang === "hu";
   const L = (h: string, e: string) => (hu ? h : e);
   /* Speed weighs most: it is what visitors feel first. One weak area caps the grade. */
@@ -124,7 +117,7 @@ export default function CheckResult({
     avg >= 90 ? "A" : avg >= 75 ? "B" : avg >= 60 ? "C" : avg >= 45 ? "D" : "E";
   if (g === "A" && low < 80) g = "B";
   if ((g === "A" || g === "B") && (low < 50 || !s.sec)) g = "C";
-  const verdict = {
+  const state = {
     A: L("Kiváló állapot", "Excellent"),
     B: L("Jó, de van mit javítani", "Good, room to improve"),
     C: L(
@@ -187,48 +180,56 @@ export default function CheckResult({
       ),
     ]);
 
-
+  const ownLcp = own?.lcp ?? OWN_SPEED.lcp;
   return (
     <>
-      <Duel lang={lang} dom={dom} site={s} own={own} />
-        <div className="grade" style={{ "--c": c } as CSSProperties}>
-          <b>{g}</b>
-          <span>
-            <strong>{verdict}</strong>
-            {L("Összpontszám: ", "Overall score: ")}
-            {avg}/100
-          </span>
+      <div className="verdict">
+        {s.lcp != null && (
+          <>
+            <strong>{verdict(ownLcp, s.lcp, lang)}</strong>
+            <p>{compare(ownLcp, s.lcp, lang)}</p>
+          </>
+        )}
+        <p>
+          {state}. {L("Összpontszám: ", "Overall score: ")}
+          {avg}/100
+        </p>
+      </div>
+      <div className="gauges">
+        <div className="gauge" style={{ "--c": c } as CSSProperties}>
+          <b className="grade">{g}</b>
+          {L("Jegy", "Grade")}
         </div>
-        <div className="gauges">
-          <Gauge label={L("Sebesség", "Speed")} v={s.perf} />
-          <Gauge label={L("Használhatóság", "Usability")} v={s.mob} />
-          <Gauge label="Google" v={s.seo} />
-          <Gauge
-            label={L("Biztonság", "Security")}
-            v={s.sec ? 100 : 15}
-            txt={s.sec ? "✓" : "✕"}
-          />
-        </div>
-        <ul className="finds">
-          {finds.map(([lv, t]) => (
-            <li
-              key={t}
-              className={lv === "ok" ? "ok" : undefined}
-              style={
-                {
-                  "--c":
-                    lv === "ok"
-                      ? "#34d17f"
-                      : lv === "warn"
-                        ? "#f5b83d"
-                        : "#ff5d5d",
-                } as CSSProperties
-              }
-            >
-              {t}
-            </li>
-          ))}
-        </ul>
+        <Gauge label={L("Sebesség", "Speed")} v={s.perf} />
+        {/* may break into two lines on a phone */}
+        <Gauge label={L("Használ\u00adhatóság", "Usability")} v={s.mob} />
+        <Gauge label="Google" v={s.seo} />
+        <Gauge
+          label={L("Biztonság", "Security")}
+          v={s.sec ? 100 : 15}
+          txt={s.sec ? "✓" : "✕"}
+        />
+      </div>
+      <ul className="finds">
+        {finds.map(([lv, t]) => (
+          <li
+            key={t}
+            className={lv === "ok" ? "ok" : undefined}
+            style={
+              {
+                "--c":
+                  lv === "ok"
+                    ? "#34d17f"
+                    : lv === "warn"
+                      ? "#f5b83d"
+                      : "#ff5d5d",
+              } as CSSProperties
+            }
+          >
+            {t}
+          </li>
+        ))}
+      </ul>
     </>
   );
 }

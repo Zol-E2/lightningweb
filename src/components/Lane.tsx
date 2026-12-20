@@ -1,8 +1,12 @@
 import type { ReactNode } from "react";
+import { isBlank, stateAt } from "@/lib/frames";
 import { seconds, type Measurement } from "@/lib/speed";
 import type { Lang } from "@/lib/i18n";
 
-/** One site in the speed duel: name, load time, pictures of the loading page and a bar. */
+/** Both sites are shown at the same moments, so their pictures line up. */
+const MOMENTS = [0.2, 0.4, 0.6, 0.8, 1];
+
+/** One site in the speed duel: name, a line that runs to its load time, and pictures of the loading page. */
 export default function Lane({
   lang,
   name,
@@ -18,40 +22,48 @@ export default function Lane({
   lcp: number | null;
   /** Milliseconds since the start of the race; the finished state by default */
   elapsed?: number;
-  /** The load time that fills the whole bar, the same for both sites */
+  /** The load time at the right end of the axis, the same for both sites */
   scale?: number;
   frames?: Measurement["frames"];
   own?: boolean;
   children?: ReactNode;
 }) {
+  const now = lcp == null ? 0 : Math.min(elapsed, lcp);
+  const at = now / scale;
+  // the label and the marker stay inside the track at both ends
+  const inside = { transform: `translateX(-${at * 100}%)` };
   return (
     <div className={`lane${own ? " own" : ""}`}>
-      <div className="lane-top">
-        <b>{name}</b>
-        <span className="t">
-          {lcp == null ? "–" : `${seconds(Math.min(elapsed, lcp), lang)} s`}
-        </span>
+      <b className="lane-name">{name}</b>
+      <div className="track">
+        <i style={{ transform: `scaleX(${at})` }} />
+        <div
+          className="mark-at"
+          style={{ transform: `translateX(${at * 100}%)` }}
+        >
+          <span className="t" style={inside}>
+            {lcp == null ? "–" : `${seconds(now, lang)} s`}
+          </span>
+          {lcp != null && <span className="dot" style={inside} />}
+        </div>
       </div>
       {frames.length > 0 && (
         <div className="film" aria-hidden="true">
-          {frames.map((f) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              key={f.t}
-              src={f.src}
-              alt=""
-              className={elapsed >= f.t ? "on" : undefined}
-            />
-          ))}
+          {MOMENTS.map((m) => {
+            const t = m * scale;
+            const src = stateAt(frames, t);
+            const cls = elapsed >= t ? "shot-at on" : "shot-at";
+            return src && !isBlank(src) ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={m} src={src} alt="" className={cls} />
+            ) : (
+              <span key={m} className={`${cls} blank`}>
+                {lang === "hu" ? "még üres" : "blank"}
+              </span>
+            );
+          })}
         </div>
       )}
-      <div className="track">
-        <i
-          style={{
-            transform: `scaleX(${lcp == null ? 0 : Math.min(elapsed, lcp) / scale})`,
-          }}
-        />
-      </div>
       {children}
     </div>
   );

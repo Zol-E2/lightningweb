@@ -6,8 +6,13 @@
 @media (min-width: 1000px) {
   .chk {
     grid-template-columns: 0.9fr 1.1fr;
+    grid-template-rows: auto 1fr;
     align-items: start;
     gap: 36px 72px;
+  }
+  .chk > .report {
+    grid-column: 2;
+    grid-row: 1 / span 2;
   }
 }
 .chk > * {
@@ -16,6 +21,29 @@
 .chk-l {
   display: grid;
   gap: 22px;
+}
+/* the result in short: next to the duel, or below it on a phone */
+.chk-sum {
+  display: grid;
+  gap: 22px;
+}
+.chk-sum .btn {
+  justify-self: start;
+}
+.verdict {
+  display: grid;
+  gap: 6px;
+}
+.verdict strong {
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+.verdict p {
+  color: var(--mute-d);
+  font-size: 16px;
+  line-height: 1.45;
 }
 @media (max-width: 420px) {
   .chk-form .btn {
@@ -118,9 +146,6 @@
   justify-self: start;
   max-width: 100%;
 }
-.grade > span {
-  min-width: 0;
-}
 .rep-top {
   display: flex;
   justify-content: space-between;
@@ -150,46 +175,11 @@
   border: 1px solid var(--ink-line);
   color: var(--mute-d);
 }
-.grade {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.grade b {
-  width: 58px;
-  height: 58px;
-  border-radius: 16px;
-  display: grid;
-  place-items: center;
-  font-size: 30px;
-  font-weight: 600;
-  background: color-mix(in srgb, var(--c) 16%, transparent);
-  color: var(--c);
-  border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
-  flex-shrink: 0;
-}
-.grade span {
-  color: var(--mute-d);
-  font-size: 14px;
-  line-height: 1.35;
-}
-.grade strong {
-  display: block;
-  color: var(--white);
-  font-weight: 500;
-  font-size: 18px;
-}
 .gauges {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-}
-/* "Használhatóság" does not fit in four columns on a phone */
-@media (max-width: 480px) {
-  .gauges {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px 10px;
-  }
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: start;
+  gap: 8px;
 }
 .gauge {
   display: grid;
@@ -203,7 +193,7 @@
 .gauge .gw {
   position: relative;
   width: 100%;
-  max-width: 78px;
+  max-width: 60px;
 }
 .gauge svg {
   width: 100%;
@@ -223,13 +213,26 @@
   stroke-linecap: round;
   stroke-dasharray: 201;
 }
-.gauge b {
+.gauge .grade {
+  width: 100%;
+  max-width: 60px;
+  aspect-ratio: 1;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--c) 16%, transparent);
+  color: var(--c);
+  border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
+}
+.gauge .gw b {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
   font-family: var(--mono);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 500;
   color: var(--white);
 }

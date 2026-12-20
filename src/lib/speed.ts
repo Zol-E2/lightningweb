@@ -32,10 +32,31 @@ export const seconds = (ms: number, lang: Lang) => {
   return lang === "hu" ? s.replace(".", ",") : s;
 };
 
+// the difference of the rounded numbers on screen, so the sum always adds up
+const gap = (own: number, theirs: number) =>
+  Math.round(theirs / 100) - Math.round(own / 100);
+
+/** The result in a few words: "1,2 s-mal lassabb" or "1.2 s slower". */
+export function verdict(own: number, theirs: number, lang: Lang) {
+  const diff = gap(own, theirs);
+  const s = seconds(Math.abs(diff) * 100, lang);
+  if (!diff) return lang === "hu" ? "Egyforma gyors" : "Equally fast";
+  return lang === "hu"
+    ? `${s} s-mal ${diff > 0 ? "lassabb" : "gyorsabb"}`
+    : `${s} s ${diff > 0 ? "slower" : "faster"}`;
+}
+
+/** Where the time axis gets a label: round numbers, at most seven of them. */
+export function ticks(scale: number) {
+  const step =
+    [500, 1000, 2000, 5000, 10_000, 20_000].find((n) => scale / n <= 6) ??
+    60_000;
+  return Array.from({ length: Math.floor(scale / step) + 1 }, (_, i) => i * step);
+}
+
 /** One plain sentence that compares the two load times. */
 export function compare(own: number, theirs: number, lang: Lang) {
-  // the difference of the rounded numbers on screen, so the sum always adds up
-  const diff = Math.round(theirs / 100) - Math.round(own / 100);
+  const diff = gap(own, theirs);
   const s = seconds(Math.abs(diff) * 100, lang);
   if (!diff)
     return lang === "hu"

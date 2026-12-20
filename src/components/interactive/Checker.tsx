@@ -15,7 +15,8 @@ import { setDraft } from "@/lib/draft";
 import { compare, OWN_SPEED, type Measurement } from "@/lib/speed";
 
 const loadResult = () => import("@/components/interactive/CheckResult");
-const CheckResult = dynamic(loadResult);
+const Duel = dynamic(() => loadResult().then((m) => m.Duel));
+const Summary = dynamic(() => loadResult().then((m) => m.Summary));
 
 type Report = { dom: string; site: Measurement; own: Measurement | null };
 
@@ -129,6 +130,16 @@ export default function Checker({ lang }: { lang: Lang }) {
       ),
     );
 
+  const analysis = (
+    <Link
+      className="btn btn-volt"
+      href={href(lang, "contact")}
+      onClick={askAnalysis}
+    >
+      {L("Kérem a részletes elemzést, ingyen", "Get the full analysis, free")}
+    </Link>
+  );
+
   return (
     <div className="wrap chk">
       <div className="chk-l">
@@ -156,12 +167,14 @@ export default function Checker({ lang }: { lang: Lang }) {
             {L("Ellenőrzés", "Check")}
           </button>
         </form>
-        <div className="chk-pts">
-          <span>{L("Sebesség", "Speed")}</span>
-          <span>{L("Használhatóság", "Usability")}</span>
-          <span>{L("Google-láthatóság", "Google visibility")}</span>
-          <span>{L("Biztonság", "Security")}</span>
-        </div>
+        {!rep && (
+          <div className="chk-pts">
+            <span>{L("Sebesség", "Speed")}</span>
+            <span>{L("Használhatóság", "Usability")}</span>
+            <span>{L("Google-láthatóság", "Google visibility")}</span>
+            <span>{L("Biztonság", "Security")}</span>
+          </div>
+        )}
       </div>
 
       <p className="sr-only" aria-live="polite">
@@ -204,40 +217,25 @@ export default function Checker({ lang }: { lang: Lang }) {
               ))}
             </div>
           </>
-        ) : shown ? (
+        ) : error ? (
           <>
-            {error ? (
-              <>
-                <div className="rep-top">
-                  <span
-                    className="rep-dom"
-                    style={{ "--c": "#ff5d5d" } as CSSProperties}
-                  >
-                    <i />
-                    {shown}
-                  </span>
-                  <span className="rep-tag">
-                    {L("Sikertelen mérés", "Test failed")}
-                  </span>
-                </div>
-                <p className="chk-err">{error.text}</p>
-              </>
-            ) : (
-              rep && <CheckResult lang={lang} {...rep} />
-            )}
-            <div>
-              <Link
-                className="btn btn-volt"
-                href={href(lang, "contact")}
-                onClick={askAnalysis}
+            <div className="rep-top">
+              <span
+                className="rep-dom"
+                style={{ "--c": "#ff5d5d" } as CSSProperties}
               >
-                {L(
-                  "Kérem a részletes elemzést, ingyen",
-                  "Get the full analysis, free",
-                )}
-              </Link>
+                <i />
+                {error.dom}
+              </span>
+              <span className="rep-tag">
+                {L("Sikertelen mérés", "Test failed")}
+              </span>
             </div>
+            <p className="chk-err">{error.text}</p>
+            <div>{analysis}</div>
           </>
+        ) : rep ? (
+          <Duel lang={lang} {...rep} />
         ) : (
           <div className="duel">
             <Lane lang={lang} name={OWN_SPEED.domain} lcp={OWN_SPEED.lcp} own>
@@ -248,7 +246,7 @@ export default function Checker({ lang }: { lang: Lang }) {
                 )}
               </span>
             </Lane>
-            <p className="duel-sum on">
+            <p className="duel-sum">
               {L(
                 "Írd be a címedet, és a te oldalad betöltése is lefut mellette.",
                 "Enter your address and your own site will load next to it.",
@@ -257,6 +255,12 @@ export default function Checker({ lang }: { lang: Lang }) {
           </div>
         )}
       </div>
+      {rep && (
+        <div className="chk-sum">
+          <Summary lang={lang} site={rep.site} own={rep.own} />
+          {analysis}
+        </div>
+      )}
       <p className="chk-note">
         {L(
           "Google PageSpeed mobilmérés, lassú 4G emulációval. Az eredmény egy órán át tárolva. A mérés 10–30 másodperc, a biztonságnál csak a HTTPS-kapcsolatot nézi.",
