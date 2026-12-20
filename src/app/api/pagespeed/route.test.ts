@@ -45,6 +45,14 @@ test("over the limit: 429, and Google is not asked", async () => {
   expect(fetchMock).not.toHaveBeenCalled();
 });
 
+test("Google doesn't finish in time: 504", async () => {
+  fetchMock.mockRejectedValue(new DOMException("too slow", "TimeoutError"));
+  expect(await check("?url=example.com")).toEqual({
+    status: 504,
+    body: { error: "timeout" },
+  });
+});
+
 test("Google's measurement becomes simple scores", async () => {
   fetchMock.mockResolvedValue(
     Response.json({

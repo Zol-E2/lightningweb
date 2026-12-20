@@ -104,10 +104,15 @@ export default function Checker({ lang }: { lang: Lang }) {
                 "A Google mérőszolgáltatása most túlterhelt. Próbáld újra egy perc múlva, vagy kérj ingyenes elemzést, és megnézem helyetted.",
                 "Google’s measuring service is busy right now. Try again in a minute, or request a free analysis and I’ll check it for you.",
               )
-            : L(
-                "Ezt az oldalt most nem sikerült lemérni. Lehet, hogy nem elérhető, túl lassan válaszol, vagy letiltja az automatikus mérést (ilyen például a Facebook). Kérj ingyenes elemzést, és megnézem helyetted.",
-                "This site couldn’t be measured. It may be offline, too slow to respond, or it blocks automated tests (Facebook does, for example). Request a free analysis and I’ll check it for you.",
-              ),
+            : code === "timeout"
+              ? L(
+                  "Ezt az oldalt most nem sikerült lemérni. Lehet, hogy nagyon lassú, vagy nem engedi a mérést. Próbáld újra pár perc múlva.",
+                  "We couldn't measure this site right now. It may be very slow or blocking the test. Try again in a few minutes.",
+                )
+              : L(
+                  "Ezt az oldalt most nem sikerült lemérni. Lehet, hogy nem elérhető, túl lassan válaszol, vagy letiltja az automatikus mérést (ilyen például a Facebook). Kérj ingyenes elemzést, és megnézem helyetted.",
+                  "This site couldn’t be measured. It may be offline, too slow to respond, or it blocks automated tests (Facebook does, for example). Request a free analysis and I’ll check it for you.",
+                ),
       });
     } finally {
       clearInterval(stepTimer.current);
