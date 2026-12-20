@@ -14,7 +14,9 @@ export function PostCard({ lang, post }: { lang: Lang; post: Post }) {
       <div className="body">
         <div className="meta note">
           <span>{t.cat}</span>
-          <span>{post.minutes} min</span>
+          <span>
+            {post.minutes} {lang === "hu" ? "perc" : "min"}
+          </span>
         </div>
         <h3>{t.title}</h3>
         <p>{t.desc}</p>

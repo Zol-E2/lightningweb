@@ -53,7 +53,11 @@ export default function AboutPage({ lang }: { lang: Lang }) {
                 sizes="(max-width: 492px) 92vw, 460px"
                 width={636}
                 height={795}
-                alt="Zoltán, a LightningWeb alapítója"
+                alt={
+                  hu
+                    ? "Zoltán, a LightningWeb alapítója"
+                    : "Zoltán, founder of LightningWeb"
+                }
                 loading="lazy"
               />
             </div>
