@@ -722,8 +722,12 @@ header.nav {
 }
 /* two lines where one doesn't fit: the booking card on phones, the hero on very narrow ones */
 @media (max-width: 480px) {
+  .slot a {
+    gap: 8px;
+    padding-inline: 10px;
+  }
   .booking .slot {
-    min-height: 54px;
+    min-height: 56px;
   }
   .booking .slot a {
     height: auto;
@@ -736,7 +740,7 @@ header.nav {
 }
 @media (max-width: 374px) {
   .hero .slot {
-    min-height: 54px;
+    min-height: 56px;
   }
   .hero .slot a {
     height: auto;
