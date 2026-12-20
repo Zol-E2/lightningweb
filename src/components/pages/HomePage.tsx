@@ -8,6 +8,14 @@ import Race from "@/components/interactive/Race";
 import CaseGrid from "@/components/CaseGrid";
 import Steps from "@/components/Steps";
 import JsonLd from "@/components/JsonLd";
+import {
+  AdsArt,
+  CareArt,
+  SearchArt,
+  ShopArt,
+  SiteArt,
+  SocialArt,
+} from "@/components/ServiceArt";
 
 // Google PageSpeed scores of lightningweb.hu on mobile. Update the date
 // together with the numbers after every new measurement.
@@ -291,26 +299,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
                 )}
               </div>
               <div className="ill">
-                <div className="mini-browser">
-                  <div className="mc">
-                    <i />
-                    <i />
-                    <i />
-                  </div>
-                  <div className="mb">
-                    <div className="col">
-                      <span className="ln b" />
-                      <span className="ln b s" />
-                      <span className="ln" />
-                      <span className="ln s" />
-                      <span className="btnm" />
-                    </div>
-                    <div className="img" />
-                  </div>
-                </div>
-                <div className="mini-phone">
-                  <i />
-                </div>
+                <SiteArt />
               </div>
             </Link>
             <Link className="tile b-b" href={href(lang, "services")}>
@@ -328,27 +317,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
                 )}
               </div>
               <div className="ill">
-                <div className="cart">
-                  <div className="row">
-                    <i />
-                    <span>
-                      {hu ? <span>Termék A</span> : <span>Product A</span>}
-                    </span>
-                    <b>12 900 Ft</b>
-                  </div>
-                  <div className="row">
-                    <i />
-                    <span>
-                      {hu ? <span>Termék B</span> : <span>Product B</span>}
-                    </span>
-                    <b>8 400 Ft</b>
-                  </div>
-                  {hu ? (
-                    <div className="pay">Fizetés kártyával</div>
-                  ) : (
-                    <div className="pay">Pay by card</div>
-                  )}
-                </div>
+                <ShopArt lang={lang} />
               </div>
             </Link>
             <Link className="tile b-c" href={href(lang, "services")}>
@@ -372,26 +341,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
                 )}
               </div>
               <div className="ill">
-                <div className="serp">
-                  <div className="q">
-                    <svg>
-                      <use href="#i-search" />
-                    </svg>
-                    {hu ? (
-                      <span>virágbolt a közelben</span>
-                    ) : (
-                      <span>florist near me</span>
-                    )}
-                  </div>
-                  <div className="r you">
-                    <span className="pos">#1</span>
-                    {hu ? <b>A te céged</b> : <b>Your business</b>}★★★★★ ·{" "}
-                    {hu ? <span>Nyitva</span> : <span>Open</span>}
-                  </div>
-                  <div className="r dim">
-                    {hu ? <b>Konkurens</b> : <b>Competitor</b>}★★★☆☆
-                  </div>
-                </div>
+                <SearchArt lang={lang} />
               </div>
             </Link>
             <Link className="tile b-d dark" href={href(lang, "services")}>
@@ -415,37 +365,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
                 )}
               </div>
               <div className="ill">
-                <div className="ad">
-                  <div className="ad-card">
-                    <i />
-                    <div>
-                      {hu ? <small>Hirdetés</small> : <small>Sponsored</small>}
-                      {hu ? (
-                        <b>Acélszerkezet gyártás 2 hét alatt</b>
-                      ) : (
-                        <b>Steel structures in 2 weeks</b>
-                      )}
-                      {hu ? <span>Hívás most</span> : <span>Call now</span>}
-                    </div>
-                  </div>
-                  <div className="bars">
-                    <i style={{ height: "22%" }} />
-                    <i style={{ height: "30%" }} />
-                    <i style={{ height: "28%" }} />
-                    <i style={{ height: "40%" }} />
-                    <i style={{ height: "55%" }} />
-                    <i style={{ height: "72%" }} />
-                    <i style={{ height: "94%" }} />
-                  </div>
-                  <div className="bars-cap">
-                    {hu ? (
-                      <span>Hívások hetente</span>
-                    ) : (
-                      <span>Calls per week</span>
-                    )}
-                    <b>↑</b>
-                  </div>
-                </div>
+                <AdsArt lang={lang} />
               </div>
             </Link>
             <Link className="tile b-e dark" href={href(lang, "services")}>
@@ -459,20 +379,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
                 )}
               </div>
               <div className="ill">
-                <div>
-                  <div className="insta">
-                    <i />
-                    <i />
-                    <i />
-                    <i />
-                    <i />
-                    <i />
-                  </div>
-                  <span className="likes">
-                    <b>♥</b>{" "}
-                    {hu ? <span>új követők</span> : <span>new followers</span>}
-                  </span>
-                </div>
+                <SocialArt />
               </div>
             </Link>
             <Link className="tile b-f dark" href={href(lang, "services")}>
@@ -497,32 +404,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
                 )}
               </div>
               <div className="ill">
-                <div className="checks">
-                  <div>
-                    {hu ? (
-                      <span>Biztonsági mentés kész</span>
-                    ) : (
-                      <span>Backup complete</span>
-                    )}
-                    <small>03:00</small>
-                  </div>
-                  <div>
-                    {hu ? (
-                      <span>Minden frissítve</span>
-                    ) : (
-                      <span>Everything updated</span>
-                    )}
-                    <small>04:12</small>
-                  </div>
-                  <div>
-                    {hu ? (
-                      <span>Védelem aktív</span>
-                    ) : (
-                      <span>Protection active</span>
-                    )}
-                    <small>24/7</small>
-                  </div>
-                </div>
+                <CareArt lang={lang} />
               </div>
             </Link>
           </div>

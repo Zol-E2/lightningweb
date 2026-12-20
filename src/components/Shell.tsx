@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { CONTACT, href, type Lang, type PageKey } from "@/lib/i18n";
 import Nav from "@/components/Nav";
 import MobileBar from "@/components/interactive/MobileBar";
+import PlayOnce from "@/components/interactive/PlayOnce";
 import Reveal from "@/components/interactive/Reveal";
 import { Bolt } from "@/components/Icon";
 import { LOCAL } from "@/lib/local";
@@ -180,6 +181,7 @@ export default function Shell({
       </footer>
 
       <MobileBar lang={lang} hideOnPage={page === "contact"} />
+      <PlayOnce />
       <Reveal />
     </>
   );

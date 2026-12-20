@@ -1,4 +1,12 @@
 import type { Lang } from "@/lib/i18n";
+import {
+  AdsArt,
+  CareArt,
+  SearchArt,
+  ShopArt,
+  SiteArt,
+  SocialArt,
+} from "@/components/ServiceArt";
 
 export default function ServicesPage({ lang }: { lang: Lang }) {
   const hu = lang === "hu";
@@ -65,22 +73,7 @@ export default function ServicesPage({ lang }: { lang: Lang }) {
               )}
             </div>
             <div className="ill">
-              <div className="mini-browser">
-                <div className="mc">
-                  <i />
-                  <i />
-                  <i />
-                </div>
-                <div className="mb">
-                  <div className="col">
-                    <span className="ln b" />
-                    <span className="ln b s" />
-                    <span className="ln" />
-                    <span className="btnm" />
-                  </div>
-                  <div className="img" />
-                </div>
-              </div>
+              <SiteArt />
             </div>
           </div>
           <div className="sd">
@@ -117,27 +110,7 @@ export default function ServicesPage({ lang }: { lang: Lang }) {
               )}
             </div>
             <div className="ill">
-              <div className="cart">
-                <div className="row">
-                  <i />
-                  <span>
-                    {hu ? <span>Termék A</span> : <span>Product A</span>}
-                  </span>
-                  <b>12 900 Ft</b>
-                </div>
-                <div className="row">
-                  <i />
-                  <span>
-                    {hu ? <span>Termék B</span> : <span>Product B</span>}
-                  </span>
-                  <b>8 400 Ft</b>
-                </div>
-                {hu ? (
-                  <div className="pay">Fizetés kártyával</div>
-                ) : (
-                  <div className="pay">Pay by card</div>
-                )}
-              </div>
+              <ShopArt lang={lang} />
             </div>
           </div>
           <div className="sd">
@@ -178,22 +151,7 @@ export default function ServicesPage({ lang }: { lang: Lang }) {
               )}
             </div>
             <div className="ill">
-              <div className="serp">
-                <div className="q">
-                  <svg>
-                    <use href="#i-search" />
-                  </svg>
-                  {hu ? (
-                    <span>szolgáltatás a közelben</span>
-                  ) : (
-                    <span>service near me</span>
-                  )}
-                </div>
-                <div className="r you">
-                  <span className="pos">#1</span>
-                  {hu ? <b>A te céged</b> : <b>Your business</b>}★★★★★
-                </div>
-              </div>
+              <SearchArt lang={lang} />
             </div>
           </div>
           <div className="sd">
@@ -230,15 +188,7 @@ export default function ServicesPage({ lang }: { lang: Lang }) {
               )}
             </div>
             <div className="ill ill-dark">
-              <div className="bars">
-                <i style={{ height: "22%" }} />
-                <i style={{ height: "30%" }} />
-                <i style={{ height: "28%" }} />
-                <i style={{ height: "40%" }} />
-                <i style={{ height: "55%" }} />
-                <i style={{ height: "72%" }} />
-                <i style={{ height: "94%" }} />
-              </div>
+              <AdsArt lang={lang} />
             </div>
           </div>
           <div className="sd">
@@ -272,15 +222,8 @@ export default function ServicesPage({ lang }: { lang: Lang }) {
                 </ul>
               )}
             </div>
-            <div className="ill">
-              <div className="insta">
-                <i />
-                <i />
-                <i />
-                <i />
-                <i />
-                <i />
-              </div>
+            <div className="ill ill-dark">
+              <SocialArt />
             </div>
           </div>
           <div className="sd">
@@ -319,16 +262,7 @@ export default function ServicesPage({ lang }: { lang: Lang }) {
               )}
             </div>
             <div className="ill ill-dark">
-              <div className="checks">
-                <div>
-                  {hu ? <span>Mentés kész</span> : <span>Backup done</span>}
-                  <small>03:00</small>
-                </div>
-                <div>
-                  {hu ? <span>Védelem aktív</span> : <span>Protection on</span>}
-                  <small>24/7</small>
-                </div>
-              </div>
+              <CareArt lang={lang} />
             </div>
           </div>
         </div>
