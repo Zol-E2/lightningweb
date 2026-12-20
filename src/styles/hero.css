@@ -356,62 +356,32 @@
   font-weight: 500;
   align-self: start;
 }
+/* what kind of project is on screen, above the browser window */
 .float {
-  position: absolute;
-  z-index: 3;
+  justify-self: start;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 14px 10px 10px;
+  margin-bottom: -10px;
+  padding: 6px 14px 6px 6px;
   border-radius: 14px;
-  background: rgb(var(--ink-3-rgb) / 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--ink-3);
   border: 1px solid rgb(var(--white-rgb) / 0.09);
-  box-shadow: 0 20px 40px -15px rgb(var(--black-rgb) / 0.8);
   font-size: 13px;
   line-height: 1.25;
   white-space: nowrap;
 }
 .float .ic {
-  width: 30px;
-  height: 30px;
+  width: 26px;
+  height: 26px;
   border-radius: 9px;
   display: grid;
   place-items: center;
-  background: var(--ink-3);
-  flex-shrink: 0;
+  background: var(--ink);
 }
 .float .ic svg {
-  width: 15px;
-  height: 15px;
-}
-.float small {
-  display: block;
-  color: var(--mute-d);
-  font-size: 12px;
-}
-.f1 {
-  left: -2%;
-  top: -2%;
-}
-@media (max-width: 640px) {
-  .float {
-    font-size: 12px;
-    padding: 7px 10px 7px 7px;
-    gap: 7px;
-  }
-  .float .ic {
-    width: 24px;
-    height: 24px;
-  }
-  .float small {
-    font-size: 12px;
-  }
-  .f1 {
-    left: 0;
-    top: -6%;
-  }
+  width: 14px;
+  height: 14px;
 }
 @media (prefers-reduced-motion: no-preference) {
   .swap {

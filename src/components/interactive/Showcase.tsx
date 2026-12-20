@@ -44,6 +44,12 @@ export default function Showcase({ lang }: { lang: Lang }) {
 
   return (
     <div className="show">
+      <div className="float">
+        <span className="ic" style={{ color: "var(--volt)" }}>
+          <Icon id="i-search" />
+        </span>
+        {r[lang].tag}
+      </div>
       <div className="stage">
         <div className="browser">
           <div className="chrome">
@@ -108,15 +114,6 @@ export default function Showcase({ lang }: { lang: Lang }) {
             <div className="h5">{m.h}</div>
             <span className="sbtn">{m.btn}</span>
           </div>
-        </div>
-        <div className="float f1">
-          <span className="ic" style={{ color: "var(--volt)" }}>
-            <Icon id="i-search" />
-          </span>
-          <span>
-            <span>{r[lang].tag}</span>
-            <small>{r.url}</small>
-          </span>
         </div>
       </div>
       <div
