@@ -4,7 +4,7 @@ import { Bolt } from "@/components/Icon";
 /** 404 content (both languages, since we can't know which one the visitor wanted). */
 export default function NotFoundContent() {
   return (
-    <section className="cta ink nf">
+    <main className="cta ink nf">
       <div className="wrap">
         <span className="mark">
           <Bolt />
@@ -25,6 +25,6 @@ export default function NotFoundContent() {
           </Link>
         </div>
       </div>
-    </section>
+    </main>
   );
 }

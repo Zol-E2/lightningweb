@@ -70,6 +70,7 @@
   min-height: 70vh;
   display: grid;
   align-content: center;
+  justify-content: center;
   justify-items: center;
   text-align: center;
 }
