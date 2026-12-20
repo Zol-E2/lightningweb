@@ -14,7 +14,9 @@
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-top: 1px solid var(--ink-line);
-  transition: transform 0.4s var(--ease);
+  transition:
+    transform 0.4s var(--ease),
+    visibility 0.4s;
 }
 .mbar a {
   flex: 1;
@@ -42,6 +44,8 @@
 }
 .mbar.hide {
   transform: translateY(110%);
+  /* out of reach for the keyboard and screen readers as well */
+  visibility: hidden;
 }
 @media (min-width: 760px) {
   .mbar {
