@@ -40,7 +40,10 @@ export default function AboutPage({ lang }: { lang: Lang }) {
           )}
         </div>
       </section>
-      <section className="sec ink" style={{ paddingTop: "16px" }}>
+      <section
+        className="sec ink"
+        style={{ paddingTop: "16px", paddingBottom: "clamp(56px, 7vw, 96px)" }}
+      >
         <div className="wrap founder">
           <div className="portrait-wrap">
             <div className="portrait">
