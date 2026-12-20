@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { CONTACT, href, type Lang, type PageKey } from "@/lib/i18n";
 import Nav from "@/components/Nav";
 import MobileBar from "@/components/interactive/MobileBar";
+import NextSlot from "@/components/interactive/NextSlot";
 import PlayOnce from "@/components/interactive/PlayOnce";
 import { Bolt } from "@/components/Icon";
 import { LOCAL } from "@/lib/local";
@@ -31,16 +32,16 @@ export default function Shell({
         {children}
       </main>
 
-      <section className="cta ink">
+      <section className="closing ink">
         <div className="wrap">
-          {/* a thin outline of the logo's bolt that draws itself once */}
-          <svg className="bolt fx" viewBox="0 0 270 660" aria-hidden="true">
-            <path
-              d="M270 0 170 235h66L0 660l105-330H58z"
-              pathLength="1"
-            />
-          </svg>
-          <div>
+          <div className="panel">
+            {/* the logo's bolt in the corner, as a faint background; its outline draws itself once */}
+            <svg className="bolt fx" viewBox="0 0 270 660" aria-hidden="true">
+              <path
+                d="M270 0 170 235h66L0 660l105-330H58z"
+                pathLength="1"
+              />
+            </svg>
             {hu ? (
               <h2>Weboldal, Google és hirdetés, egy helyen.</h2>
             ) : (
@@ -51,10 +52,16 @@ export default function Shell({
                 ? "Foglalj egy 20 perces ingyenes hívást, és megmondom, mit tenne jobbá az oldalad."
                 : "Book a free 20-minute call and I’ll tell you what would make your site better."}
             </p>
+            <div className="acts">
+              <Link className="btn btn-volt" href={href(lang, "contact")}>
+                {hu ? "Ingyenes konzultáció" : "Free consultation"}
+              </Link>
+              <a className="btn btn-line" href={CONTACT.phoneHref}>
+                {CONTACT.phone}
+              </a>
+            </div>
+            <NextSlot lang={lang} />
           </div>
-          <Link className="btn btn-volt" href={href(lang, "contact")}>
-            {hu ? "Ingyenes konzultáció" : "Free consultation"}
-          </Link>
         </div>
       </section>
 
