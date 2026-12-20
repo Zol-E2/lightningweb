@@ -32,6 +32,7 @@
 }
 .plan.pop {
   border: 2px solid var(--ink);
+  padding: 29px 25px;
   box-shadow: 0 30px 60px -36px rgb(var(--ink-rgb) / 0.45);
 }
 .plan.pop .pillb {
@@ -48,6 +49,7 @@
     linear-gradient(180deg, var(--ink-2-top), var(--ink));
   color: var(--paper);
   border: 0;
+  padding: 31px 27px;
   isolation: isolate;
   overflow: hidden;
   box-shadow: 0 40px 80px -30px rgb(var(--volt-mid-rgb) / 0.55);
@@ -113,7 +115,8 @@
 }
 @media (min-width: 960px) {
   .plans.four .plan.nx {
-    transform: translateY(-10px);
+    /* taller upwards, level with the others at the bottom */
+    margin-top: -10px;
   }
 }
 .pgroup {
