@@ -213,13 +213,9 @@ export default function Checker({ lang }: { lang: Lang }) {
     <div className="wrap chk">
       <div className="chk-l">
         {hu ? (
-          <h2>
-            Mennyire jó a mostani weboldalad?
-          </h2>
+          <h2>Mennyire gyors a mostani weboldalad?</h2>
         ) : (
-          <h2>
-            How good is your current website?
-          </h2>
+          <h2>How fast is your current website?</h2>
         )}
         <p>
           {L(

@@ -9,13 +9,9 @@ export default function PricingPage({ lang }: { lang: Lang }) {
         <div className="grid-bg" />
         <div className="wrap">
           {hu ? (
-            <h1>
-              Átlátható árak. Nulla meglepetés.
-            </h1>
+            <h1>Mennyibe kerülne a te oldalad?</h1>
           ) : (
-            <h1>
-              Clear pricing. Zero surprises.
-            </h1>
+            <h1>What would your website cost?</h1>
           )}
           {hu ? (
             <p className="lead">

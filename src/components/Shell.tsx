@@ -42,18 +42,14 @@ export default function Shell({
           </svg>
           <div>
             {hu ? (
-              <h2>
-                Legyél te a leggyorsabb a piacodon.
-              </h2>
+              <h2>Weboldal, Google és hirdetés, egy helyen.</h2>
             ) : (
-              <h2>
-                Be the fastest in your market.
-              </h2>
+              <h2>Website, Google and ads, in one place.</h2>
             )}
             <p>
               {hu
-                ? "Egy 20 perces ingyenes beszélgetés, és megmutatom, hogyan hozhat több vevőt a weboldalad."
-                : "One free 20-minute call and I’ll show you how your website can bring more customers."}
+                ? "Foglalj egy 20 perces ingyenes hívást, és megmondom, mit tenne jobbá az oldalad."
+                : "Book a free 20-minute call and I’ll tell you what would make your site better."}
             </p>
           </div>
           <Link className="btn btn-volt" href={href(lang, "contact")}>

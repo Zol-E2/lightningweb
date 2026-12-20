@@ -523,23 +523,15 @@ export default function HomePage({ lang }: { lang: Lang }) {
         <div className="wrap">
           <div className="sec-head">
             {hu ? (
-              <h2>
-                Neked csak két dolgod van.
-              </h2>
+              <h2>Neked csak két dolgod van: elmondani és jóváhagyni.</h2>
             ) : (
-              <h2>
-                You only do two things.
-              </h2>
+              <h2>You only have two things to do: tell me and approve.</h2>
             )}
             {hu ? (
-              <p>
-                Elmondod, mit szeretnél, és jóváhagyod a tervet. Minden mást én
-                csinálok, fix határidőre.
-              </p>
+              <p>A többi az én dolgom. Minden lépésnél tudod, hol tartunk.</p>
             ) : (
               <p>
-                Tell me what you want and approve the design. I do everything
-                else, on a fixed deadline.
+                The rest is my job. At every step you know where we are.
               </p>
             )}
           </div>
@@ -871,67 +863,13 @@ export default function HomePage({ lang }: { lang: Lang }) {
         </div>
       </section>
       <section className="sec ink">
-        <div className="wrap seo-text">
-          <div style={{ display: "grid", gap: "22px", alignContent: "start" }}>
-            {hu ? (
-              <h2>
-                Weboldal készítés, webshop és online marketing{" "}
-                egy helyen.
-              </h2>
-            ) : (
-              <h2>
-                Web design, online stores and marketing{" "}
-                in one place.
-              </h2>
-            )}
-            {hu ? (
-              <div className="cols">
-                <p>
-                  A LightningWeb helyi vállalkozásoknak, kisvállalkozásoknak és
-                  webshopoknak készít weboldalt. Legyen szó gyártó cégről,
-                  kereskedésről, virágboltról, étteremről vagy szolgáltatóról,
-                  olyan oldalt építek, ami érthetően bemutatja, mit kínálsz, és
-                  amiből érdeklődő, hívás vagy vásárlás lesz.
-                </p>
-                <h3>Gyors és biztonságos weboldalak</h3>
-                <p>
-                  Az egyedi weboldalakat modern technológiával (Next.js) építem,
-                  ezért gyorsabbak és biztonságosabbak a hagyományos
-                  megoldásoknál. Ha egyszerűbb, könnyen szerkeszthető oldalra
-                  van szükséged, WordPress alapon is dolgozom.
-                </p>
-                <h3>Hogy meg is találjanak</h3>
-                <p>
-                  A jó weboldal csak az első lépés. Keresőoptimalizálással
-                  (SEO), Google Cégprofillal, Google és Facebook hirdetésekkel,
-                  valamint közösségi média kezeléssel segítek, hogy a
-                  környékeden keresők könnyebben rád találjanak.
-                </p>
-              </div>
-            ) : (
-              <div className="cols">
-                <p>
-                  LightningWeb builds websites for local businesses, small
-                  companies and online stores. Whether you run a manufacturing
-                  company, a shop, a florist, a restaurant or a service, I
-                  build a site that clearly explains what you offer and turns
-                  visitors into enquiries, calls and sales.
-                </p>
-                <h3>Fast, secure websites</h3>
-                <p>
-                  I build custom sites with modern technology (Next.js), so
-                  they&apos;re faster and more secure than traditional setups.
-                  If you need a simpler, easy-to-edit site, I also work with
-                  WordPress.
-                </p>
-                <h3>So people actually find you</h3>
-                <p>
-                  A good website is just the first step. With SEO, Google
-                  Business Profile, Google and Facebook ads and social media
-                  management, I help local searchers find you more easily.
-                </p>
-              </div>
-            )}
+        <div className="wrap faq-sec">
+          <div>
+            <h2>{hu ? "Gyakori kérdések" : "Frequently asked questions"}</h2>
+            <p>
+              {hu ? "Ha valami kimaradt: " : "If something is missing: "}
+              <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
+            </p>
           </div>
           <div className="faq">
             <details open>
@@ -1042,6 +980,89 @@ export default function HomePage({ lang }: { lang: Lang }) {
                 </p>
               )}
             </details>
+            <details>
+              <summary>
+                {hu ? (
+                  <span>Van hűségidő a havi szolgáltatásoknál?</span>
+                ) : (
+                  <span>Is there a lock-in for monthly services?</span>
+                )}
+              </summary>
+              {hu ? (
+                <p>
+                  Nincs hűségidő. A havi szolgáltatásokat 30 napos felmondással,
+                  a hónap végére mondhatod le.
+                </p>
+              ) : (
+                <p>
+                  No lock-in. Monthly services can be cancelled with 30
+                  days&apos; notice, effective at the end of the month.
+                </p>
+              )}
+            </details>
+          </div>
+        </div>
+        <div className="wrap">
+          <div className="about-text">
+            {hu ? (
+              <h2>
+                Weboldal készítés, webshop és online marketing{" "}
+                egy helyen.
+              </h2>
+            ) : (
+              <h2>
+                Web design, online stores and marketing{" "}
+                in one place.
+              </h2>
+            )}
+            {hu ? (
+              <div className="cols">
+                <p>
+                  A LightningWeb helyi vállalkozásoknak, kisvállalkozásoknak és
+                  webshopoknak készít weboldalt. Legyen szó gyártó cégről,
+                  kereskedésről, virágboltról, étteremről vagy szolgáltatóról,
+                  olyan oldalt építek, ami érthetően bemutatja, mit kínálsz, és
+                  amiből érdeklődő, hívás vagy vásárlás lesz.
+                </p>
+                <h3>Gyors és biztonságos weboldalak</h3>
+                <p>
+                  Az egyedi weboldalakat modern technológiával (Next.js) építem,
+                  ezért gyorsabbak és biztonságosabbak a hagyományos
+                  megoldásoknál. Ha egyszerűbb, könnyen szerkeszthető oldalra
+                  van szükséged, WordPress alapon is dolgozom.
+                </p>
+                <h3>Hogy meg is találjanak</h3>
+                <p>
+                  A jó weboldal csak az első lépés. Keresőoptimalizálással
+                  (SEO), Google Cégprofillal, Google és Facebook hirdetésekkel,
+                  valamint közösségi média kezeléssel segítek, hogy a
+                  környékeden keresők könnyebben rád találjanak.
+                </p>
+              </div>
+            ) : (
+              <div className="cols">
+                <p>
+                  LightningWeb builds websites for local businesses, small
+                  companies and online stores. Whether you run a manufacturing
+                  company, a shop, a florist, a restaurant or a service, I
+                  build a site that clearly explains what you offer and turns
+                  visitors into enquiries, calls and sales.
+                </p>
+                <h3>Fast, secure websites</h3>
+                <p>
+                  I build custom sites with modern technology (Next.js), so
+                  they&apos;re faster and more secure than traditional setups.
+                  If you need a simpler, easy-to-edit site, I also work with
+                  WordPress.
+                </p>
+                <h3>So people actually find you</h3>
+                <p>
+                  A good website is just the first step. With SEO, Google
+                  Business Profile, Google and Facebook ads and social media
+                  management, I help local searchers find you more easily.
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </section>

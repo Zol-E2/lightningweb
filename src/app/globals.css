@@ -149,7 +149,8 @@ main:focus {
   }
 }
 .sec-head h2 {
-  font-size: clamp(38px, 5.4vw, 76px);
+  font-size: clamp(34px, 4.6vw, 56px);
+  line-height: 1.02;
 }
 .sec-head p {
   color: var(--mute);
@@ -672,9 +673,9 @@ header.nav {
   gap: 28px;
 }
 .hero h1 {
-  font-size: clamp(46px, 6.6vw, 96px);
-  letter-spacing: -0.05em;
-  line-height: 0.94;
+  font-size: clamp(44px, 5.4vw, 72px);
+  letter-spacing: -0.04em;
+  line-height: 1.02;
 }
 .hero .lead {
   font-size: clamp(17px, 1.4vw, 19px);
@@ -1705,10 +1706,10 @@ header.nav {
   color: var(--mute-d);
 }
 .sub h1 {
-  font-size: clamp(44px, 6.8vw, 100px);
-  letter-spacing: -0.05em;
-  line-height: 0.94;
-  max-width: 15ch;
+  font-size: clamp(40px, 5.6vw, 72px);
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  max-width: 18ch;
 }
 .sub .lead {
   color: var(--mute-d);
@@ -2316,7 +2317,8 @@ footer {
   }
 }
 .chk h2 {
-  font-size: clamp(38px, 5vw, 68px);
+  font-size: clamp(34px, 4.6vw, 56px);
+  line-height: 1.02;
 }
 .chk-l p {
   color: var(--mute-d);
@@ -4476,5 +4478,57 @@ img.ld:not([data-loaded]) {
       opacity: 0;
       transform: translateY(16px);
     }
+  }
+}
+/* home page: questions, then the longer introduction in small columns */
+.faq-sec {
+  display: grid;
+  gap: 32px;
+}
+.faq-sec h2 {
+  font-size: clamp(34px, 4.6vw, 56px);
+  line-height: 1.02;
+}
+.faq-sec > div > p {
+  margin-top: 16px;
+  color: var(--mute);
+}
+@media (min-width: 960px) {
+  .faq-sec {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 64px;
+  }
+}
+.about-text {
+  margin-top: clamp(56px, 7vw, 96px);
+}
+.about-text h2 {
+  font-size: clamp(24px, 2.4vw, 30px);
+  line-height: 1.15;
+  max-width: 24em;
+  margin-bottom: 24px;
+}
+.about-text .cols {
+  columns: 3 280px;
+  column-gap: 40px;
+  color: var(--mute);
+  font-size: 15.5px;
+}
+.about-text .cols p {
+  break-inside: avoid;
+}
+.about-text h3 {
+  color: var(--fg);
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  break-after: avoid;
+  margin-bottom: 8px;
+}
+.about-text h3:not(:first-child) {
+  margin-top: 0;
+}
+@media (max-width: 700px) {
+  .about-text h3:not(:first-child) {
+    margin-top: 20px;
   }
 }
