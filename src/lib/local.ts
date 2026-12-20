@@ -62,7 +62,7 @@ export const LOCAL: LocalPage[] = [
       ],
       [
         "Mennyi idő alatt készül el?",
-        "Egy egyszerű weboldal legfeljebb egy hónap alatt elkészül. A pontos határidőt előre rögzítem.",
+        "Start 3 hét, Business 4 hét, Webshop 4–6 hét, a tartalmak beérkezésétől. A pontos határidőt előre rögzítem.",
       ],
       [
         "Személyesen is tudunk találkozni?",
@@ -114,7 +114,7 @@ export const LOCAL: LocalPage[] = [
       ],
       [
         "Mennyi idő alatt készül el?",
-        "Egy egyszerű weboldal legfeljebb egy hónap alatt elkészül. A pontos határidőt előre rögzítem.",
+        "Start 3 hét, Business 4 hét, Webshop 4–6 hét, a tartalmak beérkezésétől. A pontos határidőt előre rögzítem.",
       ],
       [
         "Webshopot is készítesz?",

@@ -116,12 +116,13 @@ export default function Questions({ lang }: { lang: Lang }) {
             </summary>
             {hu ? (
               <p>
-                Egy bemutatkozó oldal általában 2–3 hét, egy webshop 4–6 hét.
+                Start 3 hét, Business 4 hét, Webshop 4–6 hét, a tartalmak
+                beérkezésétől.
               </p>
             ) : (
               <p>
-                A starter site usually takes 2–3 weeks, an online store 4–6
-                weeks.
+                Starter 3 weeks, Business 4 weeks, online store 4–6 weeks, from
+                when I get your content.
               </p>
             )}
           </details>

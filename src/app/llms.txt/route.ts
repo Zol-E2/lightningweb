@@ -31,7 +31,7 @@ export function GET() {
 - Services: website design and build, online stores (webshops), search engine optimisation (SEO), Google Ads, Facebook and Instagram ads, Google Business Profile (Google Maps), social media management, website maintenance.
 - Typical clients: local businesses, manufacturers, producers, shops, restaurants and online stores.
 - Prices (HUF, no VAT: the business is VAT exempt): starter website from ${formatFt(b.starter[0])} (${b.starter[1]} pages), business website from ${formatFt(b.business[0])} (${b.business[1]} pages), online store from ${formatFt(b.shop[0])}; custom Next.js projects by quote. Maintenance from ${formatFt(PRICE.care.starter)}/month, SEO from ${formatFt(PRICE.monthly.seo)}/month, social media from ${formatFt(PRICE.monthly.social)}/month, ad management 15% of ad spend, minimum ${formatFt(PRICE.monthly.ads)}/month, with a trial month.
-- Guarantees: fixed price, fixed deadline (a simple site within one month), the client owns the site and domain, 6 months of free bug fixing, risk-free start.
+- Guarantees: fixed price, fixed deadline (starter site 3 weeks, business site 4 weeks, online store 4–6 weeks), the client owns the site and domain, 6 months of free bug fixing, risk-free start.
 - Free first consultation (20-minute call) and a free website check on the home page.
 - Contact: ${CONTACT.email}, ${CONTACT.phone}. Enquiries answered within 72 hours.
 - Languages: Hungarian and English.
