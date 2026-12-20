@@ -6,6 +6,7 @@ import Showcase from "@/components/interactive/Showcase";
 import Checker from "@/components/interactive/Checker";
 import Race from "@/components/interactive/Race";
 import CaseGrid from "@/components/CaseGrid";
+import JsonLd from "@/components/JsonLd";
 
 // Google PageSpeed scores of lightningweb.hu on mobile. Update the date
 // together with the numbers after every new measurement.
@@ -23,7 +24,7 @@ const PAGESPEED = {
 const SHOW_TESTIMONIAL = false;
 
 /** Structured data so Google understands the business (name, area, services). */
-function JsonLd({ lang }: { lang: Lang }) {
+function BusinessJsonLd({ lang }: { lang: Lang }) {
   const hu = lang === "hu";
   const offer = (name: string, price: number, desc: string) => ({
     "@type": "Offer",
@@ -125,19 +126,14 @@ function JsonLd({ lang }: { lang: Lang }) {
         : "Websites, online stores, Google and Facebook ads, SEO and social media for small businesses.",
     priceRange: "290 000 Ft –",
   };
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-    />
-  );
+  return <JsonLd data={data} />;
 }
 
 export default function HomePage({ lang }: { lang: Lang }) {
   const hu = lang === "hu";
   return (
     <>
-      <JsonLd lang={lang} />
+      <BusinessJsonLd lang={lang} />
       <section className="hero ink">
         <div className="grid-bg" />
         <div className="wrap">
