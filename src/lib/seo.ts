@@ -26,7 +26,7 @@ const TEXT: Record<
     hu: {
       title: "Weboldal, honlap és webshop készítés – LightningWeb",
       description:
-        "Gyors, modern weboldal, honlap és webshop kisvállalkozásoknak 290 000 Ft-tól, Google és Facebook hirdetéssel, SEO-val. Fix ár, fix határidő. Nyíregyháza, Debrecen és országosan.",
+        "Gyors, modern weboldal, honlap és webshop kisvállalkozásoknak 290 000 Ft-tól. Fix ár, fix határidő. Nyíregyháza, Debrecen és országosan.",
     },
     en: {
       title: "LightningWeb – Websites, online stores and digital marketing",
@@ -171,11 +171,11 @@ export function caseMetadata(lang: Lang, k: RefKey): Metadata {
   const path = caseHref(lang, k);
   return {
     title,
-    description: d.lead,
+    description: d.meta,
     alternates: alternates(lang, path, altPath(lang, "work", k)),
     openGraph: {
       title,
-      description: d.lead,
+      description: d.meta,
       url: path,
       images:
         "shots" in r

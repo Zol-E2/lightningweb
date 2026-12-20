@@ -27,7 +27,7 @@ export const LOCAL: LocalPage[] = [
     adj: "nyíregyházi",
     title: "Weboldal és honlap készítés Nyíregyházán – LightningWeb",
     description:
-      "Weboldal, honlap és webshop készítés nyíregyházi és szabolcsi vállalkozásoknak. Fix ár 290 000 Ft-tól, fix határidő, Google-optimalizálással. Ingyenes konzultáció.",
+      "Weboldal, honlap és webshop készítés nyíregyházi vállalkozásoknak 290 000 Ft-tól. Fix ár, fix határidő, Google-optimalizálás. Ingyenes konzultáció.",
     lead: "Szabolcsi vállalkozóként szabolcsi vállalkozásoknak készítünk gyors, modern weboldalt és webshopot, hogy a nyíregyházi és környékbeli vevők téged találjanak meg a Google-ön.",
     why: [
       [
@@ -81,7 +81,7 @@ export const LOCAL: LocalPage[] = [
     adj: "debreceni",
     title: "Weboldal és honlap készítés Debrecenben – LightningWeb",
     description:
-      "Weboldal, honlap és webshop készítés debreceni és Hajdú-Bihar megyei vállalkozásoknak. Fix ár 290 000 Ft-tól, gyors oldalak, Google-optimalizálás. Ingyenes konzultáció.",
+      "Weboldal, honlap és webshop készítés debreceni vállalkozásoknak 290 000 Ft-tól. Fix ár, gyors oldalak, Google-optimalizálás. Ingyenes konzultáció.",
     lead: "Debreceni kis- és középvállalkozásoknak készítünk gyors, modern weboldalt és webshopot, ami érthetően bemutatja, mit kínálsz, és amiből érdeklődő, hívás vagy vásárlás lesz.",
     why: [
       [
