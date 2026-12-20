@@ -34,6 +34,8 @@ export default function Shell({
         {children}
       </main>
 
+      {/* the contact page has its own booking card */}
+      {page !== "contact" && (
       <section className="closing ink">
         <div className="wrap">
           <div className="panel">
@@ -66,6 +68,7 @@ export default function Shell({
           </div>
         </div>
       </section>
+      )}
 
       <footer>
         <div className="wrap">
