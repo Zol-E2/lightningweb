@@ -105,7 +105,6 @@ function BusinessJsonLd({ lang }: { lang: Lang }) {
       addressCountry: "HU",
     },
     sameAs: Object.values(CONTACT.social),
-    slogan: "Finest Quality Quickly",
     areaServed: [
       "Debrecen",
       "Nyíregyháza",
