@@ -8,10 +8,13 @@ export function CaseCard({
   k,
   lang,
   hidden,
+  phone,
 }: {
   k: RefKey;
   lang: Lang;
   hidden?: boolean;
+  /** show the phone screenshot instead of the desktop one */
+  phone?: boolean;
 }) {
   const r = REF[k];
   const d = r[lang];
@@ -20,13 +23,19 @@ export function CaseCard({
   return (
     <Link className="case" href={caseHref(lang, k)} hidden={hidden}>
       <div className="shot" style={{ "--b": r.p } as CSSProperties}>
-        <div className="frame">
-          {hasShots ? (
-            <Shot k={k} which="d" lang={lang} />
-          ) : (
-            <RefSite k={k} lang={lang} />
-          )}
-        </div>
+        {phone && hasShots ? (
+          <div className="phone" key="phone">
+            <Shot k={k} which="m" lang={lang} className="pimg" />
+          </div>
+        ) : (
+          <div className="frame" key="frame">
+            {hasShots ? (
+              <Shot k={k} which="d" lang={lang} />
+            ) : (
+              <RefSite k={k} lang={lang} />
+            )}
+          </div>
+        )}
         <span className="live-dot note">
           {hasShots
             ? hu
