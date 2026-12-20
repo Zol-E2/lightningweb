@@ -41,6 +41,8 @@ export type Ref = {
   live: string;
   /** Screenshots. d and gal entries are base paths: "<base>-800.webp" and "<base>-1440.webp" exist. */
   shots?: { d: Shot; m?: string; gal: Shot[] };
+  /** Google PageSpeed on a phone, measured on MEASURED; lcp in seconds */
+  measured?: { perf: number; seo: number; lcp: number };
   /** Filter tag on the work page */
   t: "web" | "shop" | "app";
   /** Brand colours: primary, surface, text */
@@ -53,6 +55,8 @@ export type Ref = {
   hu: RefText;
   en: RefText;
 };
+
+export const MEASURED = { hu: "2026. december 20.", en: "20 December 2026" };
 
 export const REF = {
   tasko: {
@@ -72,6 +76,7 @@ export const REF = {
       ],
     },
     live: "https://www.taskogrill.com",
+    measured: { perf: 90, seo: 100, lcp: 3.1 },
     t: "shop" as const,
     p: "#f07a26",
     s: "#18130f",
@@ -395,6 +400,7 @@ export const REF = {
     name: "eNvolve",
     url: "envolve.hu",
     live: "https://envolve.hu",
+    measured: { perf: 97, seo: 100, lcp: 2.0 },
     shots: {
       d: shot("envolve-home", 506, "Diák kezdőoldal", "Student home"),
       m: "/img/envolve-m.webp",

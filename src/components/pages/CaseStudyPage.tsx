@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { caseHref, href, SITE_URL, type Lang } from "@/lib/i18n";
 import JsonLd, { breadcrumbs } from "@/components/JsonLd";
-import { REF, REF_KEYS, type RefKey } from "@/lib/refs";
+import { MEASURED, REF, REF_KEYS, type RefKey } from "@/lib/refs";
 import { RefPhone, RefSite, Shot, shotSrc } from "@/components/RefMock";
+import { seconds } from "@/lib/speed";
 import Img from "@/components/Img";
 
 export default function CaseStudyPage({ lang, k }: { lang: Lang; k: RefKey }) {
@@ -108,6 +109,32 @@ export default function CaseStudyPage({ lang, k }: { lang: Lang; k: RefKey }) {
               </div>
             ))}
           </div>
+          {"measured" in r && (
+            <div className="measured">
+              <h2>{hu ? "Mért eredmény" : "Measured result"}</h2>
+              <dl>
+                <div>
+                  <dt>{hu ? "Sebesség" : "Speed"}</dt>
+                  <dd>{r.measured.perf}/100</dd>
+                </div>
+                <div>
+                  <dt>SEO</dt>
+                  <dd>{r.measured.seo}/100</dd>
+                </div>
+                <div>
+                  <dt>
+                    {hu ? "Fő tartalom megjelenése (LCP)" : "Main content visible (LCP)"}
+                  </dt>
+                  <dd>{seconds(r.measured.lcp * 1000, lang)} s</dd>
+                </div>
+              </dl>
+              <p className="note">
+                {hu
+                  ? `Google PageSpeed, telefonos mérés, ${MEASURED.hu}`
+                  : `Google PageSpeed, mobile, ${MEASURED.en}`}
+              </p>
+            </div>
+          )}
           {"shots" in r && (
             <div className="case-gal">
               {r.shots.gal.map((g) => (

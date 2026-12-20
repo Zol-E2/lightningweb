@@ -106,3 +106,40 @@
   color: inherit;
   font-size: inherit;
 }
+/* our own measurement of the client's site */
+.measured {
+  margin-top: clamp(44px, 5vw, 64px);
+  padding: 22px 26px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+  display: grid;
+  gap: 14px 40px;
+}
+.measured h2 {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+.measured dl {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 40px;
+}
+.measured dt,
+.measured p {
+  color: var(--mute);
+  font-size: 13px;
+}
+.measured dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 24px;
+  color: var(--acc);
+}
+@media (min-width: 900px) {
+  .measured {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+  }
+}
