@@ -1,3 +1,4 @@
+import PageMeter from "@/components/interactive/PageMeter";
 import type { Lang } from "@/lib/i18n";
 import {
   AdsArt,
@@ -53,6 +54,7 @@ export default function ServicesPage({ lang }: { lang: Lang }) {
                   to call or request a quote.
                 </p>
               )}
+              <PageMeter lang={lang} />
             </div>
             <div>
               {hu ? <h3>Mit kapsz</h3> : <h3>What you get</h3>}

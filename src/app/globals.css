@@ -1724,6 +1724,60 @@ header.nav {
   color: var(--mute);
   margin-bottom: 10px;
 }
+/* measures the open page after a click */
+.meter {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  margin-top: 24px;
+}
+.meter > div {
+  width: 100%;
+  max-width: 44ch;
+}
+.meter dl {
+  margin: 0;
+}
+.meter dl div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+.meter dt {
+  color: var(--mute);
+  font-size: 15px;
+}
+.meter dd {
+  margin: 0;
+  font-weight: 500;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.meter small {
+  font-size: 15px;
+  font-weight: 400;
+}
+.meter small button {
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  font: inherit;
+  color: var(--acc);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.meter p {
+  margin: 14px 0 0;
+  font-size: 15px;
+}
+.meter p:empty {
+  display: none;
+}
 .sd .ill {
   min-height: 0;
 }
