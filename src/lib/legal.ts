@@ -219,7 +219,7 @@ Ezek az általános szerződési feltételek (ÁSZF) a LightningWeb által nyúj
 
 ## 5. Határidők és együttműködés
 
-- A határidőt az árajánlat tartalmazza. Egy egyszerű bemutatkozó oldal általában legfeljebb 1 hónap alatt elkészül.
+- A határidőt az árajánlat tartalmazza. Ez általában Start oldalnál 3 hét, Business oldalnál 4 hét, webshopnál 4–6 hét.
 - A határidő az előleg beérkezésével és a szükséges anyagok (szövegek, képek, logó, hozzáférések) átadásával indul. Ha a megrendelő késve adja át az anyagokat vagy a visszajelzést, a határidő ennyivel meghosszabbodik.
 - Az árajánlatban rögzített számú javítási kör része az árnak. Az ezen felüli vagy a megállapodáson túli kéréseket külön árajánlat alapján végezzük.
 
@@ -279,7 +279,7 @@ These general terms apply to the services provided by LightningWeb: website and 
 
 ## 5. Deadlines and cooperation
 
-- The deadline is set in the quote. A simple starter website is usually ready within one month.
+- The deadline is set in the quote. This is usually 3 weeks for a starter site, 4 weeks for a business site and 4–6 weeks for an online store.
 - The deadline starts when the deposit and the required materials (text, images, logo, access details) arrive. Late materials or feedback extend the deadline accordingly.
 - The number of revision rounds stated in the quote is included in the price. Further requests are handled under a separate quote.
 
