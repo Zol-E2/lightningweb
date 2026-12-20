@@ -72,15 +72,18 @@ export default function Calculator({ lang }: { lang: Lang }) {
       `+${extraPages} ${L("aloldal", "pages")}`,
       extraPages * PRICE.page,
     ]);
-  (Object.keys(PRICE.extra) as (keyof typeof PRICE.extra)[]).forEach((x) => {
-    if (extras.has(x)) rows.push([extraNames[x], PRICE.extra[x]]);
-  });
-  let once = rows.reduce((a, r) => a + r[1], 0);
+  if (extras.has("blog")) rows.push([extraNames.blog, PRICE.extra.blog]);
+  // the second language is a share of the site's price, not of the logo or the photos
   if (extras.has("lang")) {
-    const add = Math.round((once * PRICE.secondLanguage) / 1000) * 1000;
-    rows.push([L("Két nyelv (+25%)", "Two languages (+25%)"), add]);
-    once += add;
+    const site = rows.reduce((a, r) => a + r[1], 0);
+    rows.push([
+      L("Két nyelv (az oldal árának 25%-a)", "Two languages (25% of the site price)"),
+      Math.round((site * PRICE.secondLanguage) / 1000) * 1000,
+    ]);
   }
+  for (const x of ["logo", "photo"] as const)
+    if (extras.has(x)) rows.push([extraNames[x], PRICE.extra[x]]);
+  const once = rows.reduce((a, r) => a + r[1], 0);
   const mList = (Object.keys(monthlyNames) as Monthly[]).filter((m) =>
     monthly.has(m),
   );
