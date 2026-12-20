@@ -26,7 +26,7 @@ const TEXT: Record<
     hu: {
       title: "Weboldal, honlap és webshop készítés – LightningWeb",
       description:
-        "Gyors, modern weboldal, honlap és webshop kisvállalkozásoknak 290 000 Ft-tól. Fix ár, fix határidő. Nyíregyháza, Debrecen és országosan.",
+        "Gyors, modern weboldal, honlap és webshop kisvállalkozásoknak 290 000 Ft-tól. Fix ár, fix határidő, érthető nyelv. Nyíregyháza, Debrecen és országosan.",
     },
     en: {
       title: "LightningWeb – Websites, online stores and digital marketing",
@@ -36,31 +36,31 @@ const TEXT: Record<
   },
   services: {
     hu: {
-      title: "Szolgáltatások – honlap készítés, webshop, SEO, hirdetés",
+      title: "Szolgáltatások – weboldal, webshop, SEO",
       description:
         "Weboldal és honlap készítés, webshop, Google-keresőoptimalizálás, Google és Facebook hirdetések, közösségi média és karbantartás egy helyen.",
     },
     en: {
       title: "Services – websites, stores, SEO, ads",
       description:
-        "Websites, online stores, SEO, Google and Facebook ads, social media and maintenance in one place.",
+        "Websites, online stores, SEO, Google and Facebook ads, social media and maintenance in one place, explained in plain language.",
     },
   },
   work: {
     hu: {
       title: "Munkáink – referenciák",
       description:
-        "Élő, működő weboldalak és webshopok: TaskoGrill, Ruen Farm, Oz’s Chili és a saját fejlesztésű eNvolve.",
+        "Élő, működő weboldalak és webshopok: TaskoGrill, Ruen Farm, Oz’s Chili és a saját fejlesztésű eNvolve. Nézd meg, mi volt a feladat, és mi készült el.",
     },
     en: {
       title: "Our work – projects",
       description:
-        "Live websites and online stores: TaskoGrill, Ruen Farm, Oz’s Chili and my own eNvolve app.",
+        "Live websites and online stores: TaskoGrill, Ruen Farm, Oz’s Chili and my own eNvolve app. See what each project needed and what I built.",
     },
   },
   pricing: {
     hu: {
-      title: "Weboldal készítés árak – honlap 290 000 Ft-tól",
+      title: "Weboldal készítés árak, honlap 290 000 Ft-tól",
       description:
         "Átlátható árak: weboldal 290 000 Ft-tól, webshop 590 000 Ft-tól, karbantartás 9 900 Ft/hótól. Árkalkulátor, áfa nélküli végleges árak.",
     },
@@ -74,36 +74,36 @@ const TEXT: Record<
     hu: {
       title: "Rólunk – Zoltán, a LightningWeb alapítója",
       description:
-        "Személyes figyelem, ügynökségi tudás. Ismerd meg, ki építi az oldaladat.",
+        "Személyes figyelem, ügynökségi tudás. Ismerd meg Zoltánt, aki az első beszélgetéstől az élesítésig maga építi az oldaladat.",
     },
     en: {
       title: "About – Zoltán, founder of LightningWeb",
       description:
-        "Personal attention, agency expertise. Meet the person who builds your site.",
+        "Personal attention, agency expertise. Meet Zoltán, who builds your website personally, from the first call to the day it goes live.",
     },
   },
   blog: {
     hu: {
       title: "Blog – tippek, hogy több vevő találjon meg",
       description:
-        "Gyakorlati tippek weboldalról, Google-ről és hirdetésekről, szakszavak nélkül.",
+        "Gyakorlati tippek weboldalról, webshopról, Google-ről és hirdetésekről, szakszavak nélkül, hogy több vevő találjon rá a vállalkozásodra.",
     },
     en: {
       title: "Blog – tips to help customers find you",
       description:
-        "Practical tips on websites, Google and ads, without jargon.",
+        "Practical tips on websites, online stores, Google and ads, without jargon, so more customers can find your small business online.",
     },
   },
   contact: {
     hu: {
       title: "Kapcsolat – kérj ajánlatot",
       description:
-        "Írj nekem, vagy foglalj egy ingyenes 20 perces hívást. 72 órán belül válaszolok.",
+        "Írj nekem, vagy foglalj egy ingyenes 20 perces hívást. 72 órán belül válaszolok, a hívás után 3 napon belül írásos ajánlatot kapsz fix árral.",
     },
     en: {
       title: "Contact – get a quote",
       description:
-        "Write to me or book a free 20-minute call. I reply within 72 hours.",
+        "Write to me or book a free 20-minute call. I reply within 72 hours, and you get a written quote with a fixed price within 3 days of the call.",
     },
   },
   privacy: {
@@ -167,7 +167,7 @@ export function pageMetadata(lang: Lang, page: PageKey): Metadata {
 export function caseMetadata(lang: Lang, k: RefKey): Metadata {
   const r = REF[k];
   const d = r[lang];
-  const title = d.h1;
+  const title = d.h1.replace(/\.$/, "");
   const path = caseHref(lang, k);
   return {
     title,
@@ -201,11 +201,11 @@ export function postMetadata(lang: Lang, p: Post): Metadata {
   const other: Lang = lang === "hu" ? "en" : "hu";
   return {
     title: t.title,
-    description: t.desc,
+    description: t.meta ?? t.desc,
     alternates: alternates(lang, path, postHref(other, p)),
     openGraph: {
       title: t.title,
-      description: t.desc,
+      description: t.meta ?? t.desc,
       url: path,
       images: [OG_IMAGE],
       locale: lang === "hu" ? "hu_HU" : "en_GB",

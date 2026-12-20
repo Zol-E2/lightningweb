@@ -464,7 +464,7 @@ export const REF = {
       tag: "Custom build, Next.js",
       fact: "Voice-first AI learning app for children with learning difficulties",
       h1: "eNvolve: an AI learning app, built in Next.js.",
-      meta: "A voice-first AI learning app for children with autism, ADHD or dyslexia, built in Next.js, in Hungarian and English.",
+      meta: "A voice-first AI learning app for children with autism, ADHD or dyslexia, built in Next.js and available in Hungarian and English.",
       lead: "My own voice-first learning app for children with autism, ADHD or dyslexia. It’s built with the same technology I use for custom, lightning-fast websites.",
       csr: [
         [

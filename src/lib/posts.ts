@@ -12,6 +12,8 @@ export type PostText = {
   slug: string;
   title: string;
   desc: string;
+  /** Description for Google (120–160 characters) when desc is shorter. */
+  meta?: string;
   cat: string;
   body: string;
 };
@@ -37,6 +39,7 @@ export const POSTS: Post[] = [
       slug: "google-terkep-elso-hely",
       title: "Így kerülj a Google Térkép élére",
       desc: "Lépésről lépésre: hogyan állítsd be a Google Cégprofilodat, hogy a környékbeli keresők téged találjanak meg először.",
+      meta: "Lépésről lépésre: hogyan állítsd be a Google Cégprofilodat, hogy a környékbeli keresők téged találjanak meg először a térképen.",
       cat: "Google",
       body: `Amikor valaki beírja a Google-be, hogy „virágbolt a közelben” vagy „autószerelő Nyíregyháza”, a találatok tetején egy térkép jelenik meg három céggel. Ez a hármas a legértékesebb hely az interneten egy helyi vállalkozásnak: ide kattintanak a legtöbben, és innen hívnak a legtöbben. A jó hír, hogy ide nem hirdetéssel, hanem egy jól kitöltött, ingyenes Google Cégprofillal lehet bekerülni.
 
@@ -80,6 +83,7 @@ A beállítás egy délután, az eredmény általában néhány hét alatt kezd 
       slug: "rank-on-google-maps",
       title: "How to get to the top of Google Maps",
       desc: "Step by step: how to set up your Google Business Profile so local searchers find you first.",
+      meta: "Step by step: how to set up your Google Business Profile with photos and reviews, so people searching nearby find you first.",
       cat: "Google",
       body: `When someone searches for “florist near me” or “car repair in my town”, Google shows a map with three businesses at the top. That group of three is the most valuable spot online for a local business: it gets most of the clicks and most of the calls. The good news is that you get there not with ads, but with a complete, free Google Business Profile.
 
@@ -219,6 +223,7 @@ A website isn't a cost, it's an investment. The real question is how many new cu
       slug: "weboldal-gyarto-cegeknek",
       title: "Weboldal gyártó cégeknek: mi kell rá?",
       desc: "Ajánlatkérés, referenciák, géppark: ezek a részek döntik el, hogy egy gyártó cég weboldala hoz-e megrendelést.",
+      meta: "Ajánlatkérés, referenciák, géppark: ezek a részek döntik el, hogy egy gyártó cég weboldala hoz-e megrendelést. Mutatom, mi legyen rajta.",
       cat: "Web",
       body: `Egy gyártó vagy ipari cég weboldalát nem a hangulat miatt nézik meg. A látogató általában egy beszerző, mérnök vagy cégvezető, akinek egy konkrét kérdésre kell választ kapnia: meg tudjátok csinálni, milyen minőségben, mennyi idő alatt, és hogyan kérhetek ajánlatot? Ha ezekre az oldal gyorsan válaszol, megrendelés lesz belőle.
 
@@ -260,6 +265,7 @@ Ha gyártó cégként új weboldalon gondolkodsz, [beszéljünk 20 percet ingyen
       slug: "websites-for-manufacturers",
       title: "Websites for manufacturers: what to include",
       desc: "Quote forms, projects, equipment: the parts that decide whether a manufacturer's website brings orders.",
+      meta: "Quote forms, projects, equipment: the parts that decide whether a manufacturer's website brings orders, and what to put in each.",
       cat: "Web",
       body: `Nobody visits a manufacturer's website for the mood. The visitor is usually a buyer, engineer or manager who needs an answer to a specific question: can you make it, at what quality, how fast, and how do I ask for a quote? If the site answers that quickly, it turns into an order.
 
@@ -308,6 +314,7 @@ If you're a manufacturer thinking about a new website, [let's talk for 20 minute
       slug: "webshop-inditasa",
       title: "Webshop indítása: 7 dolog, amit előre tudj",
       desc: "Fizetés, szállítás, jogi szövegek, termékfotók: amit érdemes végiggondolni, mielőtt elindítod a webshopodat.",
+      meta: "Fizetés, szállítás, jogi szövegek, termékfotók és hirdetés: amit érdemes végiggondolni, mielőtt elindítod a saját webshopodat.",
       cat: "Webshop",
       body: `Egy webshop éjjel-nappal árul helyetted, de csak akkor, ha jól van felépítve. Az alábbi hét dolgot érdemes még az indulás előtt végiggondolni. Ezekkel rengeteg időt és bosszúságot spórolhatsz meg.
 
@@ -345,8 +352,9 @@ Ha webshopot indítanál, nézd meg, hogyan készült az [Oz’s Chili webshopja
     },
     en: {
       slug: "starting-an-online-store",
-      title: "Starting an online store: 7 things to know first",
+      title: "Starting an online store: 7 things to know",
       desc: "Payments, shipping, legal pages, product photos: what to think through before you launch your online store.",
+      meta: "Payments, shipping, legal pages, product photos and ads: what to think through before you launch your first online store.",
       cat: "Online store",
       body: `An online store sells for you day and night, but only if it's built well. These seven things are worth thinking through before launch. They save a lot of time and frustration.
 
