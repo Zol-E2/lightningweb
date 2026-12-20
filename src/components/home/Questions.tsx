@@ -179,6 +179,11 @@ export default function Questions({ lang }: { lang: Lang }) {
               </p>
             )}
           </div>
+          <details className="more">
+            <summary>
+              <span className="closed">{hu ? "Bővebben" : "Read more"}</span>
+              <span className="opened">{hu ? "Kevesebb" : "Show less"}</span>
+            </summary>
           {hu ? (
             <div className="topics">
               <div className="topic">
@@ -236,6 +241,7 @@ export default function Questions({ lang }: { lang: Lang }) {
               </div>
             </div>
           )}
+          </details>
         </div>
       </div>
     </section>
