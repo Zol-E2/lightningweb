@@ -33,23 +33,29 @@ export default function Shell({
 
       <section className="cta ink">
         <div className="wrap">
-          <span className="mark">
-            <Bolt />
-          </span>
-          {hu ? (
-            <h2>
-              Legyél te a leggyorsabb a piacodon.
-            </h2>
-          ) : (
-            <h2>
-              Be the fastest in your market.
-            </h2>
-          )}
-          <p>
-            {hu
-              ? "Egy 20 perces ingyenes beszélgetés, és megmutatom, hogyan hozhat több vevőt a weboldalad."
-              : "One free 20-minute call and I’ll show you how your website can bring more customers."}
-          </p>
+          {/* a thin outline of the logo's bolt that draws itself once */}
+          <svg className="bolt fx" viewBox="0 0 270 660" aria-hidden="true">
+            <path
+              d="M270 0 170 235h66L0 660l105-330H58z"
+              pathLength="1"
+            />
+          </svg>
+          <div>
+            {hu ? (
+              <h2>
+                Legyél te a leggyorsabb a piacodon.
+              </h2>
+            ) : (
+              <h2>
+                Be the fastest in your market.
+              </h2>
+            )}
+            <p>
+              {hu
+                ? "Egy 20 perces ingyenes beszélgetés, és megmutatom, hogyan hozhat több vevőt a weboldalad."
+                : "One free 20-minute call and I’ll show you how your website can bring more customers."}
+            </p>
+          </div>
           <Link className="btn btn-volt" href={href(lang, "contact")}>
             {hu ? "Ingyenes konzultáció" : "Free consultation"}{" "}
             <span className="ar">→</span>
@@ -73,7 +79,6 @@ export default function Shell({
                   Lightning<span>Web</span>
                 </span>
               </Link>
-              <p className="slogan">Finest Quality Quickly.</p>
             </div>
             <div>
               <h2>{hu ? "Oldalak" : "Pages"}</h2>
@@ -164,8 +169,6 @@ export default function Shell({
               </ul>
             </div>
           </div>
-          {/* Decorative: drawn with CSS so it isn't read as low-contrast text. */}
-          <div className="wordmark" aria-hidden="true" />
           <div className="legal note">
             <span>© 2026 LightningWeb</span>
             <span>
