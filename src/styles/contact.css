@@ -156,6 +156,14 @@ textarea:focus {
   outline: none;
   border-bottom-color: var(--volt);
 }
+/* these two have no line that could change its colour */
+input:is([type="checkbox"], [type="range"]):focus-visible {
+  outline: 2px solid var(--volt);
+  outline-offset: 3px;
+}
+input[aria-invalid="true"] {
+  border-bottom-color: var(--bad-text);
+}
 textarea {
   min-height: 110px;
   resize: vertical;
