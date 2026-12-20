@@ -2,9 +2,8 @@ import type { NextConfig } from "next";
 
 // Scripts and frames come only from this site, Cal.com (booking), Cloudflare
 // Turnstile (contact form) and Cloudflare Web Analytics, whose beacon Cloudflare
-// adds by itself. Report-Only: the browser just logs violations to the
-// console. Once none show up on the live site, rename the header to
-// Content-Security-Policy to enforce it.
+// adds by itself. Anything else is blocked, so a new outside service has to be
+// added here first.
 const dev = process.env.NODE_ENV === "development";
 const csp = [
   "default-src 'self'",
@@ -22,7 +21,7 @@ const csp = [
 ].join("; ");
 
 const securityHeaders = [
-  { key: "Content-Security-Policy-Report-Only", value: csp },
+  { key: "Content-Security-Policy", value: csp },
   {
     key: "Strict-Transport-Security",
     value: "max-age=31536000; includeSubDomains",
