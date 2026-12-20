@@ -29,7 +29,7 @@ export default function AboutPage({ lang }: { lang: Lang }) {
       <section className="sub ink">
         <div className="grid-bg" />
         <div className="wrap">
-          <span className="crumb mono">
+          <span className="crumb note">
             <b>/</b> {hu ? <span>Rólunk</span> : <span>About</span>}
           </span>
           {hu ? (
@@ -73,7 +73,7 @@ export default function AboutPage({ lang }: { lang: Lang }) {
             </div>
           </div>
           <div className="txt">
-            <span className="label mono">
+            <span className="label note">
               {hu ? <span>Az alapító</span> : <span>The founder</span>}
             </span>
             {hu ? (
@@ -164,7 +164,7 @@ export default function AboutPage({ lang }: { lang: Lang }) {
         <div className="wrap">
           <div className="sec-head">
             <div style={{ display: "grid", gap: "20px" }}>
-              <span className="label mono">
+              <span className="label note">
                 {hu ? (
                   <span>Partnerhálózat</span>
                 ) : (

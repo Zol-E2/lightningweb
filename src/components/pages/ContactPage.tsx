@@ -8,7 +8,7 @@ export default function ContactPage({ lang }: { lang: Lang }) {
       <section className="sub ink">
         <div className="grid-bg" />
         <div className="wrap">
-          <span className="crumb mono">
+          <span className="crumb note">
             <b>/</b> {hu ? <span>Kapcsolat</span> : <span>Contact</span>}
           </span>
           {hu ? (
@@ -35,7 +35,7 @@ export default function ContactPage({ lang }: { lang: Lang }) {
         <div className="wrap contact-grid">
           <div style={{ display: "grid", gap: "28px", alignContent: "start" }}>
             <div className="booking">
-              <span className="mono" style={{ color: "var(--volt)" }}>
+              <span className="note" style={{ color: "var(--volt)" }}>
                 {hu ? <span>Leggyorsabb út</span> : <span>Fastest route</span>}
               </span>
               {hu ? (
@@ -47,13 +47,13 @@ export default function ContactPage({ lang }: { lang: Lang }) {
             </div>
             <div>
               <div className="ch">
-                <span className="mono">E-mail</span>
+                <span className="note">E-mail</span>
                 <strong>
                   <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
                 </strong>
               </div>
               <div className="ch">
-                <span className="mono">
+                <span className="note">
                   {hu ? <span>Telefon</span> : <span>Phone</span>}
                 </span>
                 <strong>
@@ -61,7 +61,7 @@ export default function ContactPage({ lang }: { lang: Lang }) {
                 </strong>
               </div>
               <div className="ch">
-                <span className="mono">
+                <span className="note">
                   {hu ? <span>Terület</span> : <span>Area</span>}
                 </span>
                 <strong>

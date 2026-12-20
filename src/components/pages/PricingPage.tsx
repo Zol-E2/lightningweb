@@ -8,7 +8,7 @@ export default function PricingPage({ lang }: { lang: Lang }) {
       <section className="sub ink">
         <div className="grid-bg" />
         <div className="wrap">
-          <span className="crumb mono">
+          <span className="crumb note">
             <b>/</b> {hu ? <span>Árak</span> : <span>Pricing</span>}
           </span>
           {hu ? (
@@ -37,7 +37,7 @@ export default function PricingPage({ lang }: { lang: Lang }) {
         <div className="wrap">
           <div className="sec-head">
             <div style={{ display: "grid", gap: "20px" }}>
-              <span className="label mono">
+              <span className="label note">
                 {hu ? (
                   <span>Weboldal · egyszeri díj</span>
                 ) : (
@@ -170,7 +170,7 @@ export default function PricingPage({ lang }: { lang: Lang }) {
                 </svg>
               </span>
               {hu ? <h3>Egyedi oldal</h3> : <h3>Custom site</h3>}
-              <span className="nx-tag mono">Next.js</span>
+              <span className="nx-tag note">Next.js</span>
               {hu ? (
                 <p className="nx-line">
                   Mérhetően <span className="it">villámgyors</span>, egyedi
@@ -235,7 +235,7 @@ export default function PricingPage({ lang }: { lang: Lang }) {
         <div className="wrap">
           <div className="sec-head">
             <div style={{ display: "grid", gap: "20px" }}>
-              <span className="label mono">
+              <span className="label note">
                 {hu ? <span>Árkalkulátor</span> : <span>Price calculator</span>}
               </span>
               {hu ? (
@@ -267,7 +267,7 @@ export default function PricingPage({ lang }: { lang: Lang }) {
         <div className="wrap">
           <div className="sec-head">
             <div style={{ display: "grid", gap: "20px" }}>
-              <span className="label mono">
+              <span className="label note">
                 {hu ? (
                   <span>Havidíjas szolgáltatások</span>
                 ) : (
@@ -312,7 +312,7 @@ export default function PricingPage({ lang }: { lang: Lang }) {
                 </svg>
               </span>
               <div>
-                <span className="mono pg-k">
+                <span className="note pg-k">
                   {hu ? <span>01 · Működés</span> : <span>01 · Upkeep</span>}
                 </span>
                 <h3>
@@ -422,7 +422,7 @@ export default function PricingPage({ lang }: { lang: Lang }) {
                 </svg>
               </span>
               <div>
-                <span className="mono pg-k">
+                <span className="note pg-k">
                   {hu ? <span>02 · Növekedés</span> : <span>02 · Growth</span>}
                 </span>
                 <h3>Marketing</h3>

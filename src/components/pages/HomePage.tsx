@@ -138,7 +138,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
         <div className="grid-bg" />
         <div className="wrap">
           <div className="hero-copy">
-            <span className="status mono">
+            <span className="status note">
               <i />
               {hu ? (
                 <span>Új projekteket vállalok</span>
@@ -215,7 +215,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
       </section>
       <div className="logos ink">
         <div className="wrap">
-          <span className="mono" style={{ color: "var(--mute-d)" }}>
+          <span className="note" style={{ color: "var(--mute-d)" }}>
             {hu ? <span>Akik már rám bízták</span> : <span>Trusted by</span>}
           </span>
           <div className="logo-row">
@@ -253,7 +253,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
         <div className="wrap">
           <div className="sec-head">
             <div style={{ display: "grid", gap: "20px" }}>
-              <span className="label mono">
+              <span className="label note">
                 {hu ? <span>Mit kapsz tőlem</span> : <span>What you get</span>}
               </span>
               {hu ? (
@@ -544,7 +544,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
         <div className="wrap">
           <div className="sec-head">
             <div style={{ display: "grid", gap: "20px" }}>
-              <span className="label mono">
+              <span className="label note">
                 {hu ? (
                   <span>Miért fontos a gyorsaság</span>
                 ) : (
@@ -579,7 +579,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
           <div className="speed">
             <Race>
               <div className="race-head">
-                <span className="mono mute">
+                <span className="note mute">
                   {hu ? (
                     <span>Betöltési idő telefonon</span>
                   ) : (
@@ -627,12 +627,12 @@ export default function HomePage({ lang }: { lang: Lang }) {
                   )}
                 </span>
               </div>
-              <span className="mono mute" style={{ fontSize: "12px" }}>
+              <span className="note mute" style={{ fontSize: "12px" }}>
                 {hu ? <span>Szemléltetés</span> : <span>Illustration</span>}
               </span>
             </Race>
             <div className="live">
-              <span className="mono">Google PageSpeed</span>
+              <span className="note">Google PageSpeed</span>
               <dl className="scores">
                 {PAGESPEED.scores.map((s) => (
                   <div key={s.en}>
@@ -663,7 +663,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
         <div className="wrap">
           <div className="sec-head">
             <div style={{ display: "grid", gap: "20px" }}>
-              <span className="label mono">
+              <span className="label note">
                 {hu ? (
                   <span>Kinek dolgozom</span>
                 ) : (
@@ -821,7 +821,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
         <div className="wrap">
           <div className="sec-head">
             <div style={{ display: "grid", gap: "20px" }}>
-              <span className="label mono">
+              <span className="label note">
                 {hu ? <span>Így dolgozom</span> : <span>How it works</span>}
               </span>
               {hu ? (
@@ -930,7 +930,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
         <div className="wrap">
           <div className="sec-head">
             <div style={{ display: "grid", gap: "20px" }}>
-              <span className="label mono">
+              <span className="label note">
                 {hu ? <span>Munkáink</span> : <span>Our work</span>}
               </span>
               {hu ? (
@@ -961,7 +961,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
         <div className="wrap">
           <div className="sec-head">
             <div style={{ display: "grid", gap: "20px" }}>
-              <span className="label mono">
+              <span className="label note">
                 {hu ? <span>Amit garantálok</span> : <span>My promises</span>}
               </span>
               {hu ? (
@@ -1111,7 +1111,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
               className="quote"
               style={{ marginTop: "clamp(64px,8vw,110px)" }}
             >
-              <span className="label mono">
+              <span className="label note">
                 {hu ? (
                   <span>Ügyfeleink mondták</span>
                 ) : (
@@ -1147,7 +1147,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
       <section className="sec ink">
         <div className="wrap seo-text">
           <div style={{ display: "grid", gap: "22px", alignContent: "start" }}>
-            <span className="label mono">
+            <span className="label note">
               {hu ? (
                 <span>Weboldal készítés kisvállalkozásoknak</span>
               ) : (

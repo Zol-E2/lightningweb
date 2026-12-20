@@ -166,7 +166,7 @@ export default function Shell({
           </div>
           {/* Decorative: drawn with CSS so it isn't read as low-contrast text. */}
           <div className="wordmark" aria-hidden="true" />
-          <div className="legal mono">
+          <div className="legal note">
             <span>© 2026 LightningWeb</span>
             <span>
               <Link href={href(lang, "privacy")}>

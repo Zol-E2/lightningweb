@@ -7,7 +7,7 @@ export default function WorkPage({ lang }: { lang: Lang }) {
       <section className="sub ink">
         <div className="grid-bg" />
         <div className="wrap">
-          <span className="crumb mono">
+          <span className="crumb note">
             <b>/</b> {hu ? <span>Munkáink</span> : <span>Work</span>}
           </span>
           {hu ? (

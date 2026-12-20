@@ -168,7 +168,7 @@ export default function Calculator({ lang }: { lang: Lang }) {
         </div>
       </div>
       <aside className="calc-out" aria-live="polite">
-        <span className="mono" style={{ color: "var(--volt)" }}>
+        <span className="note" style={{ color: "var(--volt)" }}>
           {L("Becsült ár", "Estimate")}
         </span>
         <div className="big">
@@ -197,7 +197,7 @@ export default function Calculator({ lang }: { lang: Lang }) {
           <span className="ar">→</span>
         </Link>
         <span
-          className="mono"
+          className="note"
           style={{ color: "var(--mute-d)", fontSize: "12px" }}
         >
           {L(

@@ -35,7 +35,7 @@ export default function LocalLandingPage({ p }: { p: LocalPage }) {
       <section className="sub ink">
         <div className="grid-bg" />
         <div className="wrap">
-          <span className="crumb mono">
+          <span className="crumb note">
             <b>/</b> <span>Weboldal készítés · {p.city}</span>
           </span>
           <h1>
@@ -58,7 +58,7 @@ export default function LocalLandingPage({ p }: { p: LocalPage }) {
           <div className="csr">
             {p.why.map(([t, d], j) => (
               <div key={t}>
-                <span className="mono acc">0{j + 1}</span>
+                <span className="note acc">0{j + 1}</span>
                 <h2>{t}</h2>
                 <p>{d}</p>
               </div>
@@ -119,7 +119,7 @@ export default function LocalLandingPage({ p }: { p: LocalPage }) {
       <section className="sec ink" style={{ paddingTop: 0 }}>
         <div className="wrap seo-text">
           <div style={{ display: "grid", gap: "22px", alignContent: "start" }}>
-            <span className="label mono">
+            <span className="label note">
               <span>Honlap készítés {p.city} és környéke</span>
             </span>
             <h2>

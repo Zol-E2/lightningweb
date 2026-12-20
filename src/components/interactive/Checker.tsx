@@ -212,7 +212,7 @@ export default function Checker({ lang }: { lang: Lang }) {
   return (
     <div className="wrap chk">
       <div className="chk-l">
-        <span className="label mono">
+        <span className="label note">
           {L("Ingyenes ellenőrzés", "Free check-up")}
         </span>
         {hu ? (

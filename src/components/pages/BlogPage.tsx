@@ -12,7 +12,7 @@ export function PostCard({ lang, post }: { lang: Lang; post: Post }) {
         </svg>
       </div>
       <div className="body">
-        <div className="meta mono">
+        <div className="meta note">
           <span>{t.cat}</span>
           <span>{post.minutes} min</span>
         </div>
@@ -30,7 +30,7 @@ export default function BlogPage({ lang }: { lang: Lang }) {
       <section className="sub ink">
         <div className="grid-bg" />
         <div className="wrap">
-          <span className="crumb mono">
+          <span className="crumb note">
             <b>/</b> Blog
           </span>
           {hu ? (

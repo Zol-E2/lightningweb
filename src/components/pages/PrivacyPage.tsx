@@ -11,7 +11,7 @@ export default function PrivacyPage({ lang }: { lang: Lang }) {
       <section className="sub ink">
         <div className="grid-bg" />
         <div className="wrap">
-          <span className="crumb mono">
+          <span className="crumb note">
             <b>/</b> {hu ? "Adatkezelés" : "Privacy"}
           </span>
           <h1>{hu ? "Adatkezelés és impresszum" : "Privacy & imprint"}</h1>

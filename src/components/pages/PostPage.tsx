@@ -54,13 +54,13 @@ export default function PostPage({ lang, post }: { lang: Lang; post: Post }) {
       <section className="sub ink">
         <div className="grid-bg" />
         <div className="wrap">
-          <span className="crumb mono">
+          <span className="crumb note">
             <b>/</b> <Link href={href(lang, "blog")}>Blog</Link> /{" "}
             {t.cat}
           </span>
           <h1 className="post-h1">{t.title}</h1>
           <p className="lead">{t.desc}</p>
-          <div className="post-meta mono">
+          <div className="post-meta note">
             <span>Zoltán · LightningWeb</span>
             <time dateTime={post.date}>{formatDate(lang, post.date)}</time>
             <span>

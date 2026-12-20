@@ -1,6 +1,6 @@
 import NavProgress from "@/components/NavProgress";
 import type { ReactNode } from "react";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import type { Lang } from "@/lib/i18n";
 import { Sprite } from "@/components/Icon";
 import "@/app/globals.css";
@@ -18,14 +18,6 @@ const mono = Geist_Mono({
   /* Not needed for the first paint; leave the bandwidth to the main font. */
   preload: false,
 });
-const serif = Instrument_Serif({
-  variable: "--font-serif",
-  subsets: ["latin", "latin-ext"],
-  weight: "400",
-  style: ["normal", "italic"],
-  display: "swap",
-  preload: false,
-});
 
 /** The <html> document shared by the Hungarian and English root layouts. */
 export default function RootDoc({
@@ -38,7 +30,7 @@ export default function RootDoc({
   return (
     <html
       lang={lang}
-      className={`${sans.variable} ${mono.variable} ${serif.variable}`}
+      className={`${sans.variable} ${mono.variable}`}
       style={{ background: "#07080a" }}
     >
       <body>

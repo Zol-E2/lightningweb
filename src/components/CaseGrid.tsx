@@ -27,7 +27,7 @@ export function CaseCard({
             <RefSite k={k} lang={lang} />
           )}
         </div>
-        <span className="live-dot mono">
+        <span className="live-dot note">
           {hasShots
             ? hu
               ? "Élő oldal"
@@ -37,7 +37,7 @@ export function CaseCard({
               : "Own build"}
         </span>
       </div>
-      <div className="meta mono">
+      <div className="meta note">
         <span>{d.tag}</span>
         <span>{r.url}</span>
       </div>

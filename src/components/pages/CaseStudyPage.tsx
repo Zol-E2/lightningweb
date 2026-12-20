@@ -38,7 +38,7 @@ export default function CaseStudyPage({ lang, k }: { lang: Lang; k: RefKey }) {
       <section className="sub ink">
         <div className="grid-bg" />
         <div className="wrap">
-          <span className="crumb mono">
+          <span className="crumb note">
             <b>/</b>{" "}
             <Link href={href(lang, "work")}>{hu ? "Munkáink" : "Work"}</Link> /{" "}
             {r.name}
@@ -119,7 +119,7 @@ export default function CaseStudyPage({ lang, k }: { lang: Lang; k: RefKey }) {
           <div className="csr">
             {d.csr.map((c, j) => (
               <div key={c[0]}>
-                <span className="mono acc">
+                <span className="note acc">
                   0{j + 1} · {c[0]}
                 </span>
                 <h2>{c[1]}</h2>
@@ -145,7 +145,7 @@ export default function CaseStudyPage({ lang, k }: { lang: Lang; k: RefKey }) {
                     height={g.h}
                     loading="lazy"
                   />
-                  <figcaption className="mono">{g[lang]}</figcaption>
+                  <figcaption className="note">{g[lang]}</figcaption>
                 </figure>
               ))}
             </div>

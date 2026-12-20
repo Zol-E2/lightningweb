@@ -130,7 +130,7 @@ export default function ContactForm({ lang }: { lang: Lang }) {
   if (status === "sent") {
     return (
       <div className="form-done" role="status">
-        <span className="mono acc">{L("Megkaptam", "Received")}</span>
+        <span className="note acc">{L("Megkaptam", "Received")}</span>
         <h3>
           {L(
             "Köszönöm, hamarosan jelentkezem!",
@@ -150,26 +150,26 @@ export default function ContactForm({ lang }: { lang: Lang }) {
   return (
     <form id="lead" onSubmit={onSubmit} noValidate>
       <div className="row2">
-        <label className="fl mono">
+        <label className="fl note">
           {L("Név", "Name")}
           <input name="name" autoComplete="name" required />
         </label>
-        <label className="fl mono">
+        <label className="fl note">
           {L("Cégnév", "Company")}
           <input name="company" autoComplete="organization" />
         </label>
       </div>
       <div className="row2">
-        <label className="fl mono">
+        <label className="fl note">
           E-mail
           <input name="email" type="email" autoComplete="email" />
         </label>
-        <label className="fl mono">
+        <label className="fl note">
           {L("Telefon", "Phone")}
           <input name="phone" type="tel" autoComplete="tel" />
         </label>
       </div>
-      <fieldset className="fl mono">
+      <fieldset className="fl note">
         <legend>{L("Miben segíthetek?", "What do you need?")}</legend>
         <div className="chips">
           {NEEDS.map((n, i) => (
@@ -186,7 +186,7 @@ export default function ContactForm({ lang }: { lang: Lang }) {
           ))}
         </div>
       </fieldset>
-      <label className="fl mono">
+      <label className="fl note">
         {L(
           "Mivel foglalkozik a céged? Mit szeretnél?",
           "What does your business do? What do you need?",

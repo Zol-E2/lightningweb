@@ -243,7 +243,7 @@ export default function Nav({
             ))}
           </ul>
           <div className="ov-side">
-            <span className="mono">{hu ? "Beszéljünk" : "Let’s talk"}</span>
+            <span className="note">{hu ? "Beszéljünk" : "Let’s talk"}</span>
             <a className="ov-contact" href={`mailto:${CONTACT.email}`}>
               <strong>{CONTACT.email}</strong>
             </a>
@@ -262,7 +262,7 @@ export default function Nav({
             </div>
           </div>
         </div>
-        <div className="wrap ov-foot mono">
+        <div className="wrap ov-foot note">
           <span>Finest Quality Quickly</span>
           <span>
             <a href={CONTACT.social.facebook} target="_blank" rel="noopener">
