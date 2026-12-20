@@ -21,12 +21,12 @@ export default function ServicesPage({ lang }: { lang: Lang }) {
           )}
           {hu ? (
             <p className="lead">
-              Választhatsz egy szolgáltatást, vagy összerakunk egy csomagot a
+              Választhatsz egy szolgáltatást, vagy összerakok egy csomagot a
               céged méretéhez és céljaihoz.
             </p>
           ) : (
             <p className="lead">
-              Pick one service or let us build a package around your size and
+              Pick one service or let me build a package around your size and
               goals.
             </p>
           )}
@@ -55,14 +55,14 @@ export default function ServicesPage({ lang }: { lang: Lang }) {
                 <ul className="ticks">
                   <li>Egyedi, modern dizájn a cégedre szabva</li>
                   <li>Telefonon és számítógépen is tökéletes</li>
-                  <li>A szövegeket is mi írjuk</li>
+                  <li>A szövegeket is én írom</li>
                   <li>Google beállítás, hogy megtaláljanak</li>
                 </ul>
               ) : (
                 <ul className="ticks">
                   <li>Custom modern design for your business</li>
                   <li>Perfect on phone and desktop</li>
-                  <li>We write the copy too</li>
+                  <li>I write the copy too</li>
                   <li>Google setup so you&apos;re found</li>
                 </ul>
               )}
@@ -291,12 +291,12 @@ export default function ServicesPage({ lang }: { lang: Lang }) {
               {hu ? <h2>Karbantartás</h2> : <h2>Maintenance</h2>}
               {hu ? (
                 <p className="for">
-                  Egy weboldal frissítés nélkül lassul és sebezhető lesz. Mi
-                  rendszeresen karbantartjuk, a csomagodnak megfelelően.
+                  Egy weboldal frissítés nélkül lassul és sebezhető lesz. Én
+                  rendszeresen karbantartom, a csomagodnak megfelelően.
                 </p>
               ) : (
                 <p className="for">
-                  Without updates a site slows down and becomes vulnerable. We
+                  Without updates a site slows down and becomes vulnerable. I
                   maintain it regularly, according to your plan.
                 </p>
               )}

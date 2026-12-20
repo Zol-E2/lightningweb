@@ -28,19 +28,19 @@ export const LOCAL: LocalPage[] = [
     title: "Weboldal és honlap készítés Nyíregyházán – LightningWeb",
     description:
       "Weboldal, honlap és webshop készítés nyíregyházi vállalkozásoknak 290 000 Ft-tól. Fix ár, fix határidő, Google-optimalizálás. Ingyenes konzultáció.",
-    lead: "Szabolcsi vállalkozóként szabolcsi vállalkozásoknak készítünk gyors, modern weboldalt és webshopot, hogy a nyíregyházi és környékbeli vevők téged találjanak meg a Google-ön.",
+    lead: "Szabolcsi vállalkozóként szabolcsi vállalkozásoknak készítek gyors, modern weboldalt és webshopot, hogy a nyíregyházi és környékbeli vevők téged találjanak meg a Google-ön.",
     why: [
       [
-        "Helyben vagyunk",
-        "Ibrányból dolgozunk, Nyíregyháza fél óra. Ha szeretnéd, személyesen is leülünk, de minden intézhető telefonon és online is.",
+        "Helyben vagyok",
+        "Ibrányból dolgozom, Nyíregyháza fél óra. Ha szeretnéd, személyesen is leülünk, de minden intézhető telefonon és online is.",
       ],
       [
-        "Ismerjük a szabolcsi piacot",
-        "Dolgoztunk újfehértói grillgyártónak (TaskoGrill) és szabolcsi méztermelőnek (Ruen Farm). Tudjuk, hogyan keresnek a helyi vevők, és mi győzi meg őket.",
+        "Ismerem a szabolcsi piacot",
+        "Dolgoztam újfehértói grillgyártónak (TaskoGrill) és szabolcsi méztermelőnek (Ruen Farm). Tudom, hogyan keresnek a helyi vevők, és mi győzi meg őket.",
       ],
       [
         "Hogy a térképen is ott legyél",
-        "A Google Cégprofilt is beállítjuk, így amikor valaki Nyíregyházán rákeres a szolgáltatásodra, a térképes találatok között is megjelensz.",
+        "A Google Cégprofilt is beállítom, így amikor valaki Nyíregyházán rákeres a szolgáltatásodra, a térképes találatok között is megjelensz.",
       ],
     ],
     near: [
@@ -58,19 +58,19 @@ export const LOCAL: LocalPage[] = [
     faq: [
       [
         "Mennyibe kerül egy weboldal Nyíregyházán?",
-        "Egy bemutatkozó weboldal 290 000 Ft-tól, egy céges oldal 490 000 Ft-tól, egy webshop 590 000 Ft-tól indul. Áfát nem számolunk fel, a végleges, fix árat egy ingyenes beszélgetés után mondjuk meg.",
+        "Egy bemutatkozó weboldal 290 000 Ft-tól, egy céges oldal 490 000 Ft-tól, egy webshop 590 000 Ft-tól indul. Áfát nem számolok fel, a végleges, fix árat egy ingyenes beszélgetés után mondom meg.",
       ],
       [
         "Mennyi idő alatt készül el?",
-        "Egy egyszerű weboldal legfeljebb egy hónap alatt elkészül. A pontos határidőt előre rögzítjük.",
+        "Egy egyszerű weboldal legfeljebb egy hónap alatt elkészül. A pontos határidőt előre rögzítem.",
       ],
       [
         "Személyesen is tudunk találkozni?",
-        "Igen, Nyíregyházán és Szabolcs megyében szívesen elmegyünk hozzád. Ha neked kényelmesebb, telefonon vagy videóhívásban is mindent megbeszélünk.",
+        "Igen, Nyíregyházán és Szabolcs megyében szívesen elmegyek hozzád. Ha neked kényelmesebb, telefonon vagy videóhívásban is mindent megbeszélünk.",
       ],
       [
-        "A régi honlapomat is fel tudjátok újítani?",
-        "Igen. Megnézzük, mi működik a mostani oldaladon, és egy gyorsabb, modernebb oldalt építünk helyette úgy, hogy a Google-helyezésed se vesszen el.",
+        "A régi honlapomat is fel tudod újítani?",
+        "Igen. Megnézem, mi működik a mostani oldaladon, és egy gyorsabb, modernebb oldalt építek helyette úgy, hogy a Google-helyezésed se vesszen el.",
       ],
     ],
   },
@@ -82,11 +82,11 @@ export const LOCAL: LocalPage[] = [
     title: "Weboldal és honlap készítés Debrecenben – LightningWeb",
     description:
       "Weboldal, honlap és webshop készítés debreceni vállalkozásoknak 290 000 Ft-tól. Fix ár, gyors oldalak, Google-optimalizálás. Ingyenes konzultáció.",
-    lead: "Debreceni kis- és középvállalkozásoknak készítünk gyors, modern weboldalt és webshopot, ami érthetően bemutatja, mit kínálsz, és amiből érdeklődő, hívás vagy vásárlás lesz.",
+    lead: "Debreceni kis- és középvállalkozásoknak készítek gyors, modern weboldalt és webshopot, ami érthetően bemutatja, mit kínálsz, és amiből érdeklődő, hívás vagy vásárlás lesz.",
     why: [
       [
-        "Debrecenben is ott vagyunk",
-        "Az időnk nagy részét Debrecenben töltjük, így személyesen is könnyen találkozunk. Ha neked egyszerűbb, telefonon és online is mindent elintézünk.",
+        "Debrecenben is ott vagyok",
+        "Az időm nagy részét Debrecenben töltöm, így személyesen is könnyen találkozunk. Ha neked egyszerűbb, telefonon és online is mindent elintézek.",
       ],
       [
         "Kitűnni egy nagyvárosban",
@@ -94,7 +94,7 @@ export const LOCAL: LocalPage[] = [
       ],
       [
         "Hogy a térképen is ott legyél",
-        "A Google Cégprofilt is beállítjuk, így amikor valaki Debrecenben rákeres a szolgáltatásodra, a térképes találatok között is megjelensz.",
+        "A Google Cégprofilt is beállítom, így amikor valaki Debrecenben rákeres a szolgáltatásodra, a térképes találatok között is megjelensz.",
       ],
     ],
     near: [
@@ -110,19 +110,19 @@ export const LOCAL: LocalPage[] = [
     faq: [
       [
         "Mennyibe kerül egy weboldal Debrecenben?",
-        "Egy bemutatkozó weboldal 290 000 Ft-tól, egy céges oldal 490 000 Ft-tól, egy webshop 590 000 Ft-tól indul. Áfát nem számolunk fel, a végleges, fix árat egy ingyenes beszélgetés után mondjuk meg.",
+        "Egy bemutatkozó weboldal 290 000 Ft-tól, egy céges oldal 490 000 Ft-tól, egy webshop 590 000 Ft-tól indul. Áfát nem számolok fel, a végleges, fix árat egy ingyenes beszélgetés után mondom meg.",
       ],
       [
         "Mennyi idő alatt készül el?",
-        "Egy egyszerű weboldal legfeljebb egy hónap alatt elkészül. A pontos határidőt előre rögzítjük.",
+        "Egy egyszerű weboldal legfeljebb egy hónap alatt elkészül. A pontos határidőt előre rögzítem.",
       ],
       [
-        "Webshopot is készítetek?",
-        "Igen, bankkártyás fizetéssel, szállítással és számlázással. Két élő webshopunkat a Munkáink oldalon meg is nézheted.",
+        "Webshopot is készítesz?",
+        "Igen, bankkártyás fizetéssel, szállítással és számlázással. Két élő webshopomat a Munkáink oldalon meg is nézheted.",
       ],
       [
-        "Hirdetést és Google-optimalizálást is vállaltok?",
-        "Igen. A weboldal mellett Google és Facebook hirdetéseket, keresőoptimalizálást és közösségi média kezelést is vállalunk, így minden egy kézben van.",
+        "Hirdetést és Google-optimalizálást is vállalsz?",
+        "Igen. A weboldal mellett Google és Facebook hirdetéseket, keresőoptimalizálást és közösségi média kezelést is vállalok, így minden egy kézben van.",
       ],
     ],
   },

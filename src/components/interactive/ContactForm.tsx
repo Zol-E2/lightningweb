@@ -74,8 +74,8 @@ export default function ContactForm({ lang }: { lang: Lang }) {
     if (!email && !phone)
       return setProblem(
         L(
-          "Adj meg e-mail címet vagy telefonszámot, hogy válaszolni tudjunk.",
-          "Please give an email or phone number so we can reply.",
+          "Adj meg e-mail címet vagy telefonszámot, hogy válaszolni tudjak.",
+          "Please give an email or phone number so I can reply.",
         ),
       );
     if (email && !/^\S+@\S+\.\S+$/.test(email))
@@ -130,7 +130,7 @@ export default function ContactForm({ lang }: { lang: Lang }) {
   if (status === "sent") {
     return (
       <div className="form-done" role="status">
-        <span className="mono acc">{L("Megkaptuk", "Received")}</span>
+        <span className="mono acc">{L("Megkaptam", "Received")}</span>
         <h3>
           {L(
             "Köszönöm, hamarosan jelentkezem!",
@@ -170,7 +170,7 @@ export default function ContactForm({ lang }: { lang: Lang }) {
         </label>
       </div>
       <fieldset className="fl mono">
-        <legend>{L("Miben segíthetünk?", "What do you need?")}</legend>
+        <legend>{L("Miben segíthetek?", "What do you need?")}</legend>
         <div className="chips">
           {NEEDS.map((n, i) => (
             <span key={n.id}>
@@ -232,8 +232,8 @@ export default function ContactForm({ lang }: { lang: Lang }) {
       {status === "error" && (
         <p className="form-err" role="alert">
           {L(
-            "Nem sikerült elküldeni. Próbáld újra, vagy érj el minket közvetlenül: ",
-            "Sending failed. Please try again or reach us directly: ",
+            "Nem sikerült elküldeni. Próbáld újra, vagy érj el közvetlenül: ",
+            "Sending failed. Please try again or reach me directly: ",
           )}
           <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
           {" · "}

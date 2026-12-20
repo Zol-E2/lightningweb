@@ -74,7 +74,7 @@ A Google a weboldaladat is nézi: miről szól, mennyire gyors, és mennyire meg
 
 ## Mennyi idő, mire hat?
 
-A beállítás egy délután, az eredmény általában néhány hét alatt kezd látszani, és a rendszeres értékelésekkel, képekkel hónapról hónapra javul. Ha nincs időd ezzel foglalkozni, [szívesen beállítjuk és kezeljük helyetted](page:services).`,
+A beállítás egy délután, az eredmény általában néhány hét alatt kezd látszani, és a rendszeres értékelésekkel, képekkel hónapról hónapra javul. Ha nincs időd ezzel foglalkozni, [szívesen beállítom és kezelem helyetted](page:services).`,
     },
     en: {
       slug: "rank-on-google-maps",
@@ -113,11 +113,11 @@ You can publish news, offers or events on your profile. One short post a week (a
 
 ## 6. Back it up with a good website
 
-Google also looks at your website: what it is about, how fast it is and how trustworthy it looks. If your site lists the towns you serve, what you offer, and the same address and phone number as your profile, they strengthen each other. Curious how your site is doing now? [Check it for free on our home page](page:home).
+Google also looks at your website: what it is about, how fast it is and how trustworthy it looks. If your site lists the towns you serve, what you offer, and the same address and phone number as your profile, they strengthen each other. Curious how your site is doing now? [Check it for free on the home page](page:home).
 
 ## How long does it take?
 
-Setting it up takes an afternoon. Results usually start to show within a few weeks and keep improving with regular reviews and photos. If you don't have time for it, [we are happy to set it up and manage it for you](page:services).`,
+Setting it up takes an afternoon. Results usually start to show within a few weeks and keep improving with regular reviews and photos. If you don't have time for it, [I'm happy to set it up and manage it for you](page:services).`,
     },
   },
   {
@@ -150,7 +150,7 @@ A piacon nagyon széles a skála. Nagyjából így néz ki:
 - **300–600 ezer Ft:** egyedi tervezés, szövegek, alap SEO, mobilra optimalizálva. A legtöbb kisvállalkozásnak ez a jó választás.
 - **600 ezer Ft felett:** webshopok, egyedi funkciók, nagyobb céges oldalak.
 
-Nálunk egy bemutatkozó oldal 290 000 Ft-tól, egy céges oldal 490 000 Ft-tól, egy webshop 590 000 Ft-tól indul, áfa nélkül, mert alanyi adómentesek vagyunk. A pontos összeget [az árkalkulátorral pár kattintással kiszámolhatod](page:pricing).
+Nálam egy bemutatkozó oldal 290 000 Ft-tól, egy céges oldal 490 000 Ft-tól, egy webshop 590 000 Ft-tól indul, áfa nélkül, mert alanyi adómentes vagyok. A pontos összeget [az árkalkulátorral pár kattintással kiszámolhatod](page:pricing).
 
 ## A rejtett költségek
 
@@ -165,7 +165,7 @@ Az ajánlatban szereplő ár ritkán a teljes kép. Kérdezz rá ezekre:
 
 ## Olcsó vagy drága?
 
-Egy weboldal nem költség, hanem befektetés. Az a kérdés, hány új vevőt hoz. Egy 150 ezres oldal, ami senkit nem hoz, drágább, mint egy 450 ezres, ami havonta két új megrendelést. Ha bizonytalan vagy, [kérj ingyenes, kötelezettség nélküli ajánlatot](page:contact), és elmondjuk, mi az, amire tényleg szükséged van.`,
+Egy weboldal nem költség, hanem befektetés. Az a kérdés, hány új vevőt hoz. Egy 150 ezres oldal, ami senkit nem hoz, drágább, mint egy 450 ezres, ami havonta két új megrendelést. Ha bizonytalan vagy, [kérj ingyenes, kötelezettség nélküli ajánlatot](page:contact), és elmondom, mi az, amire tényleg szükséged van.`,
     },
     en: {
       slug: "website-cost-2026",
@@ -191,7 +191,7 @@ The range is wide. Roughly:
 - **300–600k HUF:** custom design, copywriting, basic SEO, mobile-optimised. The right choice for most small businesses.
 - **Over 600k HUF:** online stores, custom features, larger business sites.
 
-With us, a starter site begins at 290,000 HUF, a business site at 490,000 HUF and an online store at 590,000 HUF, with no VAT added. You can [work out the exact price in a few clicks with our calculator](page:pricing).
+With me, a starter site begins at 290,000 HUF, a business site at 490,000 HUF and an online store at 590,000 HUF, with no VAT added. You can [work out the exact price in a few clicks with the calculator](page:pricing).
 
 ## The hidden costs
 
@@ -206,7 +206,7 @@ The quoted price is rarely the whole picture. Ask about:
 
 ## Cheap or expensive?
 
-A website isn't a cost, it's an investment. The real question is how many new customers it brings. A 150k site that brings nobody costs more than a 450k site that brings two new orders a month. Not sure what you need? [Ask for a free, no-obligation quote](page:contact) and we'll tell you what you actually need.`,
+A website isn't a cost, it's an investment. The real question is how many new customers it brings. A 150k site that brings nobody costs more than a 450k site that brings two new orders a month. Not sure what you need? [Ask for a free, no-obligation quote](page:contact) and I'll tell you what you actually need.`,
     },
   },
   {
@@ -238,7 +238,7 @@ A beszerzők a konkrétumokat keresik. Érdemes felsorolni:
 
 ## 3. Referenciák képekkel
 
-Egy kép egy elkészült alkatrészről vagy szerkezetről többet mond minden leírásnál. Ha a megrendelő neve nem nyilvános, elég az iparág és a feladat: „acélszerkezet egy mezőgazdasági üzem számára, 12 tonna, 3 hét alatt”. A [mi referenciáinkat is így mutatjuk be](page:work).
+Egy kép egy elkészült alkatrészről vagy szerkezetről többet mond minden leírásnál. Ha a megrendelő neve nem nyilvános, elég az iparág és a feladat: „acélszerkezet egy mezőgazdasági üzem számára, 12 tonna, 3 hét alatt”. A [saját referenciáimat is így mutatom be](page:work).
 
 ## 4. Egyszerű ajánlatkérés, fájlfeltöltéssel
 
@@ -248,13 +248,13 @@ Ez a legfontosabb rész. Az ajánlatkérő űrlap legyen rövid, és lehessen ho
 
 ## 5. Legyen megtalálható
 
-A gyártó cégek ritkán gondolnak a Google-re, pedig a beszerzők is ott kezdenek: „lézervágás Szabolcs megye”, „acélszerkezet gyártás”. Ha minden fő szolgáltatásodnak saját oldala van, jó szöveggel, sokkal több ilyen keresésre jelenhetsz meg. Erről bővebben a [Google Térképről szóló cikkünkben](post:maps) írunk.
+A gyártó cégek ritkán gondolnak a Google-re, pedig a beszerzők is ott kezdenek: „lézervágás Szabolcs megye”, „acélszerkezet gyártás”. Ha minden fő szolgáltatásodnak saját oldala van, jó szöveggel, sokkal több ilyen keresésre jelenhetsz meg. Erről bővebben a [Google Térképről szóló cikkemben](post:maps) írok.
 
 ## 6. Kétnyelvűség, ha exportálsz
 
 Ha külföldi megrendelőkkel is dolgozol, egy angol (vagy német) változat nagyon megéri. Fontos, hogy ne gépi fordítás legyen: a műszaki szövegben a pontatlanság bizalomvesztést okoz.
 
-Ha gyártó cégként új weboldalon gondolkodsz, [beszéljünk 20 percet ingyen](page:contact), és megmutatjuk, mi hozna nálad a legtöbb ajánlatkérést.`,
+Ha gyártó cégként új weboldalon gondolkodsz, [beszéljünk 20 percet ingyen](page:contact), és megmutatom, mi hozna nálad a legtöbb ajánlatkérést.`,
     },
     en: {
       slug: "websites-for-manufacturers",
@@ -279,7 +279,7 @@ Buyers look for specifics. It's worth listing:
 
 ## 3. Projects with photos
 
-A photo of a finished part or structure says more than any description. If the client's name is confidential, the industry and task are enough: “steel structure for an agricultural plant, 12 tonnes, in 3 weeks”. That's [how we present our own projects too](page:work).
+A photo of a finished part or structure says more than any description. If the client's name is confidential, the industry and task are enough: “steel structure for an agricultural plant, 12 tonnes, in 3 weeks”. That's [how I present my own projects too](page:work).
 
 ## 4. A simple quote form with file upload
 
@@ -289,13 +289,13 @@ This is the most important part. Keep the quote form short and let people attach
 
 ## 5. Be findable
 
-Manufacturers rarely think about Google, yet buyers start there too: “laser cutting near me”, “steel fabrication”. If each main service has its own page with good copy, you can show up for many more of these searches. We cover this in more detail in our [article on Google Maps](post:maps).
+Manufacturers rarely think about Google, yet buyers start there too: “laser cutting near me”, “steel fabrication”. If each main service has its own page with good copy, you can show up for many more of these searches. I cover this in more detail in my [article on Google Maps](post:maps).
 
 ## 6. A second language if you export
 
 If you work with foreign clients, an English (or German) version is well worth it. Make sure it isn't machine-translated: inaccuracy in technical text costs trust.
 
-If you're a manufacturer thinking about a new website, [let's talk for 20 minutes, free](page:contact), and we'll show you what would bring you the most enquiries.`,
+If you're a manufacturer thinking about a new website, [let's talk for 20 minutes, free](page:contact), and I'll show you what would bring you the most enquiries.`,
     },
   },
   {
@@ -380,7 +380,7 @@ Connect your store to an online invoicing service so every order gets an invoice
 
 Nobody finds a new store on their own. You need a launch plan: Google Shopping ads, Facebook and Instagram, and product descriptions that can be found on Google. Start ads with a small budget and a trial month, then scale up based on the numbers.
 
-Planning an online store? See how we built the [Oz’s Chili store](case:oz), or [use the calculator](page:pricing) to see what yours would cost.`,
+Planning an online store? See how I built the [Oz’s Chili store](case:oz), or [use the calculator](page:pricing) to see what yours would cost.`,
     },
   },
 ];

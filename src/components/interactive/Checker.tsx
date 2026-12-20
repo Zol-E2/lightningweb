@@ -113,12 +113,12 @@ export default function Checker({ lang }: { lang: Lang }) {
       setError(
         code === "busy"
           ? L(
-              "A Google mérőszolgáltatása most túlterhelt. Próbáld újra egy perc múlva, vagy kérj ingyenes elemzést, és mi megnézzük helyetted.",
-              "Google’s measuring service is busy right now. Try again in a minute, or request a free analysis and we’ll check it for you.",
+              "A Google mérőszolgáltatása most túlterhelt. Próbáld újra egy perc múlva, vagy kérj ingyenes elemzést, és megnézem helyetted.",
+              "Google’s measuring service is busy right now. Try again in a minute, or request a free analysis and I’ll check it for you.",
             )
           : L(
-              "Ezt az oldalt most nem sikerült lemérni. Lehet, hogy nem elérhető, túl lassan válaszol, vagy letiltja az automatikus mérést (ilyen például a Facebook). Kérj ingyenes elemzést, és mi megnézzük helyetted.",
-              "We couldn’t measure this site. It may be offline, too slow to respond, or it blocks automated tests (Facebook does, for example). Request a free analysis and we’ll check it for you.",
+              "Ezt az oldalt most nem sikerült lemérni. Lehet, hogy nem elérhető, túl lassan válaszol, vagy letiltja az automatikus mérést (ilyen például a Facebook). Kérj ingyenes elemzést, és megnézem helyetted.",
+              "This site couldn’t be measured. It may be offline, too slow to respond, or it blocks automated tests (Facebook does, for example). Request a free analysis and I’ll check it for you.",
             ),
       );
     } finally {
@@ -226,8 +226,8 @@ export default function Checker({ lang }: { lang: Lang }) {
         )}
         <p>
           {L(
-            "Írd be a címét, és megmutatjuk, mennyire gyors, mennyire használható telefonon, és mennyire látja a Google.",
-            "Enter its address and we’ll show you how fast it is, how it works on phones, and how well Google sees it.",
+            "Írd be a címét, és megmutatom, mennyire gyors, mennyire használható telefonon, és mennyire látja a Google.",
+            "Enter its address and I’ll show you how fast it is, how it works on phones, and how well Google sees it.",
           )}
         </p>
         <form ref={form} className="chk-form" onSubmit={onSubmit} noValidate>

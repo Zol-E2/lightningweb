@@ -23,12 +23,12 @@ export default function PricingPage({ lang }: { lang: Lang }) {
           {hu ? (
             <p className="lead">
               Irányárak, hogy tudd, mire számíts. A pontos, fix árat egy
-              ingyenes beszélgetés után kapod, és ahhoz tartjuk magunkat.
+              ingyenes beszélgetés után kapod, és ahhoz tartom magam.
             </p>
           ) : (
             <p className="lead">
               Guide prices so you know what to expect. You get an exact, fixed
-              price after a free call, and we stick to it.
+              price after a free call, and I stick to it.
             </p>
           )}
         </div>
@@ -224,7 +224,7 @@ export default function PricingPage({ lang }: { lang: Lang }) {
             ) : (
               <span>
                 <b>Final prices, no VAT added.</b> 50% deposit, which also
-                covers the domain and hosting. Deadlines run from when we
+                covers the domain and hosting. Deadlines run from when I
                 receive your content.
               </span>
             )}
@@ -251,11 +251,11 @@ export default function PricingPage({ lang }: { lang: Lang }) {
             {hu ? (
               <p>
                 Válaszd ki, mire van szükséged, és azonnal látod az irányárat.
-                Az összesítést egy gombnyomással elküldheted nekünk.
+                Az összesítést egy gombnyomással elküldheted nekem.
               </p>
             ) : (
               <p>
-                Pick what you need and see a guide price instantly. Send us the
+                Pick what you need and see a guide price instantly. Send me the
                 summary with one click.
               </p>
             )}
@@ -512,13 +512,13 @@ export default function PricingPage({ lang }: { lang: Lang }) {
             {hu ? (
               <span>
                 <b>Éves előfizetésnél 2 hónap ingyen.</b> A hirdetésre szánt
-                összeget közvetlenül a Google-nek és a Meta-nak fizeted, mi csak
-                a kezelési díjat számlázzuk.
+                összeget közvetlenül a Google-nek és a Meta-nak fizeted, én csak
+                a kezelési díjat számlázom.
               </span>
             ) : (
               <span>
                 <b>Pay yearly and get 2 months free.</b> Your ad budget is paid
-                directly to Google and Meta; we only bill the management fee.
+                directly to Google and Meta; I only bill the management fee.
               </span>
             )}
           </div>

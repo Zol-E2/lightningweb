@@ -55,7 +55,7 @@ const TEXT: Record<
     en: {
       title: "Our work – projects",
       description:
-        "Live websites and online stores: TaskoGrill, Ruen Farm, Oz’s Chili and our own eNvolve app.",
+        "Live websites and online stores: TaskoGrill, Ruen Farm, Oz’s Chili and my own eNvolve app.",
     },
   },
   pricing: {
@@ -98,12 +98,12 @@ const TEXT: Record<
     hu: {
       title: "Kapcsolat – kérj ajánlatot",
       description:
-        "Írj nekünk vagy foglalj egy ingyenes 20 perces hívást. 24 órán belül válaszolunk.",
+        "Írj nekem, vagy foglalj egy ingyenes 20 perces hívást. 24 órán belül válaszolok.",
     },
     en: {
       title: "Contact – get a quote",
       description:
-        "Write to us or book a free 20-minute call. We reply within 24 hours.",
+        "Write to me or book a free 20-minute call. I reply within 24 hours.",
     },
   },
   privacy: {

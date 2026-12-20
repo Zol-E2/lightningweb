@@ -75,8 +75,8 @@ export default function PostPage({ lang, post }: { lang: Lang; post: Post }) {
           <div className="article-cta">
             <b>
               {hu
-                ? "Kérdésed van, vagy segítsünk megcsinálni?"
-                : "Questions, or want us to do it for you?"}
+                ? "Kérdésed van, vagy segítsek megcsinálni?"
+                : "Questions, or want me to do it for you?"}
             </b>
             <Link className="btn btn-volt" href={href(lang, "contact")}>
               {hu ? "Ingyenes konzultáció" : "Free consultation"}{" "}

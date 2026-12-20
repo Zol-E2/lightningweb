@@ -65,13 +65,13 @@ export default function LocalLandingPage({ p }: { p: LocalPage }) {
             ))}
           </div>
 
-          <h2 className="mid-h">Amit {p.adj} vállalkozásoknak készítünk:</h2>
+          <h2 className="mid-h">Amit {p.adj} vállalkozásoknak készítek:</h2>
           <div className="feats">
             <div className="feat">
               <b>Bemutatkozó weboldal</b>
               <span>
                 {formatFt(PRICE.base.starter[0])}-tól, {PRICE.base.starter[1]}{" "}
-                oldallal, a szövegeket is megírjuk.
+                oldallal, a szövegeket is megírom.
               </span>
             </div>
             <div className="feat">
@@ -97,8 +97,8 @@ export default function LocalLandingPage({ p }: { p: LocalPage }) {
             </div>
           </div>
           <p style={{ marginTop: "28px", color: "var(--mute)" }}>
-            Áfát nem számolunk fel, a végleges, fix árat egy ingyenes
-            beszélgetés után mondjuk meg. Részletek az{" "}
+            Áfát nem számolok fel, a végleges, fix árat egy ingyenes
+            beszélgetés után mondom meg. Részletek az{" "}
             <Link href={href("hu", "pricing")}>Árak</Link> oldalon.
           </p>
         </div>
@@ -135,16 +135,16 @@ export default function LocalLandingPage({ p }: { p: LocalPage }) {
                 hívja.
               </p>
               <p>
-                Mi olyan weboldalt és honlapot készítünk, ami pár másodperc
+                Olyan weboldalt és honlapot készítek, ami pár másodperc
                 alatt betölt, telefonon is kényelmes, és világosan elmondja, mit
                 kínálsz és hogyan érhetnek el. A Google-beállítást és a Google
                 Cégprofilt is elvégezzük, hogy a helyi keresésekben is
                 megtaláljanak.
               </p>
-              <h3>Ahol dolgozunk</h3>
+              <h3>Ahol dolgozom</h3>
               <p>
                 {p.near.join(", ")} és a környező települések, de online az
-                egész országban és külföldön is vállalunk munkát.
+                egész országban és külföldön is vállalok munkát.
               </p>
             </div>
           </div>

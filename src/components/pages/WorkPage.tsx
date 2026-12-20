@@ -12,11 +12,11 @@ export default function WorkPage({ lang }: { lang: Lang }) {
           </span>
           {hu ? (
             <h1>
-              Projektek, amikre <span className="it">büszkék</span> vagyunk.
+              Projektek, amikre <span className="it">büszke</span> vagyok.
             </h1>
           ) : (
             <h1>
-              Projects we&apos;re <span className="it">proud</span> of.
+              Projects I&apos;m <span className="it">proud</span> of.
             </h1>
           )}
           {hu ? (
@@ -26,7 +26,7 @@ export default function WorkPage({ lang }: { lang: Lang }) {
             </p>
           ) : (
             <p className="lead">
-              A manufacturer, a producer, a craft brand and our own app. All
+              A manufacturer, a producer, a craft brand and my own app. All
               live, working sites: click any of them for the details.
             </p>
           )}

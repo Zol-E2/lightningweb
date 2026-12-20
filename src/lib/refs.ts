@@ -207,7 +207,7 @@ export const REF = {
       fact: "Szabolcsi méz angol nyelvű oldallal, a brit Amazon vásárlóinak",
       h1: "Ruen Farm: szabolcsi méz *a brit piacon*.",
       meta: "Angol nyelvű márkaoldal egy szabolcsi méztermelőnek, aki az Amazon UK-n árul. Termékbemutatók, nagykereskedelmi és saját márkás aloldalak.",
-      lead: "Családi méztermelő, amely nyers, hőkezeletlen mézet árul az Egyesült Királyságban, főként az Amazon UK-n. Angol nyelvű márkaoldalt építettünk, ami elmeséli a történetet, és egyenesen a termékhez vezeti a vásárlót.",
+      lead: "Családi méztermelő, amely nyers, hőkezeletlen mézet árul az Egyesült Királyságban, főként az Amazon UK-n. Angol nyelvű márkaoldalt építettem, ami elmeséli a történetet, és egyenesen a termékhez vezeti a vásárlót.",
       csr: [
         [
           "Kihívás",
@@ -249,12 +249,12 @@ export const REF = {
       fact: "Hungarian honey with an English site for UK Amazon shoppers",
       h1: "Ruen Farm: Hungarian honey *in the UK*.",
       meta: "English brand site for a Hungarian honey producer selling on Amazon UK, with product stories, wholesale and private label pages.",
-      lead: "A family honey producer selling raw, unpasteurised honey in the United Kingdom, mainly on Amazon UK. We built an English brand site that tells the story and takes shoppers straight to the product.",
+      lead: "A family honey producer selling raw, unpasteurised honey in the United Kingdom, mainly on Amazon UK. I built an English brand site that tells the story and takes shoppers straight to the product.",
       csr: [
         [
           "Challenge",
           "Unknown brand, foreign buyers",
-          "A British shopper doesn’t know Szabolcs honey. We had to build trust: where it comes from, what makes it different, and why it’s worth paying more.",
+          "A British shopper doesn’t know Szabolcs honey. I had to build trust: where it comes from, what makes it different, and why it’s worth paying more.",
         ],
         [
           "Solution",
@@ -315,7 +315,7 @@ export const REF = {
       fact: "Kézműves chiliszószok webshopja, karakteres márkával",
       h1: "Oz’s Chili: a tűz, ami *ízzé válik*.",
       meta: "Karakteres webshop egy kézműves chiliszósz-manufaktúrának: kategóriák, chilifajták csípősség szerint és online bankkártyás fizetés.",
-      lead: "Kis szériás chili- és BBQ-szósz manufaktúra. Olyan webshopot építettünk, ami ugyanolyan karakteres, mint a termékek: a vásárló csípősség szerint választ, és megismeri, kik és hogyan készítik a szószokat.",
+      lead: "Kis szériás chili- és BBQ-szósz manufaktúra. Olyan webshopot építettem, ami ugyanolyan karakteres, mint a termékek: a vásárló csípősség szerint választ, és megismeri, kik és hogyan készítik a szószokat.",
       csr: [
         [
           "Kihívás",
@@ -357,7 +357,7 @@ export const REF = {
       fact: "Online store for craft chili sauces with a bold brand",
       h1: "Oz’s Chili: fire that *becomes flavour*.",
       meta: "A bold online store for a craft chili sauce maker, with clear categories, chili varieties by heat and online card payments.",
-      lead: "A small-batch chili and BBQ sauce workshop. We built a store as bold as the products: shoppers choose by heat level and get to know who makes the sauces and how.",
+      lead: "A small-batch chili and BBQ sauce workshop. I built a store as bold as the products: shoppers choose by heat level and get to know who makes the sauces and how.",
       csr: [
         [
           "Challenge",
@@ -423,7 +423,7 @@ export const REF = {
       fact: "Hangalapú AI tanulóalkalmazás tanulási nehézséggel élő gyerekeknek",
       h1: "eNvolve: AI tanulóapp, *Next.js-ben*.",
       meta: "Saját fejlesztésű, hangalapú AI tanulóapp autizmussal, ADHD-val vagy diszlexiával élő gyerekeknek. Next.js-ben készült, magyarul és angolul.",
-      lead: "Saját fejlesztésű, hangalapú tanulóalkalmazás autizmussal, ADHD-val vagy diszlexiával élő gyerekeknek. Ugyanazzal a technológiával készült, amivel az egyedi, villámgyors weboldalakat is építjük.",
+      lead: "Saját fejlesztésű, hangalapú tanulóalkalmazás autizmussal, ADHD-val vagy diszlexiával élő gyerekeknek. Ugyanazzal a technológiával készült, amivel az egyedi, villámgyors weboldalakat is építem.",
       csr: [
         [
           "Kihívás",
@@ -438,7 +438,7 @@ export const REF = {
         [
           "Eredmény",
           "Bizonyíték, mire képes a Next.js",
-          "Ha egy ilyen összetett alkalmazás gyorsan és biztonságosan fut, akkor egy céges weboldal vagy webshop is fog. Ezt a tudást visszük bele minden egyedi projektbe.",
+          "Ha egy ilyen összetett alkalmazás gyorsan és biztonságosan fut, akkor egy céges weboldal vagy webshop is fog. Ezt a tudást viszem bele minden egyedi projektbe.",
         ],
       ],
       feats: [
@@ -465,7 +465,7 @@ export const REF = {
       fact: "Voice-first AI learning app for children with learning difficulties",
       h1: "eNvolve: an AI learning app, *built in Next.js*.",
       meta: "A voice-first AI learning app for children with autism, ADHD or dyslexia, built in Next.js, in Hungarian and English.",
-      lead: "Our own voice-first learning app for children with autism, ADHD or dyslexia. It’s built with the same technology we use for custom, lightning-fast websites.",
+      lead: "My own voice-first learning app for children with autism, ADHD or dyslexia. It’s built with the same technology I use for custom, lightning-fast websites.",
       csr: [
         [
           "Challenge",
@@ -480,7 +480,7 @@ export const REF = {
         [
           "Result",
           "Proof of what Next.js can do",
-          "If an app this complex runs fast and securely, so will a company website or store. We bring this know-how to every custom project.",
+          "If an app this complex runs fast and securely, so will a company website or store. I bring this know-how to every custom project.",
         ],
       ],
       feats: [

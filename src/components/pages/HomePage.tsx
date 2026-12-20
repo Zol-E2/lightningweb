@@ -141,7 +141,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
             <span className="status mono">
               <i />
               {hu ? (
-                <span>Új projekteket vállalunk</span>
+                <span>Új projekteket vállalok</span>
               ) : (
                 <span>Taking on new projects</span>
               )}
@@ -157,14 +157,14 @@ export default function HomePage({ lang }: { lang: Lang }) {
             )}
             {hu ? (
               <p className="lead">
-                Legyen virágboltod, gyártó céged vagy üzleted: elkészítjük a
-                weboldalad, és elérjük, hogy{" "}
+                Legyen virágboltod, gyártó céged vagy üzleted: elkészítem a
+                weboldalad, és elérem, hogy{" "}
                 <b>megtaláljanak a Google-ön és a közösségi médiában</b>.
                 Gyorsan, precízen, érthetően.
               </p>
             ) : (
               <p className="lead">
-                Whether you run a flower shop, a factory or a store: we build
+                Whether you run a flower shop, a factory or a store: I build
                 your website and make sure{" "}
                 <b>people find you on Google and social media</b>. Fast,
                 precise, in plain language.
@@ -181,9 +181,9 @@ export default function HomePage({ lang }: { lang: Lang }) {
               </Link>
               <Link className="btn btn-line" href={href(lang, "work")}>
                 {hu ? (
-                  <span>Nézd meg a munkáinkat</span>
+                  <span>Nézd meg a munkáimat</span>
                 ) : (
-                  <span>See our work</span>
+                  <span>See my work</span>
                 )}
               </Link>
             </div>
@@ -203,9 +203,9 @@ export default function HomePage({ lang }: { lang: Lang }) {
                 </b>
                 <br />
                 {hu ? (
-                  <span>gyártók, termelők és webshopok bíznak bennünk</span>
+                  <span>gyártók, termelők és webshopok bíznak bennem</span>
                 ) : (
-                  <span>manufacturers, producers and stores trust us</span>
+                  <span>manufacturers, producers and stores trust me</span>
                 )}
               </span>
             </Link>
@@ -216,7 +216,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
       <div className="logos ink">
         <div className="wrap">
           <span className="mono" style={{ color: "var(--mute-d)" }}>
-            {hu ? <span>Akik már ránk bízták</span> : <span>Trusted by</span>}
+            {hu ? <span>Akik már rám bízták</span> : <span>Trusted by</span>}
           </span>
           <div className="logo-row">
             <Link href={caseHref(lang, "tasko")}>
@@ -254,7 +254,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
           <div className="sec-head">
             <div style={{ display: "grid", gap: "20px" }}>
               <span className="label mono">
-                {hu ? <span>Mit kapsz tőlünk</span> : <span>What you get</span>}
+                {hu ? <span>Mit kapsz tőlem</span> : <span>What you get</span>}
               </span>
               {hu ? (
                 <h2>
@@ -271,12 +271,12 @@ export default function HomePage({ lang }: { lang: Lang }) {
             {hu ? (
               <p>
                 Nem kell értened a technikához. Elmondod, mivel foglalkozol, a
-                többit mi intézzük, és mindig érthetően elmondjuk, mi történik.
+                többit én intézem, és mindig érthetően elmondom, mi történik.
               </p>
             ) : (
               <p>
-                You don&apos;t need to understand the tech. Tell us what you do;
-                we handle the rest and always explain it in plain words.
+                You don&apos;t need to understand the tech. Tell me what you do;
+                I handle the rest and always explain it in plain words.
               </p>
             )}
           </div>
@@ -491,9 +491,9 @@ export default function HomePage({ lang }: { lang: Lang }) {
               <span className="go">→</span>
               <div className="tt">
                 {hu ? (
-                  <h3>Mi vigyázunk az oldaladra</h3>
+                  <h3>Vigyázok az oldaladra</h3>
                 ) : (
-                  <h3>We look after your site</h3>
+                  <h3>I look after your site</h3>
                 )}
                 {hu ? (
                   <p>
@@ -565,13 +565,13 @@ export default function HomePage({ lang }: { lang: Lang }) {
             {hu ? (
               <p>
                 Ha egy oldal lassan tölt be, a látogató visszalép, és a
-                konkurenciánál köt ki. Mi a legmodernebb technológiával építünk,
+                konkurenciánál köt ki. A legmodernebb technológiával építek,
                 hogy az oldalad azonnal megjelenjen.
               </p>
             ) : (
               <p>
                 If a page loads slowly, visitors go back and end up with a
-                competitor. We build with the latest technology so your site
+                competitor. I build with the latest technology so your site
                 appears instantly.
               </p>
             )}
@@ -665,9 +665,9 @@ export default function HomePage({ lang }: { lang: Lang }) {
             <div style={{ display: "grid", gap: "20px" }}>
               <span className="label mono">
                 {hu ? (
-                  <span>Kinek dolgozunk</span>
+                  <span>Kinek dolgozom</span>
                 ) : (
-                  <span>Who we work for</span>
+                  <span>Who I work for</span>
                 )}
               </span>
               {hu ? (
@@ -822,7 +822,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
           <div className="sec-head">
             <div style={{ display: "grid", gap: "20px" }}>
               <span className="label mono">
-                {hu ? <span>Így dolgozunk</span> : <span>How it works</span>}
+                {hu ? <span>Így dolgozom</span> : <span>How it works</span>}
               </span>
               {hu ? (
                 <h2>
@@ -836,12 +836,12 @@ export default function HomePage({ lang }: { lang: Lang }) {
             </div>
             {hu ? (
               <p>
-                Elmondod, mit szeretnél, és jóváhagyod a tervet. Minden mást mi
-                csinálunk, fix határidőre.
+                Elmondod, mit szeretnél, és jóváhagyod a tervet. Minden mást én
+                csinálok, fix határidőre.
               </p>
             ) : (
               <p>
-                Tell us what you want and approve the design. We do everything
+                Tell me what you want and approve the design. I do everything
                 else, on a fixed deadline.
               </p>
             )}
@@ -860,7 +860,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
                 </p>
               ) : (
                 <p>
-                  On a free call you tell us what you do and what you want to
+                  On a free call you tell me what you do and what you want to
                   achieve.
                 </p>
               )}
@@ -873,13 +873,13 @@ export default function HomePage({ lang }: { lang: Lang }) {
                 <b>2</b>
                 {hu ? <span>1. hét</span> : <span>Week 1</span>}
               </div>
-              {hu ? <h3>Megtervezzük</h3> : <h3>We design</h3>}
+              {hu ? <h3>Megtervezem</h3> : <h3>I design</h3>}
               {hu ? (
                 <p>
-                  Elkészítjük az oldal látványtervét, a szövegeket is mi írjuk.
+                  Elkészítem az oldal látványtervét, a szövegeket is én írom.
                 </p>
               ) : (
-                <p>We create the design and write the copy for you.</p>
+                <p>I create the design and write the copy for you.</p>
               )}
               <span className="who">LightningWeb</span>
             </div>
@@ -891,12 +891,12 @@ export default function HomePage({ lang }: { lang: Lang }) {
               {hu ? <h3>Jóváhagyod</h3> : <h3>You approve</h3>}
               {hu ? (
                 <p>
-                  Megnézed, kéred a módosításokat, mi pedig finomítjuk, amíg
+                  Megnézed, kéred a módosításokat, én pedig finomítom, amíg
                   tökéletes nem lesz.
                 </p>
               ) : (
                 <p>
-                  You review, ask for changes, and we refine until it&apos;s
+                  You review, ask for changes, and I refine until it&apos;s
                   right.
                 </p>
               )}
@@ -909,15 +909,15 @@ export default function HomePage({ lang }: { lang: Lang }) {
                 <b>4</b>
                 {hu ? <span>2–3. hét</span> : <span>Weeks 2–3</span>}
               </div>
-              {hu ? <h3>Élesítjük</h3> : <h3>We launch</h3>}
+              {hu ? <h3>Élesítem</h3> : <h3>I launch</h3>}
               {hu ? (
                 <p>
-                  Megépítjük, beállítjuk a Google-t, és az oldal elindul. Utána
-                  is melletted vagyunk.
+                  Megépítem, beállítom a Google-t, és az oldal elindul. Utána
+                  is melletted vagyok.
                 </p>
               ) : (
                 <p>
-                  We build it, set up Google, and go live. We stay with you
+                  I build it, set up Google, and go live. I stay with you
                   afterwards.
                 </p>
               )}
@@ -962,15 +962,15 @@ export default function HomePage({ lang }: { lang: Lang }) {
           <div className="sec-head">
             <div style={{ display: "grid", gap: "20px" }}>
               <span className="label mono">
-                {hu ? <span>Amit garantálunk</span> : <span>Our promises</span>}
+                {hu ? <span>Amit garantálok</span> : <span>My promises</span>}
               </span>
               {hu ? (
                 <h2>
-                  Nyugodtan <span className="it acc">ránk bízhatod</span>.
+                  Nyugodtan <span className="it acc">rám bízhatod</span>.
                 </h2>
               ) : (
                 <h2>
-                  You can <span className="it acc">rely on us</span>.
+                  You can <span className="it acc">rely on me</span>.
                 </h2>
               )}
             </div>
@@ -991,8 +991,8 @@ export default function HomePage({ lang }: { lang: Lang }) {
               {hu ? <b>Fix ár</b> : <b>Fixed price</b>}
               {hu ? (
                 <span>
-                  Amit az ajánlatban leírtunk, annyit fizetsz. Plusz kérésre
-                  előre jóváhagyott ajánlatot adunk.
+                  Amit az ajánlatban leírtam, annyit fizetsz. Plusz kérésre
+                  előre jóváhagyott ajánlatot adok.
                 </span>
               ) : (
                 <span>
@@ -1021,7 +1021,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
                 </span>
               ) : (
                 <span>
-                  Start 3 weeks, Business 4, Webshop 6, from when we get your
+                  Start 3 weeks, Business 4, Webshop 6, from when I get your
                   content.
                 </span>
               )}
@@ -1042,11 +1042,11 @@ export default function HomePage({ lang }: { lang: Lang }) {
               {hu ? (
                 <span>
                   Teljes admin hozzáférés, a domain a te nevedre kerül. Semmit
-                  nem tartunk vissza.
+                  nem tartok vissza.
                 </span>
               ) : (
                 <span>
-                  Full admin access, the domain is in your name. We never hold
+                  Full admin access, the domain is in your name. I never hold
                   anything back.
                 </span>
               )}
@@ -1070,11 +1070,11 @@ export default function HomePage({ lang }: { lang: Lang }) {
               {hu ? (
                 <span>
                   Ha átadás után valami nem úgy működik, ahogy megbeszéltük,
-                  ingyen javítjuk.
+                  ingyen javítom.
                 </span>
               ) : (
                 <span>
-                  If something doesn’t work as agreed after launch, we fix it
+                  If something doesn’t work as agreed after launch, I fix it
                   free.
                 </span>
               )}
@@ -1095,13 +1095,13 @@ export default function HomePage({ lang }: { lang: Lang }) {
               {hu ? (
                 <span>
                   Ha az első design két javítási kör után sem tetszik,
-                  visszaadjuk az előleget (a domain és a tárhely díja
+                  visszaadom az előleget (a domain és a tárhely díja
                   kivételével).
                 </span>
               ) : (
                 <span>
                   If you don’t like the first design after two rounds of
-                  changes, we refund the deposit (minus domain and hosting).
+                  changes, I refund the deposit (minus domain and hosting).
                 </span>
               )}
             </div>
@@ -1171,21 +1171,21 @@ export default function HomePage({ lang }: { lang: Lang }) {
                   A LightningWeb helyi vállalkozásoknak, kisvállalkozásoknak és
                   webshopoknak készít weboldalt. Legyen szó gyártó cégről,
                   kereskedésről, virágboltról, étteremről vagy szolgáltatóról,
-                  olyan oldalt építünk, ami érthetően bemutatja, mit kínálsz, és
+                  olyan oldalt építek, ami érthetően bemutatja, mit kínálsz, és
                   amiből érdeklődő, hívás vagy vásárlás lesz.
                 </p>
                 <h3>Gyors és biztonságos weboldalak</h3>
                 <p>
-                  Egyedi weboldalainkat modern technológiával (Next.js) építjük,
+                  Az egyedi weboldalakat modern technológiával (Next.js) építem,
                   ezért gyorsabbak és biztonságosabbak a hagyományos
                   megoldásoknál. Ha egyszerűbb, könnyen szerkeszthető oldalra
-                  van szükséged, WordPress alapon is dolgozunk.
+                  van szükséged, WordPress alapon is dolgozom.
                 </p>
                 <h3>Hogy meg is találjanak</h3>
                 <p>
                   A jó weboldal csak az első lépés. Keresőoptimalizálással
                   (SEO), Google Cégprofillal, Google és Facebook hirdetésekkel,
-                  valamint közösségi média kezeléssel segítünk, hogy a
+                  valamint közösségi média kezeléssel segítek, hogy a
                   környékeden keresők könnyebben rád találjanak.
                 </p>
               </div>
@@ -1194,22 +1194,22 @@ export default function HomePage({ lang }: { lang: Lang }) {
                 <p>
                   LightningWeb builds websites for local businesses, small
                   companies and online stores. Whether you run a manufacturing
-                  company, a shop, a florist, a restaurant or a service, we
+                  company, a shop, a florist, a restaurant or a service, I
                   build a site that clearly explains what you offer and turns
                   visitors into enquiries, calls and sales.
                 </p>
                 <h3>Fast, secure websites</h3>
                 <p>
-                  We build custom sites with modern technology (Next.js), so
+                  I build custom sites with modern technology (Next.js), so
                   they&apos;re faster and more secure than traditional setups.
-                  If you need a simpler, easy-to-edit site, we also work with
+                  If you need a simpler, easy-to-edit site, I also work with
                   WordPress.
                 </p>
                 <h3>So people actually find you</h3>
                 <p>
                   A good website is just the first step. With SEO, Google
                   Business Profile, Google and Facebook ads and social media
-                  management, we help local searchers find you more easily.
+                  management, I help local searchers find you more easily.
                 </p>
               </div>
             )}
@@ -1228,13 +1228,13 @@ export default function HomePage({ lang }: { lang: Lang }) {
                   Egy bemutatkozó oldal 290 000 Ft-tól, egy céges oldal 490 000
                   Ft-tól, egy webshop 590 000 Ft-tól indul. Az árak véglegesek,
                   áfa nem kerül rájuk. A pontos, fix árat egy ingyenes
-                  beszélgetés után mondjuk meg, rejtett költségek nélkül.
+                  beszélgetés után mondom meg, rejtett költségek nélkül.
                 </p>
               ) : (
                 <p>
                   A starter site begins at 290,000 HUF, a business site at
                   490,000 HUF and an online store at 590,000 HUF. Prices are
-                  final, with no VAT added. We give an exact, fixed price after
+                  final, with no VAT added. I give an exact, fixed price after
                   a free call, with no hidden costs.
                 </p>
               )}
@@ -1249,12 +1249,12 @@ export default function HomePage({ lang }: { lang: Lang }) {
               </summary>
               {hu ? (
                 <p>
-                  Nem. Elég, ha elmondod, mivel foglalkozol. A szövegeket mi
-                  írjuk meg úgy, hogy a vevőid és a Google is értse.
+                  Nem. Elég, ha elmondod, mivel foglalkozol. A szövegeket én
+                  írom meg úgy, hogy a vevőid és a Google is értse.
                 </p>
               ) : (
                 <p>
-                  No. Just tell us what you do. We write the copy so both
+                  No. Just tell me what you do. I write the copy so both
                   customers and Google understand it.
                 </p>
               )}
@@ -1271,12 +1271,12 @@ export default function HomePage({ lang }: { lang: Lang }) {
                 <p>
                   Igen. Kapsz egy egyszerű felületet, ahol a szövegeket,
                   képeket, árakat magad is átírhatod. Ha nem szeretnéd,
-                  megcsináljuk helyetted.
+                  megcsinálom helyetted.
                 </p>
               ) : (
                 <p>
                   Yes. You get a simple panel to change text, images and prices.
-                  If you&apos;d rather not, we&apos;ll do it for you.
+                  If you&apos;d rather not, I&apos;ll do it for you.
                 </p>
               )}
             </details>

@@ -67,7 +67,7 @@ export default function CaseStudyPage({ lang, k }: { lang: Lang; k: RefKey }) {
               <b>{d.ind}</b>
             </div>
             <div>
-              <span>{hu ? "Amit csináltunk" : "What we did"}</span>
+              <span>{hu ? "Amit csináltam" : "What I did"}</span>
               <b>{d.svc}</b>
             </div>
             <div>

@@ -192,15 +192,15 @@ function confirmation(lang: "hu" | "en", name: string) {
     : `Hi${safe ? ` ${safe}` : ""},`;
   const lines = hu
     ? [
-        "Köszönjük az üzenetedet, megkaptuk!",
-        "24 órán belül, általában sokkal hamarabb felvesszük veled a kapcsolatot.",
-        `Ha sürgős, hívj minket bátran: ${CONTACT.phone}`,
+        "Köszönöm az üzenetedet, megkaptam!",
+        "24 órán belül, általában sokkal hamarabb felveszem veled a kapcsolatot.",
+        `Ha sürgős, hívj bátran: ${CONTACT.phone}`,
         `Ha szeretnél, foglalhatsz egy ingyenes konzultációt is: https://cal.com/${CONTACT.booking}`,
       ]
     : [
-        "Thanks for your message, we’ve received it!",
-        "We’ll get back to you within 24 hours, usually much sooner.",
-        `If it’s urgent, feel free to call us: ${CONTACT.phone}`,
+        "Thanks for your message, I’ve received it!",
+        "I’ll get back to you within 24 hours, usually much sooner.",
+        `If it’s urgent, feel free to call me: ${CONTACT.phone}`,
         `You can also book a free consultation: https://cal.com/${CONTACT.booking}`,
       ];
   const sign = hu
@@ -216,8 +216,8 @@ function confirmation(lang: "hu" | "en", name: string) {
     `<p>${esc(sign).replace("\n", "<br>")}<br><a href="https://lightningweb.hu">lightningweb.hu</a></p></div>`;
   return {
     subject: hu
-      ? "Megkaptuk az üzenetedet – LightningWeb"
-      : "We’ve received your message – LightningWeb",
+      ? "Megkaptam az üzenetedet – LightningWeb"
+      : "I’ve received your message – LightningWeb",
     text,
     html,
   };

@@ -47,8 +47,8 @@ export default function Shell({
           )}
           <p>
             {hu
-              ? "Egy 20 perces ingyenes beszélgetés, és megmutatjuk, hogyan hozhat több vevőt a weboldalad."
-              : "One free 20-minute call and we’ll show you how your website can bring more customers."}
+              ? "Egy 20 perces ingyenes beszélgetés, és megmutatom, hogyan hozhat több vevőt a weboldalad."
+              : "One free 20-minute call and I’ll show you how your website can bring more customers."}
           </p>
           <Link className="btn btn-volt" href={href(lang, "contact")}>
             {hu ? "Ingyenes konzultáció" : "Free consultation"}{" "}
