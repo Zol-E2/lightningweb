@@ -21,15 +21,6 @@
   color: var(--fg);
   font-weight: 600;
 }
-.sub-h {
-  font-size: 22px;
-  letter-spacing: -0.02em;
-  margin: 8px 0 18px;
-  font-weight: 500;
-}
-.sub-h ~ .sub-h {
-  margin-top: 48px;
-}
 .plan.pop {
   border: 2px solid var(--ink);
   padding: 29px 25px;

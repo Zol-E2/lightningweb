@@ -10,70 +10,19 @@ a.ind {
   gap: 6px;
   align-items: center;
 }
-.ind-hero {
-  display: grid;
-  gap: 44px;
-}
-@media (min-width: 1000px) {
-  .ind-hero {
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-  }
-}
-.ind-hero > div:first-child {
-  display: grid;
-  gap: 24px;
-}
-.ind-mock {
-  position: relative;
-  aspect-ratio: 16/11;
-  max-width: 100%;
-}
-.ind-mock .browser,
 .case-hero-mock .browser {
   top: 0;
   width: 100%;
   height: 100%;
 }
-.ind-mock .phone {
-  width: 24%;
-  right: -2%;
-  bottom: -6%;
-}
-.pains,
 .feats {
   display: grid;
   gap: 14px;
 }
 @media (min-width: 800px) {
-  .pains {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
   .feats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
-.pain {
-  border-radius: 20px;
-  padding: 22px;
-  border: 1px solid var(--line);
-  background: var(--card);
-  display: grid;
-  grid-template-columns: 30px 1fr;
-  gap: 14px;
-  font-size: 16px;
-  align-items: start;
-}
-.pain::before {
-  content: "✕";
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--bad-tint);
-  color: var(--bad-deep);
-  font-size: 13px;
 }
 .feat {
   border-radius: 20px;
@@ -109,28 +58,4 @@ a.ind {
 .mid-h {
   margin: clamp(56px, 7vw, 96px) 0 28px;
   font-size: clamp(30px, 3.6vw, 48px);
-}
-.ind-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.ind-links a {
-  display: inline-flex;
-  gap: 8px;
-  align-items: center;
-  padding: 10px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--ink-line);
-  text-decoration: none;
-  font-size: 14px;
-  transition: border-color 0.2s;
-}
-.ind-links a svg {
-  width: 16px;
-  height: 16px;
-  color: var(--volt);
-}
-.ind-links a:hover {
-  border-color: var(--volt);
 }

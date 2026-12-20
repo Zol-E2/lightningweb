@@ -84,11 +84,6 @@
   margin-top: auto;
   justify-content: center;
 }
-.fineprint {
-  margin-top: 24px;
-  color: var(--mute);
-  font-size: 13px;
-}
 .founder {
   display: grid;
   gap: 40px;

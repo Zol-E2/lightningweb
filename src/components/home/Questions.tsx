@@ -187,63 +187,63 @@ export default function Questions({ lang }: { lang: Lang }) {
               <span className="closed">{hu ? "Bővebben" : "Read more"}</span>
               <span className="opened">{hu ? "Kevesebb" : "Show less"}</span>
             </summary>
-          {hu ? (
-            <div className="topics">
-              <div className="topic">
-                <Icon id="i-bolt" />
-                <div>
-                  <h3>Gyors és biztonságos weboldalak</h3>
-                  <p>
-                    Az egyedi weboldalakat modern technológiával (Next.js) építem,
-                    ezért gyorsabbak és biztonságosabbak a hagyományos
-                    megoldásoknál. Ha egyszerűbb, könnyen szerkeszthető oldalra van
-                    szükséged, WordPress alapon is dolgozom.
-                  </p>
+            {hu ? (
+              <div className="topics">
+                <div className="topic">
+                  <Icon id="i-bolt" />
+                  <div>
+                    <h3>Gyors és biztonságos weboldalak</h3>
+                    <p>
+                      Az egyedi weboldalakat modern technológiával (Next.js) építem,
+                      ezért gyorsabbak és biztonságosabbak a hagyományos
+                      megoldásoknál. Ha egyszerűbb, könnyen szerkeszthető oldalra van
+                      szükséged, WordPress alapon is dolgozom.
+                    </p>
+                  </div>
+                </div>
+                <div className="topic">
+                  <Icon id="i-search" />
+                  <div>
+                    <h3>Hogy meg is találjanak</h3>
+                    <p>
+                      A jó weboldal csak az első lépés.{" "}
+                      <Link href={`${services}#seo`}>Keresőoptimalizálással (SEO)</Link>,{" "}
+                      <Link href={`${services}#seo`}>Google Cégprofillal</Link>, Google és
+                      Facebook hirdetésekkel, valamint közösségi média kezeléssel
+                      segítek, hogy a környékeden keresők könnyebben rád találjanak.
+                    </p>
+                  </div>
                 </div>
               </div>
-              <div className="topic">
-                <Icon id="i-search" />
-                <div>
-                  <h3>Hogy meg is találjanak</h3>
-                  <p>
-                    A jó weboldal csak az első lépés.{" "}
-                    <Link href={`${services}#seo`}>Keresőoptimalizálással (SEO)</Link>,{" "}
-                    <Link href={`${services}#seo`}>Google Cégprofillal</Link>, Google és
-                    Facebook hirdetésekkel, valamint közösségi média kezeléssel
-                    segítek, hogy a környékeden keresők könnyebben rád találjanak.
-                  </p>
+            ) : (
+              <div className="topics">
+                <div className="topic">
+                  <Icon id="i-bolt" />
+                  <div>
+                    <h3>Fast, secure websites</h3>
+                    <p>
+                      I build custom sites with modern technology (Next.js), so
+                      they&apos;re faster and more secure than traditional setups. If
+                      you need a simpler, easy-to-edit site, I also work with
+                      WordPress.
+                    </p>
+                  </div>
+                </div>
+                <div className="topic">
+                  <Icon id="i-search" />
+                  <div>
+                    <h3>So people actually find you</h3>
+                    <p>
+                      A good website is just the first step. With{" "}
+                      <Link href={`${services}#seo`}>SEO</Link>,{" "}
+                      <Link href={`${services}#seo`}>Google Business Profile</Link>, Google and
+                      Facebook ads and social media management, I help local searchers
+                      find you more easily.
+                    </p>
+                  </div>
                 </div>
               </div>
-            </div>
-          ) : (
-            <div className="topics">
-              <div className="topic">
-                <Icon id="i-bolt" />
-                <div>
-                  <h3>Fast, secure websites</h3>
-                  <p>
-                    I build custom sites with modern technology (Next.js), so
-                    they&apos;re faster and more secure than traditional setups. If
-                    you need a simpler, easy-to-edit site, I also work with
-                    WordPress.
-                  </p>
-                </div>
-              </div>
-              <div className="topic">
-                <Icon id="i-search" />
-                <div>
-                  <h3>So people actually find you</h3>
-                  <p>
-                    A good website is just the first step. With{" "}
-                    <Link href={`${services}#seo`}>SEO</Link>,{" "}
-                    <Link href={`${services}#seo`}>Google Business Profile</Link>, Google and
-                    Facebook ads and social media management, I help local searchers
-                    find you more easily.
-                  </p>
-                </div>
-              </div>
-            </div>
-          )}
+            )}
           </details>
         </div>
       </div>
