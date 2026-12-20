@@ -208,7 +208,8 @@ export default function ContactForm({ lang }: { lang: Lang }) {
         <input type="checkbox" name="consent" value="1" />
         <span>
           {L("Elfogadom az ", "I accept the ")}
-          <Link href={href(lang, "privacy")}>
+          {/* in a new tab, so the filled-in form isn't lost */}
+          <Link href={href(lang, "privacy")} target="_blank">
             {L("Adatkezelési tájékoztatót", "Privacy Policy")}
           </Link>
           .
