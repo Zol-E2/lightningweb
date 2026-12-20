@@ -2930,8 +2930,16 @@ footer {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
 }
+/* "Használhatóság" does not fit in four columns on a phone */
+@media (max-width: 480px) {
+  .gauges {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 10px;
+  }
+}
 .gauge {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: 8px;
   text-align: center;
