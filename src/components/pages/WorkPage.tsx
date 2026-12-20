@@ -31,6 +31,7 @@ export default function WorkPage({ lang }: { lang: Lang }) {
       </section>
       <section className="sec ink" style={{ paddingTop: "8px" }}>
         <div className="wrap">
+          <h2 className="sr-only">{hu ? "Referenciák" : "Projects"}</h2>
           <WorkCases lang={lang} />
         </div>
       </section>

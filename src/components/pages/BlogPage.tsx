@@ -42,6 +42,7 @@ export default function BlogPage({ lang }: { lang: Lang }) {
         </div>
       </section>
       <section className="sec paper">
+        <h2 className="sr-only">{hu ? "Cikkek" : "Articles"}</h2>
         <div className="wrap posts">
           {POSTS.map((p) => (
             <PostCard key={p.key} lang={lang} post={p} />
