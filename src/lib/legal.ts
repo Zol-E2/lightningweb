@@ -5,7 +5,7 @@ import type { Lang } from "@/lib/i18n";
  * as the blog (see ArticleBody). Keep the "updated" date current when editing.
  * Recommended: have a lawyer review before relying on them.
  */
-export const LEGAL_UPDATED = "2026-11-13";
+export const LEGAL_UPDATED = "2026-12-20";
 
 export const PRIVACY: Record<Lang, string> = {
   hu: `## 1. Ki kezeli az adataidat?
@@ -238,7 +238,7 @@ A személyes adatok kezeléséről az [adatkezelési tájékoztató](page:privac
 
 ## 11. Panaszkezelés és jogviták
 
-Kérdéseddel, panaszoddal írj az info@lightningweb.hu címre, 15 napon belül válaszolunk. A felek a vitás kérdéseket elsősorban egyeztetéssel rendezik. Fogyasztó a lakóhelye szerinti békéltető testülethez is fordulhat (Szabolcs-Szatmár-Bereg megyében: Szabolcs-Szatmár-Bereg Megyei Békéltető Testület, 4400 Nyíregyháza, Széchenyi u. 2.). A szerződésre a magyar jog irányadó.`,
+Kérdéseddel, panaszoddal írj az info@lightningweb.hu címre. Írásbeli panaszodra 30 napon belül írásban, érdemben válaszolunk. A felek a vitás kérdéseket elsősorban egyeztetéssel rendezik. Fogyasztó a lakóhelye szerinti békéltető testülethez is fordulhat (Szabolcs-Szatmár-Bereg megyében: Szabolcs-Szatmár-Bereg Megyei Békéltető Testület, 4400 Nyíregyháza, Széchenyi u. 2.). A szerződésre a magyar jog irányadó.`,
 
   en: `## 1. The provider
 
@@ -296,5 +296,5 @@ Personal data is handled as described in our [privacy policy](page:privacy).
 
 ## 11. Complaints and disputes
 
-Send questions or complaints to info@lightningweb.hu; we reply within 15 days. The parties will first try to settle disputes by agreement. Consumers may also turn to the conciliation board of their place of residence. Hungarian law governs the contract.`,
+Send questions or complaints to info@lightningweb.hu. We reply to written complaints in writing within 30 days. The parties will first try to settle disputes by agreement. Consumers may also turn to the conciliation board of their place of residence. Hungarian law governs the contract.`,
 };

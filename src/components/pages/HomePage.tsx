@@ -1271,12 +1271,14 @@ export default function HomePage({ lang }: { lang: Lang }) {
                 <p>
                   Igen. Kapsz egy egyszerű felületet, ahol a szövegeket,
                   képeket, árakat magad is átírhatod. Ha nem szeretnéd,
-                  megcsinálom helyetted.
+                  megcsinálom helyetted. A karbantartási kéréseket 72 órán
+                  belül elvégzem.
                 </p>
               ) : (
                 <p>
                   Yes. You get a simple panel to change text, images and prices.
-                  If you&apos;d rather not, I&apos;ll do it for you.
+                  If you&apos;d rather not, I&apos;ll do it for you. Maintenance
+                  requests are completed within 72 hours.
                 </p>
               )}
             </details>

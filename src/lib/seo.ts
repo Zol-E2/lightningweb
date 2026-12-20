@@ -98,12 +98,12 @@ const TEXT: Record<
     hu: {
       title: "Kapcsolat – kérj ajánlatot",
       description:
-        "Írj nekem, vagy foglalj egy ingyenes 20 perces hívást. 24 órán belül válaszolok.",
+        "Írj nekem, vagy foglalj egy ingyenes 20 perces hívást. 72 órán belül válaszolok.",
     },
     en: {
       title: "Contact – get a quote",
       description:
-        "Write to me or book a free 20-minute call. I reply within 24 hours.",
+        "Write to me or book a free 20-minute call. I reply within 72 hours.",
     },
   },
   privacy: {

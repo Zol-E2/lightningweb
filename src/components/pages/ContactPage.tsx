@@ -22,11 +22,11 @@ export default function ContactPage({ lang }: { lang: Lang }) {
           )}
           {hu ? (
             <p className="lead">
-              24 órán belül válaszolok. Általában sokkal hamarabb.
+              72 órán belül válaszolok.
             </p>
           ) : (
             <p className="lead">
-              I reply within 24 hours. Usually much sooner.
+              I reply within 72 hours.
             </p>
           )}
         </div>

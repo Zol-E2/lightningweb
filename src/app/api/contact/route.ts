@@ -193,13 +193,13 @@ function confirmation(lang: "hu" | "en", name: string) {
   const lines = hu
     ? [
         "Köszönöm az üzenetedet, megkaptam!",
-        "24 órán belül, általában sokkal hamarabb felveszem veled a kapcsolatot.",
+        "72 órán belül válaszolok.",
         `Ha sürgős, hívj bátran: ${CONTACT.phone}`,
         `Ha szeretnél, foglalhatsz egy ingyenes konzultációt is: https://cal.com/${CONTACT.booking}`,
       ]
     : [
         "Thanks for your message, I’ve received it!",
-        "I’ll get back to you within 24 hours, usually much sooner.",
+        "I’ll reply within 72 hours.",
         `If it’s urgent, feel free to call me: ${CONTACT.phone}`,
         `You can also book a free consultation: https://cal.com/${CONTACT.booking}`,
       ];

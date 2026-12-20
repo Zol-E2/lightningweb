@@ -292,12 +292,14 @@ export default function ServicesPage({ lang }: { lang: Lang }) {
               {hu ? (
                 <p className="for">
                   Egy weboldal frissítés nélkül lassul és sebezhető lesz. Én
-                  rendszeresen karbantartom, a csomagodnak megfelelően.
+                  rendszeresen karbantartom, a csomagodnak megfelelően. A
+                  karbantartási kéréseket 72 órán belül elvégzem.
                 </p>
               ) : (
                 <p className="for">
                   Without updates a site slows down and becomes vulnerable. I
-                  maintain it regularly, according to your plan.
+                  maintain it regularly, according to your plan. Maintenance
+                  requests are completed within 72 hours.
                 </p>
               )}
             </div>

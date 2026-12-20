@@ -139,8 +139,8 @@ export default function ContactForm({ lang }: { lang: Lang }) {
         </h3>
         <p>
           {L(
-            "24 órán belül válaszolok, általában sokkal hamarabb.",
-            "I reply within 24 hours, usually much sooner.",
+            "72 órán belül válaszolok.",
+            "I reply within 72 hours.",
           )}
         </p>
       </div>

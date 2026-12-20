@@ -321,10 +321,13 @@ export default function PricingPage({ lang }: { lang: Lang }) {
                 {hu ? (
                   <p>
                     Hogy az oldalad mindig biztonságos, gyors és naprakész
-                    legyen.
+                    legyen. A karbantartási kéréseket 72 órán belül elvégzem.
                   </p>
                 ) : (
-                  <p>Keeps your site safe, fast and up to date.</p>
+                  <p>
+                    Keeps your site safe, fast and up to date. Maintenance
+                    requests are completed within 72 hours.
+                  </p>
                 )}
               </div>
             </div>
