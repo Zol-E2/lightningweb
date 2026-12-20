@@ -132,8 +132,9 @@ main:focus {
 .sec {
   padding-block: clamp(80px, 10vw, 150px);
 }
-/* two light sections in a row: one gap between them, not two */
-.sec.paper + .sec.paper {
+/* two sections of the same colour in a row: one gap between them, not two */
+.sec.paper + .sec.paper,
+.sec.ink + .sec.ink {
   padding-top: 0;
 }
 .sec-head {
