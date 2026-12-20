@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { caseHref, type Lang } from "@/lib/i18n";
 import { REF, REF_KEYS } from "@/lib/refs";
 import { shotSrc } from "@/components/RefMock";
@@ -13,25 +13,22 @@ export default function Showcase({ lang }: { lang: Lang }) {
   const hu = lang === "hu";
   const [idx, setIdx] = useState(0);
   const [tick, setTick] = useState(0); // bumps on every change, restarts animations
-  const timer = useRef<ReturnType<typeof setInterval>>(undefined);
+  const [paused, setPaused] = useState(false);
 
-  const startAuto = () => {
-    clearInterval(timer.current);
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    timer.current = setInterval(() => {
+  /* the next project comes 5 seconds after the last change */
+  useEffect(() => {
+    if (paused || matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
+    const timer = setTimeout(() => {
       setIdx((i) => (i + 1) % REF_KEYS.length);
       setTick((t) => t + 1);
     }, 5000);
-  };
-  useEffect(() => {
-    startAuto();
-    return () => clearInterval(timer.current);
-  }, []);
+    return () => clearTimeout(timer);
+  }, [tick, paused]);
 
   const pick = (i: number) => {
     setIdx(i);
     setTick((t) => t + 1);
-    startAuto();
   };
 
   const k = REF_KEYS[idx];
@@ -116,11 +113,8 @@ export default function Showcase({ lang }: { lang: Lang }) {
           </div>
         </div>
       </div>
-      <div
-        className="tabs"
-        role="tablist"
-        aria-label={hu ? "Munkáink" : "Our work"}
-      >
+      <div className={`tabs${paused ? " paused" : ""}`}>
+        <div role="tablist" aria-label={hu ? "Munkáink" : "Our work"}>
         {REF_KEYS.map((key, i) => (
           <button
             key={key}
@@ -134,6 +128,25 @@ export default function Showcase({ lang }: { lang: Lang }) {
             <span className="prog" key={i === idx ? `p${tick}` : "p"} />
           </button>
         ))}
+        </div>
+        <button
+          className="pause"
+          type="button"
+          aria-label={
+            paused
+              ? hu
+                ? "Automatikus váltás indítása"
+                : "Start the slideshow"
+              : hu
+                ? "Automatikus váltás megállítása"
+                : "Pause the slideshow"
+          }
+          onClick={() => setPaused(!paused)}
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d={paused ? "M8 5v14l11-7z" : "M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"} />
+          </svg>
+        </button>
       </div>
       <span className="tabs-cap">
         {hu ? "Valódi, élő munkáink." : "Real, live projects."}{" "}

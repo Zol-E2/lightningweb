@@ -421,6 +421,24 @@
     color 0.25s,
     border-color 0.25s;
 }
+/* the project buttons and the pause button share one row */
+.tabs [role="tablist"] {
+  display: contents;
+}
+.tabs .pause {
+  justify-content: center;
+  min-width: 40px;
+  padding-inline: 11px;
+}
+.tabs .pause:hover {
+  color: var(--white);
+}
+/* nothing moves by itself here, so there is nothing to pause */
+@media (prefers-reduced-motion: reduce) {
+  .tabs .pause {
+    display: none;
+  }
+}
 .tabs button svg {
   width: 15px;
   height: 15px;
@@ -443,7 +461,7 @@
   transform: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .tabs button[aria-selected="true"] .prog {
+  .tabs:not(.paused) button[aria-selected="true"] .prog {
     animation: prog 5s linear;
   }
   @keyframes prog {
