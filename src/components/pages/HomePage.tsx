@@ -1,5 +1,4 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { CONTACT, SITE_URL, href, caseHref, type Lang } from "@/lib/i18n";
 import { PRICE } from "@/lib/prices";
 import Showcase from "@/components/interactive/Showcase";
@@ -193,11 +192,6 @@ export default function HomePage({ lang }: { lang: Lang }) {
               href={href(lang, "work")}
               style={{ textDecoration: "none" }}
             >
-              <span className="faces">
-                <i style={{ background: "#f07a26" }} />
-                <i style={{ background: "#5fae3e" }} />
-                <i style={{ background: "#e0313f" }} />
-              </span>
               <span>
                 <b style={{ fontWeight: "600", color: "#eceef0" }}>
                   TaskoGrill · Ruen Farm · Oz’s Chili
@@ -221,28 +215,16 @@ export default function HomePage({ lang }: { lang: Lang }) {
           </span>
           <div className="logo-row">
             <Link href={caseHref(lang, "tasko")}>
-              <span>
-                <i style={{ "--lc": "#f07a26" } as CSSProperties} />
-                TaskoGrill
-              </span>
+              <span>TaskoGrill</span>
             </Link>
             <Link href={caseHref(lang, "ruen")}>
-              <span>
-                <i style={{ "--lc": "#5fae3e" } as CSSProperties} />
-                Ruen Farm
-              </span>
+              <span>Ruen Farm</span>
             </Link>
             <Link href={caseHref(lang, "oz")}>
-              <span>
-                <i style={{ "--lc": "#e0313f" } as CSSProperties} />
-                Oz’s Chili
-              </span>
+              <span>Oz’s Chili</span>
             </Link>
             <Link href={caseHref(lang, "envolve")}>
-              <span>
-                <i style={{ "--lc": "#7b6cf6" } as CSSProperties} />
-                eNvolve
-              </span>
+              <span>eNvolve</span>
             </Link>
           </div>
         </div>
