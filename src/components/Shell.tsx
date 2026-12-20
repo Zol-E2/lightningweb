@@ -45,9 +45,9 @@ export default function Shell({
               />
             </svg>
             {hu ? (
-              <h2>Weboldal, Google és hirdetés, egy helyen.</h2>
+              <h2>Beszéljünk a weboldaladról.</h2>
             ) : (
-              <h2>Website, Google and ads, in one place.</h2>
+              <h2>Let’s talk about your website.</h2>
             )}
             <p>
               {hu
