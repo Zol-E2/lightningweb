@@ -36,6 +36,8 @@ export default function ContactForm({ lang }: { lang: Lang }) {
   const planned = useRef<HTMLParagraphElement>(null);
   const widget = useRef<string | undefined>(undefined);
   const [status, setStatus] = useState<Status>("idle");
+  /* the spam check could not load, for example because of an ad blocker */
+  const [blocked, setBlocked] = useState(false);
   const [problem, setProblem] = useState<{
     field: string;
     text: string;
@@ -111,6 +113,7 @@ export default function ContactForm({ lang }: { lang: Lang }) {
           "Please accept the privacy policy to send.",
         ),
       );
+    if (blocked) return setProblem(null); // its message is already there
     const token = widget.current && turnstile()?.getResponse(widget.current);
     if (TURNSTILE_SITE_KEY && !token)
       return fail(
@@ -165,6 +168,14 @@ export default function ContactForm({ lang }: { lang: Lang }) {
       </div>
     );
   }
+
+  const direct = (
+    <>
+      <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+      {", "}
+      <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
+    </>
+  );
 
   return (
     <form id="lead" onSubmit={onSubmit} noValidate>
@@ -242,7 +253,17 @@ export default function ContactForm({ lang }: { lang: Lang }) {
       <Script
         src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
         onReady={renderCaptcha}
+        onError={() => setBlocked(true)}
       />
+      {blocked && (
+        <p className="form-err" role="alert">
+          {L(
+            "A robotellenőrzés nem töltődött be, ezért innen most nem tudsz üzenetet küldeni. Kapcsold ki a reklámblokkolót, és töltsd újra az oldalt, vagy érj el közvetlenül: ",
+            "The spam check didn’t load, so the form can’t be sent right now. Turn off your ad blocker and reload the page, or reach me directly: ",
+          )}
+          {direct}
+        </p>
+      )}
       <div>
         <button
           className="btn btn-volt"
@@ -265,9 +286,7 @@ export default function ContactForm({ lang }: { lang: Lang }) {
             "Nem sikerült elküldeni. Próbáld újra, vagy érj el közvetlenül: ",
             "Sending failed. Please try again or reach me directly: ",
           )}
-          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-          {", "}
-          <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
+          {direct}
         </p>
       )}
     </form>
