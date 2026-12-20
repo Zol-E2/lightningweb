@@ -219,8 +219,7 @@ export default function ContactForm({ lang }: { lang: Lang }) {
         >
           {status === "sending"
             ? L("Küldés…", "Sending…")
-            : L("Üzenet küldése", "Send message")}{" "}
-          <span className="ar">→</span>
+            : L("Üzenet küldése", "Send message")}
         </button>
       </div>
       {problem && (
@@ -235,7 +234,7 @@ export default function ContactForm({ lang }: { lang: Lang }) {
             "Sending failed. Please try again or reach me directly: ",
           )}
           <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-          {" · "}
+          {", "}
           <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
         </p>
       )}

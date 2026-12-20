@@ -176,8 +176,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
                   <span>Ingyenes konzultáció</span>
                 ) : (
                   <span>Free consultation</span>
-                )}{" "}
-                <span className="ar">→</span>
+                )}
               </Link>
               <Link className="btn btn-line" href={href(lang, "work")}>
                 {hu ? (
@@ -194,7 +193,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
             >
               <span>
                 <b style={{ fontWeight: "600", color: "#eceef0" }}>
-                  TaskoGrill · Ruen Farm · Oz’s Chili
+                  TaskoGrill, Ruen Farm, Oz’s Chili
                 </b>
                 <br />
                 {hu ? (
@@ -257,7 +256,6 @@ export default function HomePage({ lang }: { lang: Lang }) {
           </div>
           <div className="bento">
             <Link className="tile b-a" href={href(lang, "services")}>
-              <span className="go">→</span>
               <div className="tt">
                 {hu ? (
                   <h3>Weboldal, ami bemutat és elad</h3>
@@ -282,7 +280,6 @@ export default function HomePage({ lang }: { lang: Lang }) {
               </div>
             </Link>
             <Link className="tile b-b" href={href(lang, "services")}>
-              <span className="go">→</span>
               <div className="tt">
                 {hu ? (
                   <h3>Webshop, ami éjjel is árul</h3>
@@ -300,7 +297,6 @@ export default function HomePage({ lang }: { lang: Lang }) {
               </div>
             </Link>
             <Link className="tile b-c" href={href(lang, "services")}>
-              <span className="go">→</span>
               <div className="tt">
                 {hu ? (
                   <h3>Megtalálnak a Google-ön</h3>
@@ -324,7 +320,6 @@ export default function HomePage({ lang }: { lang: Lang }) {
               </div>
             </Link>
             <Link className="tile b-d dark" href={href(lang, "services")}>
-              <span className="go">→</span>
               <div className="tt">
                 {hu ? (
                   <h3>Hirdetések, amik hívást hoznak</h3>
@@ -348,7 +343,6 @@ export default function HomePage({ lang }: { lang: Lang }) {
               </div>
             </Link>
             <Link className="tile b-e dark" href={href(lang, "services")}>
-              <span className="go">→</span>
               <div className="tt">
                 {hu ? <h3>Közösségi média</h3> : <h3>Social media</h3>}
                 {hu ? (
@@ -362,7 +356,6 @@ export default function HomePage({ lang }: { lang: Lang }) {
               </div>
             </Link>
             <Link className="tile b-f dark" href={href(lang, "services")}>
-              <span className="go">→</span>
               <div className="tt">
                 {hu ? (
                   <h3>Vigyázok az oldaladra</h3>
@@ -407,8 +400,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
                   <span>Összes referencia</span>
                 ) : (
                   <span>All projects</span>
-                )}{" "}
-                <span className="ar">→</span>
+                )}
               </Link>
             </div>
           </div>
@@ -615,7 +607,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
                 {hu ? <li>Közösségi média</li> : <li>Social media</li>}
               </ul>
               <Link className="wlink" href={href(lang, "contact")}>
-                {hu ? <span>Beszéljünk</span> : <span>Let’s talk</span>} →
+                {hu ? <span>Beszéljünk</span> : <span>Let’s talk</span>}
               </Link>
             </div>
             <div className="wcard">
@@ -655,7 +647,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
               </ul>
               <span className="wex">
                 {hu ? <span>Példák:</span> : <span>Examples:</span>}{" "}
-                <Link href={caseHref(lang, "oz")}>Oz’s Chili</Link> ·{" "}
+                <Link href={caseHref(lang, "oz")}>Oz’s Chili</Link>,{" "}
                 <Link href={caseHref(lang, "tasko")}>TaskoGrill</Link>
               </span>
             </div>
@@ -696,7 +688,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
               </ul>
               <span className="wex">
                 {hu ? <span>Példák:</span> : <span>Examples:</span>}{" "}
-                <Link href={caseHref(lang, "tasko")}>TaskoGrill</Link> ·{" "}
+                <Link href={caseHref(lang, "tasko")}>TaskoGrill</Link>,{" "}
                 <Link href={caseHref(lang, "ruen")}>Ruen Farm</Link>
               </span>
             </div>
@@ -868,9 +860,9 @@ export default function HomePage({ lang }: { lang: Lang }) {
                 <div>
                   {hu ? <b>Ügyfél neve</b> : <b>Client name</b>}
                   {hu ? (
-                    <span>Cégnév · Város</span>
+                    <span>Cégnév, város</span>
                   ) : (
-                    <span>Company · City</span>
+                    <span>Company, city</span>
                   )}
                 </div>
               </div>

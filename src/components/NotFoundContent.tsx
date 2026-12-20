@@ -18,7 +18,7 @@ export default function NotFoundContent() {
         </p>
         <div className="ctas" style={{ justifyContent: "center" }}>
           <Link className="btn btn-volt" href="/">
-            Főoldal <span className="ar">→</span>
+            Főoldal
           </Link>
           <Link className="btn btn-line" href="/en">
             Home (English)

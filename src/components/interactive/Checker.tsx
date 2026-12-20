@@ -237,7 +237,7 @@ export default function Checker({ lang }: { lang: Lang }) {
             aria-label={L("Weboldal címe", "Website address")}
           />
           <button className="btn btn-volt" type="submit" disabled={!!scan}>
-            {L("Ellenőrzés", "Check")} <span className="ar">→</span>
+            {L("Ellenőrzés", "Check")}
           </button>
         </form>
         <div className="chk-pts">
@@ -356,8 +356,7 @@ export default function Checker({ lang }: { lang: Lang }) {
                 {L(
                   "Kérem a részletes elemzést, ingyen",
                   "Get the full analysis, free",
-                )}{" "}
-                <span className="ar">→</span>
+                )}
               </Link>
             </div>
           </>

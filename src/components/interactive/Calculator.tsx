@@ -193,16 +193,15 @@ export default function Calculator({ lang }: { lang: Lang }) {
           href={href(lang, "contact")}
           onClick={() => setDraft(summary)}
         >
-          {L("Ajánlatot kérek ezzel", "Request a quote with this")}{" "}
-          <span className="ar">→</span>
+          {L("Ajánlatot kérek ezzel", "Request a quote with this")}
         </Link>
         <span
           className="note"
           style={{ color: "var(--mute-d)", fontSize: "12px" }}
         >
           {L(
-            "Irányár · végleges ár, áfa nélkül",
-            "Guide price · final, no VAT",
+            "Irányár. Végleges ár, áfa nélkül.",
+            "Guide price. Final, no VAT.",
           )}
         </span>
       </aside>

@@ -60,10 +60,10 @@ export default function ContactPage({ lang }: { lang: Lang }) {
                 </span>
                 <strong>
                   {hu ? (
-                    <span>Szabolcs és környező megyék · online országosan</span>
+                    <span>Szabolcs és környező megyék, online országosan</span>
                   ) : (
                     <span>
-                      Szabolcs and nearby counties · online nationwide
+                      Szabolcs and nearby counties, online nationwide
                     </span>
                   )}
                 </strong>

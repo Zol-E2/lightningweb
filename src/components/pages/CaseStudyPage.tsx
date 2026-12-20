@@ -144,12 +144,11 @@ export default function CaseStudyPage({ lang, k }: { lang: Lang; k: RefKey }) {
           </div>
           <div className="ctas" style={{ marginTop: "48px" }}>
             <Link className="btn btn-dark" href={href(lang, "contact")}>
-              {hu ? "Hasonló oldalt szeretnék" : "I want a site like this"}{" "}
-              <span className="ar">→</span>
+              {hu ? "Hasonló oldalt szeretnék" : "I want a site like this"}
             </Link>
             <Link className="btn btn-line" href={caseHref(lang, next)}>
               {hu ? "Következő munka: " : "Next project: "}
-              {REF[next].name} <span className="ar">→</span>
+              {REF[next].name}
             </Link>
           </div>
         </div>

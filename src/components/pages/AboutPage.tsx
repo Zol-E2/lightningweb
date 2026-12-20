@@ -63,9 +63,9 @@ export default function AboutPage({ lang }: { lang: Lang }) {
             <div className="pbadge pb2">
               <span className="dot" />
               {hu ? (
-                <span>Szabolcs és környéke · országosan</span>
+                <span>Szabolcs és környéke, országosan</span>
               ) : (
-                <span>Szabolcs region · nationwide</span>
+                <span>Szabolcs region, nationwide</span>
               )}
             </div>
           </div>

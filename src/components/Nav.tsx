@@ -255,8 +255,7 @@ export default function Nav({
                 href={href(lang, "contact")}
                 onClick={close}
               >
-                {hu ? "Ingyenes konzultáció" : "Free consultation"}{" "}
-                <span className="ar">→</span>
+                {hu ? "Ingyenes konzultáció" : "Free consultation"}
               </Link>
             </div>
           </div>
@@ -266,12 +265,10 @@ export default function Nav({
           <span>
             <a href={CONTACT.social.facebook} target="_blank" rel="noopener">
               Facebook
-            </a>{" "}
-            ·{" "}
+            </a>
             <a href={CONTACT.social.instagram} target="_blank" rel="noopener">
               Instagram
-            </a>{" "}
-            ·{" "}
+            </a>
             <a href={CONTACT.social.linkedin} target="_blank" rel="noopener">
               LinkedIn
             </a>

@@ -61,7 +61,7 @@ export default function PostPage({ lang, post }: { lang: Lang; post: Post }) {
           <h1 className="post-h1">{t.title}</h1>
           <p className="lead">{t.desc}</p>
           <div className="post-meta note">
-            <span>Zoltán · LightningWeb</span>
+            <span>Zoltán, LightningWeb</span>
             <time dateTime={post.date}>{formatDate(lang, post.date)}</time>
             <span>
               {post.minutes} {hu ? "perc olvasás" : "min read"}
@@ -79,8 +79,7 @@ export default function PostPage({ lang, post }: { lang: Lang; post: Post }) {
                 : "Questions, or want me to do it for you?"}
             </b>
             <Link className="btn btn-volt" href={href(lang, "contact")}>
-              {hu ? "Ingyenes konzultáció" : "Free consultation"}{" "}
-              <span className="ar">→</span>
+              {hu ? "Ingyenes konzultáció" : "Free consultation"}
             </Link>
           </div>
         </article>

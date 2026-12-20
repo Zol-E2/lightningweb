@@ -94,8 +94,7 @@ export default function Booking({ lang }: { lang: Lang }) {
               : "Loading calendar…"
             : hu
               ? "Időpont kiválasztása"
-              : "Choose a time"}{" "}
-          <span className="ar">→</span>
+              : "Choose a time"}
         </a>
       </div>
     </>

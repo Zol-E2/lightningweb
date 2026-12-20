@@ -57,8 +57,7 @@ export default function Shell({
             </p>
           </div>
           <Link className="btn btn-volt" href={href(lang, "contact")}>
-            {hu ? "Ingyenes konzultáció" : "Free consultation"}{" "}
-            <span className="ar">→</span>
+            {hu ? "Ingyenes konzultáció" : "Free consultation"}
           </Link>
         </div>
       </section>
@@ -175,7 +174,6 @@ export default function Shell({
               <Link href={href(lang, "privacy")}>
                 {hu ? "Adatkezelés és impresszum" : "Privacy & imprint"}
               </Link>
-              {" · "}
               <Link href={href(lang, "terms")}>{hu ? "ÁSZF" : "Terms"}</Link>
             </span>
           </div>

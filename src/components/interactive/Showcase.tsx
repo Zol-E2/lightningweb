@@ -140,7 +140,7 @@ export default function Showcase({ lang }: { lang: Lang }) {
       <span className="tabs-cap">
         {hu ? "Valódi, élő munkáink." : "Real, live projects."}{" "}
         <Link href={caseHref(lang, k)}>
-          {hu ? "Megnézem az esettanulmányt" : "See the case study"} →
+          {hu ? "Megnézem az esettanulmányt" : "See the case study"}
         </Link>
       </span>
     </div>

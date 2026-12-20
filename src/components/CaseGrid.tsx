@@ -42,10 +42,7 @@ export function CaseCard({
         <span>{r.url}</span>
       </div>
       <h3>{r.name}</h3>
-      <div className="res">
-        <b>→</b>
-        <span>{d.fact}</span>
-      </div>
+      <p className="res">{d.fact}</p>
     </Link>
   );
 }

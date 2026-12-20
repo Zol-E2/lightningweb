@@ -41,7 +41,7 @@ export default function LocalLandingPage({ p }: { p: LocalPage }) {
           <p className="lead">{p.lead}</p>
           <div className="ctas">
             <Link className="btn btn-volt" href={href("hu", "contact")}>
-              Ingyenes ajánlatot kérek <span className="ar">→</span>
+              Ingyenes ajánlatot kérek
             </Link>
             <a className="btn btn-line" href={CONTACT.phoneHref}>
               Hívj: {CONTACT.phone}

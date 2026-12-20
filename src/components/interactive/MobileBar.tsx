@@ -36,7 +36,7 @@ export default function MobileBar({
         {hu ? "Hívás" : "Call"}
       </a>
       <Link className="mb-quote" href={href(lang, "contact")}>
-        {hu ? "Ajánlatkérés" : "Get a quote"} <span>→</span>
+        {hu ? "Ajánlatkérés" : "Get a quote"}
       </Link>
     </div>
   );

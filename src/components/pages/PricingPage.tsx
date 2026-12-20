@@ -75,8 +75,7 @@ export default function PricingPage({ lang }: { lang: Lang }) {
                 </ul>
               )}
               <PickLink lang={lang} pick="Start" className="btn btn-line">
-                {hu ? <span>Ezt választom</span> : <span>I’ll take this</span>}{" "}
-                <span className="ar">→</span>
+                {hu ? <span>Ezt választom</span> : <span>I’ll take this</span>}
               </PickLink>
             </div>
             <div className="plan pop">
@@ -114,8 +113,7 @@ export default function PricingPage({ lang }: { lang: Lang }) {
                 </ul>
               )}
               <PickLink lang={lang} pick="Business" className="btn btn-dark">
-                {hu ? <span>Ezt választom</span> : <span>I’ll take this</span>}{" "}
-                <span className="ar">→</span>
+                {hu ? <span>Ezt választom</span> : <span>I’ll take this</span>}
               </PickLink>
             </div>
             <div className="plan">
@@ -146,8 +144,7 @@ export default function PricingPage({ lang }: { lang: Lang }) {
                 </ul>
               )}
               <PickLink lang={lang} pick="Webshop" className="btn btn-line">
-                {hu ? <span>Ezt választom</span> : <span>I’ll take this</span>}{" "}
-                <span className="ar">→</span>
+                {hu ? <span>Ezt választom</span> : <span>I’ll take this</span>}
               </PickLink>
             </div>
             <div className="plan nx">
@@ -202,8 +199,7 @@ export default function PricingPage({ lang }: { lang: Lang }) {
                 </ul>
               )}
               <PickLink lang={lang} pick="Next.js" className="btn btn-volt">
-                {hu ? <span>Kérj ajánlatot</span> : <span>Get a quote</span>}{" "}
-                <span className="ar">→</span>
+                {hu ? <span>Kérj ajánlatot</span> : <span>Get a quote</span>}
               </PickLink>
             </div>
           </div>
