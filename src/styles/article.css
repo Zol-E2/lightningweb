@@ -37,7 +37,7 @@
   font-weight: 600;
   color: var(--ink);
 }
-.article a {
+.article a:not(.btn) {
   color: var(--volt-deep);
   text-underline-offset: 3px;
 }
