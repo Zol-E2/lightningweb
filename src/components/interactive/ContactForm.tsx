@@ -130,7 +130,6 @@ export default function ContactForm({ lang }: { lang: Lang }) {
   if (status === "sent") {
     return (
       <div className="form-done" role="status">
-        <span className="note acc">{L("Megkaptam", "Received")}</span>
         <h3>
           {L(
             "Köszönöm, hamarosan jelentkezem!",

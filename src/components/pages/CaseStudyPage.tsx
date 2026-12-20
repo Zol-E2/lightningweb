@@ -25,7 +25,6 @@ export default function CaseStudyPage({ lang, k }: { lang: Lang; k: RefKey }) {
         <div className="grid-bg" />
         <div className="wrap">
           <span className="crumb note">
-            <b>/</b>{" "}
             <Link href={href(lang, "work")}>{hu ? "Munkáink" : "Work"}</Link> /{" "}
             {r.name}
           </span>

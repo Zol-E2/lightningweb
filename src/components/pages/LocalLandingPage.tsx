@@ -35,9 +35,6 @@ export default function LocalLandingPage({ p }: { p: LocalPage }) {
       <section className="sub ink">
         <div className="grid-bg" />
         <div className="wrap">
-          <span className="crumb note">
-            <b>/</b> <span>Weboldal készítés · {p.city}</span>
-          </span>
           <h1>
             Weboldal készítés {p.inCity}.
           </h1>
@@ -119,9 +116,6 @@ export default function LocalLandingPage({ p }: { p: LocalPage }) {
       <section className="sec ink" style={{ paddingTop: 0 }}>
         <div className="wrap seo-text">
           <div style={{ display: "grid", gap: "22px", alignContent: "start" }}>
-            <span className="label note">
-              <span>Honlap készítés {p.city} és környéke</span>
-            </span>
             <h2>
               Honlap, ami vevőt hoz, nem csak
               szép.

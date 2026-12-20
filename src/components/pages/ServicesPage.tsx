@@ -7,9 +7,6 @@ export default function ServicesPage({ lang }: { lang: Lang }) {
       <section className="sub ink">
         <div className="grid-bg" />
         <div className="wrap">
-          <span className="crumb note">
-            <b>/</b> {hu ? <span>Szolgáltatások</span> : <span>Services</span>}
-          </span>
           {hu ? (
             <h1>
               Minden, ami több vevőt hoz.

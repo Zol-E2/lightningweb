@@ -30,9 +30,6 @@ export default function BlogPage({ lang }: { lang: Lang }) {
       <section className="sub ink">
         <div className="grid-bg" />
         <div className="wrap">
-          <span className="crumb note">
-            <b>/</b> Blog
-          </span>
           {hu ? (
             <h1>
               Tippek, hogy több vevő találjon meg.

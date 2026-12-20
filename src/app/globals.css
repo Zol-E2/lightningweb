@@ -156,19 +156,6 @@ main:focus {
   font-size: 18px;
   max-width: 46ch;
 }
-.label {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--mute);
-}
-.label::before {
-  content: "";
-  width: 9px;
-  height: 13px;
-  background: var(--acc);
-  clip-path: polygon(70% 0, 0 58%, 45% 58%, 25% 100%, 100% 38%, 55% 38%);
-}
 .btn {
   display: inline-flex;
   align-items: center;
@@ -684,24 +671,6 @@ header.nav {
 .hero-copy {
   display: grid;
   gap: 28px;
-}
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 14px 7px 10px;
-  border: 1px solid var(--ink-line);
-  border-radius: 999px;
-  width: fit-content;
-  color: var(--mute-d);
-  background: rgba(14, 16, 19, 0.6);
-}
-.status i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--ok);
-  box-shadow: 0 0 0 4px rgba(52, 209, 127, 0.15);
 }
 .hero h1 {
   font-size: clamp(46px, 6.6vw, 96px);
@@ -2037,10 +2006,6 @@ header.nav {
 }
 .crumb {
   color: var(--mute-d);
-}
-.crumb b {
-  color: var(--volt);
-  font-weight: 400;
 }
 .sub h1 {
   font-size: clamp(44px, 6.8vw, 100px);

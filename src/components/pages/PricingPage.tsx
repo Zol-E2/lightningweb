@@ -8,9 +8,6 @@ export default function PricingPage({ lang }: { lang: Lang }) {
       <section className="sub ink">
         <div className="grid-bg" />
         <div className="wrap">
-          <span className="crumb note">
-            <b>/</b> {hu ? <span>Árak</span> : <span>Pricing</span>}
-          </span>
           {hu ? (
             <h1>
               Átlátható árak. Nulla meglepetés.
@@ -36,20 +33,16 @@ export default function PricingPage({ lang }: { lang: Lang }) {
       <section className="sec paper">
         <div className="wrap">
           <div className="sec-head">
-            <div style={{ display: "grid", gap: "20px" }}>
-              <span className="label note">
-                {hu ? (
-                  <span>Weboldal · egyszeri díj</span>
-                ) : (
-                  <span>Website · one-off</span>
-                )}
-              </span>
-              {hu ? (
-                <h2>Válaszd ki az indulást.</h2>
-              ) : (
-                <h2>Choose your start.</h2>
-              )}
-            </div>
+            {hu ? (
+              <h2>Válaszd ki az indulást.</h2>
+            ) : (
+              <h2>Choose your start.</h2>
+            )}
+            {hu ? (
+              <p>Egyszeri díjak, a weboldal elkészítéséért.</p>
+            ) : (
+              <p>One-off prices for building the website.</p>
+            )}
           </div>
           <div className="plans four">
             <div className="plan">
@@ -234,20 +227,15 @@ export default function PricingPage({ lang }: { lang: Lang }) {
       <section className="sec ink" id="calc-sec">
         <div className="wrap">
           <div className="sec-head">
-            <div style={{ display: "grid", gap: "20px" }}>
-              <span className="label note">
-                {hu ? <span>Árkalkulátor</span> : <span>Price calculator</span>}
-              </span>
-              {hu ? (
-                <h2>
-                  Számold ki pár kattintással.
-                </h2>
-              ) : (
-                <h2>
-                  Work it out in a few clicks.
-                </h2>
-              )}
-            </div>
+            {hu ? (
+              <h2>
+                Számold ki pár kattintással.
+              </h2>
+            ) : (
+              <h2>
+                Work it out in a few clicks.
+              </h2>
+            )}
             {hu ? (
               <p>
                 Válaszd ki, mire van szükséged, és azonnal látod az irányárat.
@@ -266,24 +254,15 @@ export default function PricingPage({ lang }: { lang: Lang }) {
       <section className="sec ink">
         <div className="wrap">
           <div className="sec-head">
-            <div style={{ display: "grid", gap: "20px" }}>
-              <span className="label note">
-                {hu ? (
-                  <span>Havidíjas szolgáltatások</span>
-                ) : (
-                  <span>Monthly services</span>
-                )}
-              </span>
-              {hu ? (
-                <h2>
-                  Növekedés havonta.
-                </h2>
-              ) : (
-                <h2>
-                  Growth, monthly.
-                </h2>
-              )}
-            </div>
+            {hu ? (
+              <h2>
+                Növekedés havonta.
+              </h2>
+            ) : (
+              <h2>
+                Growth, monthly.
+              </h2>
+            )}
             {hu ? (
               <p>
                 Karbantartás, hogy az oldalad mindig biztonságos és gyors

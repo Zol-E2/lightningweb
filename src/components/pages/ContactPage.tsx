@@ -8,9 +8,6 @@ export default function ContactPage({ lang }: { lang: Lang }) {
       <section className="sub ink">
         <div className="grid-bg" />
         <div className="wrap">
-          <span className="crumb note">
-            <b>/</b> {hu ? <span>Kapcsolat</span> : <span>Contact</span>}
-          </span>
           {hu ? (
             <h1>
               Indítsuk el a projektedet.
@@ -35,9 +32,6 @@ export default function ContactPage({ lang }: { lang: Lang }) {
         <div className="wrap contact-grid">
           <div style={{ display: "grid", gap: "28px", alignContent: "start" }}>
             <div className="booking">
-              <span className="note" style={{ color: "var(--volt)" }}>
-                {hu ? <span>Leggyorsabb út</span> : <span>Fastest route</span>}
-              </span>
               {hu ? (
                 <h2>Foglalj egy 20 perces ingyenes hívást.</h2>
               ) : (

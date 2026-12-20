@@ -29,9 +29,6 @@ export default function AboutPage({ lang }: { lang: Lang }) {
       <section className="sub ink">
         <div className="grid-bg" />
         <div className="wrap">
-          <span className="crumb note">
-            <b>/</b> {hu ? <span>Rólunk</span> : <span>About</span>}
-          </span>
           {hu ? (
             <h1>
               Személyes figyelem. Ügynökségi tudás.
@@ -73,9 +70,6 @@ export default function AboutPage({ lang }: { lang: Lang }) {
             </div>
           </div>
           <div className="txt">
-            <span className="label note">
-              {hu ? <span>Az alapító</span> : <span>The founder</span>}
-            </span>
             {hu ? (
               <h2>
                 Szia, Zoltán vagyok.
@@ -163,24 +157,15 @@ export default function AboutPage({ lang }: { lang: Lang }) {
       <section className="sec paper">
         <div className="wrap">
           <div className="sec-head">
-            <div style={{ display: "grid", gap: "20px" }}>
-              <span className="label note">
-                {hu ? (
-                  <span>Partnerhálózat</span>
-                ) : (
-                  <span>Partner network</span>
-                )}
-              </span>
-              {hu ? (
-                <h2>
-                  Ha több kéz kell, megvan.
-                </h2>
-              ) : (
-                <h2>
-                  More hands, when needed.
-                </h2>
-              )}
-            </div>
+            {hu ? (
+              <h2>
+                Ha több kéz kell, megvan.
+              </h2>
+            ) : (
+              <h2>
+                More hands, when needed.
+              </h2>
+            )}
             {hu ? (
               <p>
                 Nagyobb projekteknél tapasztalt partnerekkel dolgozom. Minden

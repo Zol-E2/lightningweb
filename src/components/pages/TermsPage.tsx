@@ -11,9 +11,6 @@ export default function TermsPage({ lang }: { lang: Lang }) {
       <section className="sub ink">
         <div className="grid-bg" />
         <div className="wrap">
-          <span className="crumb note">
-            <b>/</b> {hu ? "ÁSZF" : "Terms"}
-          </span>
           <h1>
             {hu
               ? "Általános szerződési feltételek"

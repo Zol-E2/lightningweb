@@ -138,14 +138,6 @@ export default function HomePage({ lang }: { lang: Lang }) {
         <div className="grid-bg" />
         <div className="wrap">
           <div className="hero-copy">
-            <span className="status note">
-              <i />
-              {hu ? (
-                <span>Új projekteket vállalok</span>
-              ) : (
-                <span>Taking on new projects</span>
-              )}
-            </span>
             {hu ? (
               <h1>
                 Weboldal, ami ügyfeleket hoz.
@@ -252,22 +244,17 @@ export default function HomePage({ lang }: { lang: Lang }) {
       <section className="sec paper">
         <div className="wrap">
           <div className="sec-head">
-            <div style={{ display: "grid", gap: "20px" }}>
-              <span className="label note">
-                {hu ? <span>Mit kapsz tőlem</span> : <span>What you get</span>}
-              </span>
-              {hu ? (
-                <h2>
-                  Minden, hogy online is
-                  megtaláljanak.
-                </h2>
-              ) : (
-                <h2>
-                  Everything you need to be{" "}
-                  found online.
-                </h2>
-              )}
-            </div>
+            {hu ? (
+              <h2>
+                Minden, hogy online is
+                megtaláljanak.
+              </h2>
+            ) : (
+              <h2>
+                Everything you need to be{" "}
+                found online.
+              </h2>
+            )}
             {hu ? (
               <p>
                 Nem kell értened a technikához. Elmondod, mivel foglalkozol, a
@@ -543,24 +530,15 @@ export default function HomePage({ lang }: { lang: Lang }) {
       <section className="sec paper">
         <div className="wrap">
           <div className="sec-head">
-            <div style={{ display: "grid", gap: "20px" }}>
-              <span className="label note">
-                {hu ? (
-                  <span>Miért fontos a gyorsaság</span>
-                ) : (
-                  <span>Why speed matters</span>
-                )}
-              </span>
-              {hu ? (
-                <h2>
-                  A vevőid nem várnak.
-                </h2>
-              ) : (
-                <h2>
-                  Your customers won&apos;t wait.
-                </h2>
-              )}
-            </div>
+            {hu ? (
+              <h2>
+                A vevőid nem várnak.
+              </h2>
+            ) : (
+              <h2>
+                Your customers won&apos;t wait.
+              </h2>
+            )}
             {hu ? (
               <p>
                 Ha egy oldal lassan tölt be, a látogató visszalép, és a
@@ -661,25 +639,16 @@ export default function HomePage({ lang }: { lang: Lang }) {
       <section className="sec ink">
         <div className="wrap">
           <div className="sec-head">
-            <div style={{ display: "grid", gap: "20px" }}>
-              <span className="label note">
-                {hu ? (
-                  <span>Kinek dolgozom</span>
-                ) : (
-                  <span>Who I work for</span>
-                )}
-              </span>
-              {hu ? (
-                <h2>
-                  Kis cégeknek, nagy tervekkel.
-                </h2>
-              ) : (
-                <h2>
-                  Small businesses with big{" "}
-                  plans.
-                </h2>
-              )}
-            </div>
+            {hu ? (
+              <h2>
+                Kis cégeknek, nagy tervekkel.
+              </h2>
+            ) : (
+              <h2>
+                Small businesses with big{" "}
+                plans.
+              </h2>
+            )}
             {hu ? (
               <p>
                 Legyen szó egy helyi szolgáltatóról, egy webshopról vagy egy
@@ -819,20 +788,15 @@ export default function HomePage({ lang }: { lang: Lang }) {
       <section className="sec paper">
         <div className="wrap">
           <div className="sec-head">
-            <div style={{ display: "grid", gap: "20px" }}>
-              <span className="label note">
-                {hu ? <span>Így dolgozom</span> : <span>How it works</span>}
-              </span>
-              {hu ? (
-                <h2>
-                  Neked csak két dolgod van.
-                </h2>
-              ) : (
-                <h2>
-                  You only do two things.
-                </h2>
-              )}
-            </div>
+            {hu ? (
+              <h2>
+                Neked csak két dolgod van.
+              </h2>
+            ) : (
+              <h2>
+                You only do two things.
+              </h2>
+            )}
             {hu ? (
               <p>
                 Elmondod, mit szeretnél, és jóváhagyod a tervet. Minden mást én
@@ -928,20 +892,15 @@ export default function HomePage({ lang }: { lang: Lang }) {
       <section className="sec ink">
         <div className="wrap">
           <div className="sec-head">
-            <div style={{ display: "grid", gap: "20px" }}>
-              <span className="label note">
-                {hu ? <span>Munkáink</span> : <span>Our work</span>}
-              </span>
-              {hu ? (
-                <h2>
-                  Munkák, amik élesben futnak.
-                </h2>
-              ) : (
-                <h2>
-                  Work that’s live right now.
-                </h2>
-              )}
-            </div>
+            {hu ? (
+              <h2>
+                Munkák, amik élesben futnak.
+              </h2>
+            ) : (
+              <h2>
+                Work that’s live right now.
+              </h2>
+            )}
             <div>
               <Link className="btn btn-line" href={href(lang, "work")}>
                 {hu ? (
@@ -959,20 +918,15 @@ export default function HomePage({ lang }: { lang: Lang }) {
       <section className="sec paper">
         <div className="wrap">
           <div className="sec-head">
-            <div style={{ display: "grid", gap: "20px" }}>
-              <span className="label note">
-                {hu ? <span>Amit garantálok</span> : <span>My promises</span>}
-              </span>
-              {hu ? (
-                <h2>
-                  Nyugodtan rám bízhatod.
-                </h2>
-              ) : (
-                <h2>
-                  You can rely on me.
-                </h2>
-              )}
-            </div>
+            {hu ? (
+              <h2>
+                Nyugodtan rám bízhatod.
+              </h2>
+            ) : (
+              <h2>
+                You can rely on me.
+              </h2>
+            )}
           </div>
           <div className="guar">
             <div className="g">
@@ -1110,13 +1064,6 @@ export default function HomePage({ lang }: { lang: Lang }) {
               className="quote"
               style={{ marginTop: "clamp(64px,8vw,110px)" }}
             >
-              <span className="label note">
-                {hu ? (
-                  <span>Ügyfeleink mondták</span>
-                ) : (
-                  <span>What clients say</span>
-                )}
-              </span>
               {hu ? (
                 <blockquote>
                   Ide kerül egy valódi ügyfélvélemény, ami konkrétan elmondja,
@@ -1146,13 +1093,6 @@ export default function HomePage({ lang }: { lang: Lang }) {
       <section className="sec ink">
         <div className="wrap seo-text">
           <div style={{ display: "grid", gap: "22px", alignContent: "start" }}>
-            <span className="label note">
-              {hu ? (
-                <span>Weboldal készítés kisvállalkozásoknak</span>
-              ) : (
-                <span>Websites for small businesses</span>
-              )}
-            </span>
             {hu ? (
               <h2>
                 Weboldal készítés, webshop és online marketing{" "}
