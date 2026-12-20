@@ -1016,12 +1016,12 @@ export default function HomePage({ lang }: { lang: Lang }) {
               {hu ? <b>Fix határidő</b> : <b>Fixed deadline</b>}
               {hu ? (
                 <span>
-                  Start 3 hét, Business 4 hét, Webshop 6 hét, a tartalmak
+                  Start 3 hét, Business 4 hét, Webshop 4–6 hét, a tartalmak
                   beérkezésétől.
                 </span>
               ) : (
                 <span>
-                  Start 3 weeks, Business 4, Webshop 6, from when I get your
+                  Start 3 weeks, Business 4, Webshop 4–6, from when I get your
                   content.
                 </span>
               )}

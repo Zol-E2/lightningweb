@@ -141,7 +141,7 @@ export default function PricingPage({ lang }: { lang: Lang }) {
                   <li>Számlázó és futár bekötése</li>
                   <li>30 termék feltöltése</li>
                   <li>Szállítási módok</li>
-                  <li>Elkészül 5–6 hét alatt</li>
+                  <li>Elkészül 4–6 hét alatt</li>
                 </ul>
               ) : (
                 <ul className="ticks">
@@ -149,7 +149,7 @@ export default function PricingPage({ lang }: { lang: Lang }) {
                   <li>Invoicing &amp; courier set-up</li>
                   <li>30 products uploaded</li>
                   <li>Shipping options</li>
-                  <li>Ready in 5–6 weeks</li>
+                  <li>Ready in 4–6 weeks</li>
                 </ul>
               )}
               <PickLink lang={lang} pick="Webshop" className="btn btn-line">
