@@ -1,14 +1,15 @@
 import type { NextConfig } from "next";
 
-// Scripts and frames come only from this site, Cal.com (booking) and Cloudflare
-// Turnstile (contact form). Report-Only: the browser just logs violations to the
+// Scripts and frames come only from this site, Cal.com (booking), Cloudflare
+// Turnstile (contact form) and Cloudflare Web Analytics, whose beacon Cloudflare
+// adds by itself. Report-Only: the browser just logs violations to the
 // console. Once none show up on the live site, rename the header to
 // Content-Security-Policy to enforce it.
 const dev = process.env.NODE_ENV === "development";
 const csp = [
   "default-src 'self'",
   // Next.js starts its prerendered pages with inline scripts
-  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""} https://app.cal.com https://cal.com https://challenges.cloudflare.com`,
+  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""} https://app.cal.com https://cal.com https://challenges.cloudflare.com https://static.cloudflareinsights.com`,
   "style-src 'self' 'unsafe-inline' https://app.cal.com https://cal.com",
   "img-src 'self' data: https://app.cal.com https://cal.com",
   "font-src 'self' data: https://app.cal.com https://cal.com",

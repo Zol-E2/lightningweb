@@ -56,13 +56,13 @@ A weboldal **nem használ követő, reklám- vagy marketingsütiket**, és nem �
 - Ha az árkalkulátorból vagy egy csomagról az ajánlatkérő űrlapra lépsz, a böngésződ ideiglenesen (a lap bezárásáig) megjegyzi az összesítést, hogy ne kelljen újra beírnod. Ez csak a te gépeden tárolódik, hozzánk nem kerül el.
 - Az időpontfoglaló naptár csak akkor töltődik be, ha a „Időpont kiválasztása” gombra kattintasz. Ekkor a Cal.com a foglaláshoz szükséges sütiket használhat, a saját adatvédelmi tájékoztatója szerint.
 
-Ha a jövőben látogatottság-mérést vezetünk be, olyan megoldást választunk, ami nem használ sütiket és nem azonosít téged, és ezt itt feltüntetjük.
+**Látogatottság-mérés.** Az oldal látogatottságát és betöltési sebességét a Cloudflare Web Analytics méri. Ez nem használ sütit és nem tárol adatot a böngésződben, nem azonosít téged, és nem követ más weboldalakon. Csak összesített adatokat látunk: hány oldalt néztek meg, melyik oldalról érkeztek a látogatók, milyen eszközt és böngészőt használtak, melyik országból, és milyen gyorsan töltött be az oldal. Az adatkezelés célja az oldal működésének és sebességének javítása, jogalapja a jogos érdekünk (GDPR 6. cikk (1) bekezdés f) pont). A mérést a Cloudflare, Inc. végzi adatfeldolgozóként.
 
 ## 4. Kik férhetnek hozzá az adataidhoz? (adatfeldolgozók)
 
 Az adataidat nem adjuk el és nem adjuk át harmadik félnek marketingcélra. A szolgáltatás működéséhez az alábbi partnereket (adatfeldolgozókat) vesszük igénybe:
 
-- **Cloudflare, Inc.** (101 Townsend St, San Francisco, CA 94107, USA): tárhely, a weboldal kiszolgálása és védelme.
+- **Cloudflare, Inc.** (101 Townsend St, San Francisco, CA 94107, USA): tárhely, a weboldal kiszolgálása és védelme, látogatottság-mérés (Web Analytics).
 - **Resend, Inc.** (USA): az ajánlatkérő űrlap üzeneteinek e-mailben történő továbbítása hozzánk.
 - **Google Ireland Limited** (Gordon House, Barrow Street, Dublin 4, Írország): e-mail fiók és naptár, ahová a megkeresések és foglalások érkeznek.
 - **Cal.com, Inc.** (USA): időpontfoglalás, visszaigazoló és emlékeztető e-mailek.
@@ -142,13 +142,13 @@ This website uses **no tracking, advertising or marketing cookies**, and we do n
 - When you go from the price calculator or a package to the enquiry form, your browser temporarily remembers the summary (until you close the tab) so you don't have to type it again. It stays on your device and is never sent to us.
 - The booking calendar only loads when you click “Choose a time”. Cal.com may then use cookies needed for booking, under its own privacy policy.
 
-If we add visitor analytics in the future, we will choose a cookie-free solution that does not identify you, and list it here.
+**Visitor analytics.** We measure visits and page speed with Cloudflare Web Analytics. It uses no cookies and stores nothing in your browser, does not identify you and does not track you across other websites. We only see aggregated data: how many pages were viewed, which site visitors came from, what device and browser they used, which country they were in, and how fast the page loaded. The purpose is to improve how the site works and how fast it is; the legal basis is our legitimate interest (Article 6(1)(f) GDPR). The measurement is carried out by Cloudflare, Inc. as a data processor.
 
 ## 4. Who can access your data (processors)
 
 We never sell your data or share it with third parties for marketing. To run our services we use these processors:
 
-- **Cloudflare, Inc.** (101 Townsend St, San Francisco, CA 94107, USA): hosting, delivery and protection of the website.
+- **Cloudflare, Inc.** (101 Townsend St, San Francisco, CA 94107, USA): hosting, delivery and protection of the website, visitor analytics (Web Analytics).
 - **Resend, Inc.** (USA): forwarding enquiry form messages to us by email.
 - **Google Ireland Limited** (Gordon House, Barrow Street, Dublin 4, Ireland): the email account and calendar where enquiries and bookings arrive.
 - **Cal.com, Inc.** (USA): booking, confirmation and reminder emails.
