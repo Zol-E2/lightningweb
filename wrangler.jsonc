@@ -10,7 +10,8 @@
     "binding": "ASSETS"
   },
   "observability": {
-    "enabled": true
+    "enabled": true,
+    "traces": { "enabled": true }
   },
   // Requests allowed per visitor (IP). Cloudflare only offers 10 or 60 second periods.
   "ratelimits": [
