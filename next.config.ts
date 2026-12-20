@@ -26,14 +26,24 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
   async redirects() {
-    // www.lightningweb.hu → lightningweb.hu (one address for Google)
+    // case studies by brand name → their short address
+    const brands = { taskogrill: "tasko", ruenfarm: "ruen", ozchili: "oz" };
+    const cases = Object.entries(brands).flatMap(([brand, key]) =>
+      ["/munkaink", "/en/work"].map((base) => ({
+        source: `${base}/${brand}`,
+        destination: `${base}/${key}`,
+        permanent: true,
+      })),
+    );
     return [
+      // www.lightningweb.hu → lightningweb.hu (one address for Google)
       {
         source: "/:path*",
         has: [{ type: "host", value: "www.lightningweb.hu" }],
         destination: "https://lightningweb.hu/:path*",
         permanent: true,
       },
+      ...cases,
     ];
   },
 };
